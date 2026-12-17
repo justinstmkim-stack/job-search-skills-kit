@@ -1,0 +1,33 @@
+{
+  "_note": "LinkedIn search settings. Setup writes these from your intake; edit freely. This example is for the made-up sample profile (a senior UX researcher in Chicago).",
+  "_keywords_note": "Each line is one LinkedIn search, run once per location. Group several titles with OR so one search covers them. Put the most important group first: if LinkedIn slows a run down, the first groups have already covered every location.",
+  "keywords": [
+    "\"UX Researcher\" OR \"User Researcher\" OR \"User Experience Researcher\" OR \"Design Researcher\" OR \"Product Researcher\""
+  ],
+  "_locations_note": "query = what you'd type in LinkedIn's location box. workplace = any (on-site, hybrid and remote near this place, within radius_miles) or remote (remote jobs anywhere in that area).",
+  "locations": [
+    { "label": "Chicago", "query": "Chicago, Illinois", "workplace": "any" },
+    { "label": "Remote (US)", "query": "United States", "workplace": "remote" }
+  ],
+  "posted_within_hours": 72,
+  "radius_miles": 50,
+  "_title_note": "A title must contain one of title_must_match_any and none of title_exclude_any (whole words).",
+  "title_must_match_any": ["research", "researcher", "insights"],
+  "title_exclude_any": ["intern", "internship", "junior", "entry level", "new grad", "apprentice", "director", "vice president", "vp", "head of", "manager", "postdoc", "clinical", "phd student", "research engineer", "research associate", "scientist"],
+  "_title_requires_note": "Optional. A title matching a key here only counts if it also contains one of the listed words.",
+  "title_requires": {},
+  "_title_exclude_unless_note": "Optional. A title containing a key here is dropped unless it also contains one of the listed words.",
+  "title_exclude_unless": { "quant": ["ux", "user", "product", "design", "experience", "customer"] },
+  "relisting_companies_exclude": ["Jobgether", "Tech Ladies", "Archer", "Ladders", "Lensa", "Jobs via Dice", "Talentify.io", "Jobright.ai", "Jooble", "Hirect"],
+  "fit_threshold_for_shortlist": 60,
+  "prioritize_under_applicants": 50,
+  "max_tailor_per_run": 5,
+  "max_jd_fetches_per_run": 40,
+  "max_pages_per_search": 4,
+  "seconds_between_requests": 5,
+  "max_consecutive_429": 5,
+  "max_total_429": 20,
+  "max_search_minutes": 30,
+  "repost_gap_days": 7,
+  "ids_per_day": 450000
+}

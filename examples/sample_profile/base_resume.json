@@ -1,0 +1,47 @@
+{
+  "_note": "Made-up sample (Alex Rivera). Setup writes your own version of this file from your resume and intake.",
+  "font": "Times New Roman",
+  "header": {
+    "name": "Alex Rivera",
+    "phone": "(555) 010-0199",
+    "email": "alex@example.com",
+    "location": "Chicago, IL",
+    "portfolio": "https://example.com/alex",
+    "linkedin": "https://www.linkedin.com/in/example"
+  },
+  "summary": [
+    "Senior UX researcher with 6 years of mixed-methods research for fintech and marketplace products, partnering with product, design and data science.",
+    "Led research that shaped a small-business invoicing feature, cutting overdue invoices by 18% in its first quarter."
+  ],
+  "experience": [
+    {
+      "company": "Northwind Pay",
+      "dates": "2022 - Present",
+      "title": "Senior UX Researcher",
+      "location": "Chicago, IL",
+      "bullets": [
+        "Led a 3-round diary study and 24 interviews on how small businesses chase late invoices; findings shaped the reminders feature, which cut overdue invoices by 18% in its first quarter.",
+        "Ran a quarterly survey of 1,200 customers on trust in payouts and set up the tracking product and support still use.",
+        "Partnered with 2 PMs, 4 designers and a data scientist; presented findings to the VP of Product each quarter.",
+        "Mentored 2 junior researchers and ran the team's research intake."
+      ]
+    },
+    {
+      "company": "Bluebird Market",
+      "dates": "2019 - 2022",
+      "title": "UX Researcher",
+      "location": "Remote",
+      "bullets": [
+        "Ran 40+ usability tests on seller onboarding; the redesign raised completed listings from new sellers by 11%.",
+        "Built a card sort and tree test for the help center; search exits dropped by a third."
+      ]
+    }
+  ],
+  "skills": [
+    { "label": "Qualitative", "items": ["Interviews", "Diary studies", "Usability testing", "Card sorting", "Tree testing", "Journey mapping"] },
+    { "label": "Quantitative", "items": ["Surveys (Qualtrics)", "Basic SQL"] },
+    { "label": "Tools", "items": ["Dovetail", "Figma"] }
+  ],
+  "education": { "degree": "B.A. Psychology,", "rest": "University of Illinois" },
+  "volunteer": null
+}

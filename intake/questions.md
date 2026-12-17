@@ -1,19 +1,16 @@
-# Intake: get the assistant to know you
+# Intake questions
 
-Answer these once, in one sitting (about 30–60 minutes). Paste your answers into the chat, or save them as
-`my_profile.md` and add it to your Claude Project or ChatGPT project. Everything else in the kit reads from it.
+The setup skill asks these in chat, a few at a time, and skips anything your resume already answers. Your answers
+become the files in `profile/`. Everything else in the kit reads from them.
 
-> **Tip: talk, don't type.** Intake goes much faster if you dictate your answers instead of typing them. Use the
-> microphone button in the Claude or ChatGPT app, or your computer's dictation (Mac: press Fn twice; Windows: Win + H).
-> Talk the way you'd tell a friend about a project: what happened, who was involved, what changed. Rambling is fine;
-> the assistant pulls out the facts and asks about anything that's missing. Most people say far more out loud than
-> they'd ever type, and that extra detail is what makes the resume lines and interview answers specific.
+> **Tip: talk, don't type.** Intake goes much faster if you dictate your answers: use the microphone button in the
+> Claude app, or Mac dictation (press Fn twice). Talk the way you'd tell a friend about a project: what happened, who
+> was involved, what changed. Rambling is fine; the agent pulls out the facts and asks about anything that's missing.
+> Most people say far more out loud than they'd ever type, and that extra detail is what makes the resume lines and
+> interview answers specific.
 
-Short answers are fine. Bullet points are fine. Spoken, unpolished answers are fine too. **Only write things that are true**: the kit will put them on your
-resume, and it is told never to add facts you didn't give it.
-
-If you already have a resume, paste it at the end. The assistant will still ask you the questions below, because a
-resume leaves out most of what it needs: scope, numbers, what you won't claim, and how you talk about your work.
+Short answers are fine. Spoken, unpolished answers are fine. **Only say things that are true**: the kit puts them on
+your resume, and it's told never to add facts you didn't give it.
 
 ---
 
@@ -88,9 +85,10 @@ confirm, it adds a question instead of guessing. Answer them as they come up; th
 
 ---
 
-### How the assistant uses this
-- **Grading jobs** uses Part 1 (gates and draw) and Parts 2–3 (domain, methods, level, must-haves).
-- **Tailoring** only uses facts from Part 2, picking lines by *relevance to the job × impact*.
-- **Mock interviews** use Part 4 for tone and Part 2 for the stories and numbers.
-- **It learns as you go:** every correction you make ("don't say GMV", "it was alpha, not beta") becomes a rule in
-  `my_rules.md`, so you don't have to say it twice. Keep that file next to your profile.
+### Where your answers go
+| Part | File | Used for |
+|---|---|---|
+| 1 | `profile/about_me.md` | The pass/fail gates, the LinkedIn search, and what draws you |
+| 2–3 | `profile/experience_bank.md`, `profile/base_resume.json` | Every resume line (facts only), domain, level and must-have grading |
+| 4 | `profile/interview_notes.md` | Mock interviews: tone, stories, weak spots |
+| 5 | `profile/resume_rules.md` | The rulebook. Every correction you make later ("don't say GMV", "it was alpha, not beta") is added here, so you don't have to say it twice |
