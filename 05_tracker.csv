@@ -1,0 +1,2 @@
+company,role,summary,grade,score,applicants,priority_tier,job_url,location,workplace,stage,applied_on,next_follow_up,resume_file,notes
+Example Co,Senior UX Researcher,"Owns mixed-methods research for the checkout team; hybrid in LA, full time.",A,82,31,1,https://example.com/job,"Los Angeles, CA",hybrid,applied,2026-12-10,2026-12-24,Resume_ExampleCo.pdf,"Stages: ready, applied, screen, interview, final, offer, rejected, no_response, withdrawn. The grade is a rough sort."
