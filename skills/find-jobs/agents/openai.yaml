@@ -1,0 +1,6 @@
+interface:
+  display_name: "Find Jobs"
+  short_description: "Find new postings on company career pages, by web search, or on LinkedIn (opt-in)."
+  default_prompt: "Use $find-jobs to find new jobs that match my search."
+policy:
+  allow_implicit_invocation: true

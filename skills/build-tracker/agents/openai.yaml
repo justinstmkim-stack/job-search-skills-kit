@@ -1,0 +1,6 @@
+interface:
+  display_name: "Build Tracker"
+  short_description: "Set up your own tracker page to review, edit, approve and track applications."
+  default_prompt: "Use $build-tracker to set up my job tracker."
+policy:
+  allow_implicit_invocation: true

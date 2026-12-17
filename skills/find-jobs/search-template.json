@@ -1,0 +1,17 @@
+{
+  "_help": "What find-jobs looks for. The find-jobs skill explains each setting. This template is the made-up sample: UX research roles in Chicago and US remote.",
+  "titles": ["UX Researcher", "User Researcher", "User Experience Researcher", "Design Researcher"],
+  "title_include": ["research", "insights"],
+  "title_exclude": ["intern", "internship", "junior", "entry level", "new grad", "director", "vice president", "vp", "head of", "manager", "postdoc", "clinical", "engineer", "scientist", "analyst", "associate", "phd"],
+  "title_exclude_unless": {"quant": ["ux", "user", "product", "design", "experience", "customer"]},
+  "locations": [
+    {"label": "Chicago", "match": ["chicago", "evanston", ", il", "illinois"], "linkedin_query": "Chicago, Illinois", "radius_miles": 50},
+    {"label": "Remote (US)", "remote": true, "countries": ["united states", "usa", "us", "u.s.", "north america", "americas"], "linkedin_query": "United States"}
+  ],
+  "posted_within_days": 3,
+  "repost_window_days": 60,
+  "sources": {"company_feeds": true, "web_search": true, "linkedin": false},
+  "skip_companies": ["Jobgether", "Lensa", "Jobs via Dice", "Jooble"],
+  "limits": {"max_new_per_run": 40, "max_tailor_per_run": 5, "seconds_between_requests": 1},
+  "linkedin": {"radius_miles": 50, "max_pages_per_search": 4, "max_detail_fetches": 40, "seconds_between_requests": 5, "max_search_minutes": 30}
+}

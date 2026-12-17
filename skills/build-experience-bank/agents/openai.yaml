@@ -1,0 +1,6 @@
+interface:
+  display_name: "Build Experience Bank"
+  short_description: "Turn your resume and stories into the facts every resume line comes from."
+  default_prompt: "Use $build-experience-bank to run my intake interview."
+policy:
+  allow_implicit_invocation: true

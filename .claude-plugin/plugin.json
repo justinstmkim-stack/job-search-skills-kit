@@ -1,0 +1,12 @@
+{
+  "name": "job-search",
+  "version": "0.1.0",
+  "description": "Skills for running a job search with a coding agent: build an experience bank, find new roles on company career pages, grade each post, tailor a one-page resume, review and approve in your own tracker, track applications from email, and practice with mock interviews.",
+  "author": {
+    "name": "Justin S. Kim"
+  },
+  "homepage": "https://jusutaki.me/side-projects/job-search/",
+  "repository": "https://github.com/justinstmkim-stack/job-search-kit",
+  "license": "MIT",
+  "keywords": ["job-search", "resume", "job-tracker", "mock-interview", "career"]
+}

@@ -1,0 +1,113 @@
+---
+name: grade-job
+description: >
+  Use when someone asks whether a job fits them, "what is this job really asking for?", "summarize this post",
+  "should I apply?", or when find-jobs has candidates to sort. Reads the post section by section, applies pass/fail
+  gates, gives a rough fit grade for sorting, and writes the short summary and "what they screen on → your evidence"
+  table that the tracker and the resume are built from.
+---
+
+# Grade a job
+
+Work in the person's job-search folder (see job-search-start). Needs `profile/about-me.md` and
+`profile/experience-bank.md`. Without them, grade against a pasted resume and say the grade is rougher; offer
+build-experience-bank.
+
+## 1. Get the post
+
+- **From a find-jobs run:** the post is already saved at the candidate's `post_file`.
+- **A link:** if find-jobs is installed, `python3 <find-jobs folder>/scripts/find_jobs.py post <url> --out <file>`
+  (exit 5 = closed: say so and stop). Otherwise read the page with your web tool.
+- **Pasted text:** save it as is.
+
+Make the job folder `jobs/<YYYY-MM-DD>_<Company>_<Role>/` (today's date; ASCII, hyphens for spaces) and save the post
+as `post.md` with this header (keep what's known):
+```
+# <Title> — <Company>
+- URL: …
+- Location: …
+- Posted: …
+- Applicants: …
+## Description
+<the post's text>
+```
+If this job already has a folder, reuse it.
+
+## 2. Read it by section
+
+Posts mix what they'll **screen on**, what the **work** is, who they **are**, and **boilerplate**. Weight by what the
+text does, not its heading:
+
+| Type | Typical headings | Weight |
+|---|---|---|
+| Must-haves | Requirements, Qualifications, What we're looking for | **Highest**: this is the screen |
+| Deliverables, success | What you'll deliver, In 6 months, Success looks like | **High**: what the role is judged on |
+| Role summary | About the role, the intro | **High** for level, scope, domain, contract or full-time |
+| Responsibilities | What you'll do, Day to day | Medium |
+| Preferred | Nice to have, Bonus | Low: tiebreaks, never a big gap |
+| Company blurb | About us, Our mission | Context only |
+| Pay, benefits, EEO | | Ignore, except pay and location rules |
+
+A requirement repeated across sections is the role's **center of gravity**. Years and level come from the must-haves
+and summary, not just the title. Buzzwords add no weight: translate them to plain words.
+
+## 3. Gates (pass or fail; one fail and it's skipped, with the reason)
+
+This is the filter that does the real work.
+- **Real:** not a relist on behalf of another company, not a job already seen.
+- **Role:** one of their targets or a close neighbor (`about-me.md`).
+- **Level:** within their levels, judged from years and scope in the post.
+- **Location:** on-site or hybrid near a city they listed, or remote open to their country. Read the post, not just
+  the location field.
+- **No hard blocker:** a required degree, license, clearance, tool or skill the bank doesn't support, or anything in
+  their hard no's.
+
+## 4. Rough fit grade (for sorting only)
+
+Score 0–100: **domain 30 · skills and methods 20 · level and scope 20 · must-haves covered 20 · draw 10**.
+Grade **S** 85+ · **A** 75–84 · **B** 65–74 · **C** 60–64 · **D** 45–59 · **F** under 45. Picks are S to B; C and D are
+near misses.
+
+Say this plainly whenever a grade comes up: the points inside each part are a judgment call, a few points either way
+mean nothing, and the grade only decides the order. The table in step 5 is what to rely on.
+
+## 5. Write `brief.json` in the job folder
+
+```json
+{
+  "job_id": "gh-acme-123", "company": "Acme", "role": "Senior Product Designer", "level": "Senior IC",
+  "url": "…", "apply_url": "…", "location": "Austin, TX", "workplace": "hybrid", "posted": "2026-12-15",
+  "applicants": "", "pay": "$150,000–$180,000", "found_via": "Company careers page",
+  "gates": "pass", "score": 78, "grade": "A", "score_parts": {"domain": 24, "skills": 16, "level": 16, "must": 15, "draw": 7},
+  "why": "One plain sentence: the strongest reason it fits.",
+  "gaps": "One plain sentence: the biggest gap, or none.",
+  "summary": "2–3 plain sentences about the job itself.",
+  "snapshot": ["Senior Product Designer (IC)", "Full-time", "Payments app", "Hybrid, Austin"],
+  "screen": [
+    {"ask": "Own end-to-end design for a product area", "weight": "center", "evidence": "Led checkout redesign end to end", "fit": "strong"},
+    {"ask": "5+ years of product design", "weight": "must", "evidence": "6 years", "fit": "strong"},
+    {"ask": "Fintech experience", "weight": "must", "evidence": "Payments at Northwind", "fit": "strong"},
+    {"ask": "Motion design", "weight": "preferred", "evidence": "None in the bank", "fit": "gap"}
+  ],
+  "success": ["…"], "methods": ["…"], "nice": ["…"], "watch": ["3 days a week in office"],
+  "parse": {"center_of_gravity": "…", "must_haves": ["…"], "deliverables": ["…"], "responsibilities": ["…"],
+            "preferred": ["…"], "hard_filters": ["…"], "keywords": ["…"]}
+}
+```
+- `job_id`: the find-jobs id, or a short slug (`acme-senior-designer`) for a pasted post.
+- `summary`: what the role is, for which team or product; what the person would mostly do; any big condition
+  (contract, on-site days, level, pay if stated). No fit judgment, no praise, no buzzwords. Under ~70 words.
+- `screen`: every must-have plus the center of gravity, most important first (`center` → `must` → `deliverable` →
+  `preferred`). `evidence` is a 3–10 word pointer to a bank fact, never a new claim. `fit`: `strong` (a fact proves
+  it), `partial` (related, not the same), `gap` (missing; say so plainly).
+- `snapshot`, `success`, `methods`, `nice`, `watch`: short tags in the post's own terms.
+- `parse` drives the resume: relevance order is center of gravity > must-haves > deliverables > responsibilities >
+  preferred.
+- A skipped job only needs the header fields, `gates` ("fail: location"), and `why`.
+
+## 6. Tell the person
+
+One job: the summary, the top of the screen table (strong matches and gaps), the grade with the "rough sort" caveat,
+and the next step (tailor-resume, or skip). Many jobs (from a run): a table sorted by grade, then fewest applicants if
+known, then newest: grade, role and link, company, where, posted, one-line why, main gap. Then counts of skipped jobs
+by gate.

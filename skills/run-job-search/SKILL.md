@@ -1,0 +1,76 @@
+---
+name: run-job-search
+description: >
+  Use when someone says "run my job search", "any new jobs today?", "do the morning run", when a scheduled task
+  starts a run, or when they want the job search to run by itself (twice a day, or on any schedule). Chains the
+  installed job-search skills: act on tracker decisions, find new postings, grade them, tailor a resume for each pick,
+  post picks to the tracker, check email, and report.
+---
+
+# Run the job search
+
+Work in the person's job-search folder (see job-search-start). This skill only puts the other skills in order; skip
+any step whose skill isn't installed or isn't set up, and say which in the report.
+
+A run is often unattended: **don't ask questions mid-run.** Anything that needs the person goes in the report.
+
+## A run, step by step
+
+0. **Guard** (scheduled runs): `python3 <this skill's folder>/scripts/run_guard.py <job-search folder>`. `SKIP` → say
+   so in one line and stop. `RUN` → go on.
+1. **Tracker decisions first** (review-and-ship): ship approved picks, revise commented ones, record passes.
+2. **Find** (find-jobs): `scan`, then the web search and `verify --run <stamp>` if `web_search` is on. `PARTIAL`
+   (LinkedIn slowed down) → carry on with what it found. "Another scan is running" → skip to step 6.
+3. **Grade** (grade-job) every candidate, newest first: gates, rough grade, `brief.json` for the ones that pass. Write
+   `decisions.json` (pick = S, A or B; skip = everything else) and run `find_jobs.py record <stamp>`.
+4. **Tailor** (tailor-resume) each pick in order (best grade, then fewest applicants if known, then newest), up to
+   `limits.max_tailor_per_run`. Post each one that passes its check to the tracker (build-tracker). Picks past the cap
+   stay graded; say so.
+5. **Log the run** in the tracker: `scans/<stamp>` with `run_at`, `label`, `scanned`, `new_real`, `picks`,
+   `dropped_not_real`, and `near_misses` (C and D grades: grade, role, company, url, one-line note).
+6. **Email** (track-applications), if an email tool is connected.
+7. **Report:**
+   1. Picks and near misses in one table (grade, role and link, company, where, posted, applicants if known, one-line
+      why, main gap), then one line of counts: scanned, dropped as not real, skipped by gate.
+   2. Where to review: the tracker link (`job-search.json`). "Read the summary and what they screen on, click a line
+      to edit or comment, then Approve, Send for revision, or Pass."
+   3. What step 1 did (shipped with paths, revised, passed).
+   4. Inbox changes and anything to act on (a reply owed, an interview coming up).
+   5. If you have a push-notification tool and there are picks: "<K> new matches. Top: <role> at <company> (<grade>)."
+
+In unattended runs, don't open pages or folders, and don't run mock interviews.
+
+## Put it on a schedule
+
+Twice a day works well (for example 8:30 AM and 2:30 PM), with `posted_within_days: 3` in `search.json` so a missed
+run is caught up by the next one. Offer times and ask. Choose by what they use; show what you'll set up and ask
+before creating anything.
+
+**The prompt every scheduled run uses** (with their folder's path):
+> In `<job-search folder>`, use the run-job-search skill for one scheduled run.
+
+**Claude desktop app:** a scheduled task in the Code tab (Code → Scheduled → New, or your scheduled-task tool),
+working in the job-search folder, with the prompt above. It runs while the computer is awake and the app is open; a
+missed run runs once when it next can.
+
+**Any agent with a command-line mode,** run by the computer's own scheduler from the job-search folder:
+
+| Agent | Command |
+|---|---|
+| Claude Code | `claude -p "<prompt>"` |
+| Codex | `codex exec "<prompt>"` |
+| Cursor | `cursor-agent -p "<prompt>"` |
+
+| Computer | Scheduler |
+|---|---|
+| macOS | a LaunchAgent in `~/Library/LaunchAgents/` with `StartCalendarInterval` (runs a missed time when the Mac wakes) |
+| Windows | Task Scheduler: `schtasks /create /tn "job-search-am" /sc daily /st 08:30 /tr "<command>"`, with "run as soon as possible after a missed start" turned on |
+| Linux | a crontab line, e.g. `30 8,14 * * * cd <folder> && <command>` |
+
+Unattended agents need permission for what a run does: run `python3` scripts, read and write files in the job-search
+folder, use the network, search the web. Grant just those in the agent's own settings for that folder (for Claude
+Code, an allow list in the folder's `.claude/settings.json`, such as `"Bash(python3:*)"`, `"WebSearch"`, `"Read"`,
+`"Edit"`, `"Write"`). Don't turn permission checks off entirely.
+
+Then do one run by hand with the same command, so they see a report before trusting the schedule. To stop: delete
+the scheduled task, the LaunchAgent, the Windows task or the crontab line.

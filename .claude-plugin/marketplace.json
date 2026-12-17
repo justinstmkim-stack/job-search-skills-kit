@@ -1,0 +1,16 @@
+{
+  "name": "job-search-kit",
+  "metadata": {
+    "description": "Skills for running a job search with a coding agent"
+  },
+  "owner": {
+    "name": "Justin S. Kim"
+  },
+  "plugins": [
+    {
+      "name": "job-search",
+      "source": "./",
+      "description": "Skills for running a job search with a coding agent: build an experience bank, find new roles on company career pages, grade each post, tailor a one-page resume, review and approve in your own tracker, track applications from email, and practice with mock interviews."
+    }
+  ]
+}

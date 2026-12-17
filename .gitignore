@@ -1,7 +1,3 @@
-# Personal: your profile, scans and resumes stay on your Mac
-profile/*
-!profile/README.md
-data/
-jobs/
 .DS_Store
-.export/
+__pycache__/
+*.pyc

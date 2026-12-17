@@ -1,0 +1,6 @@
+interface:
+  display_name: "Tailor Resume"
+  short_description: "Build a one-page resume for one job from your experience bank, with a graded note on every line."
+  default_prompt: "Use $tailor-resume to tailor my resume for this job."
+policy:
+  allow_implicit_invocation: true

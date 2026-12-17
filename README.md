@@ -1,96 +1,144 @@
-# Job Search Kit
+# Job Search Skills
 
-I'm Justin S. Kim, a UX researcher. I built this for my own job search, and this is the same setup I use, with my
-personal details taken out. There's a walkthrough demo at https://jusutaki.me/side-projects/job-search/
+Skills that guide an AI coding agent (Claude Code, Codex, Cursor and others) through a job search: find new roles,
+read what each one really screens on, tailor a one-page resume from your real experience, review and approve it in
+your own tracker, keep applications current from your email, and practice interviews.
 
-It runs in **Claude Code on a Mac** and does the busywork of a job search end to end:
+I built the first version for my own search as a UX researcher. These skills are that setup rebuilt so anyone can use
+it, for any role, with my details taken out. Use all of them, or only the parts you want: each skill works on its own. The write-up of why
+and how is at [jusutaki.me/side-projects/job-search](https://jusutaki.me/side-projects/job-search/).
 
-1. **Scan.** Twice a day it searches LinkedIn for new roles that match you and drops reposts and job-board relists.
-2. **Grade.** Every posting goes through pass/fail gates (role, level, location, hard requirements). The ones that pass
-   get a short job summary, a table of what the job screens on next to your evidence, and a rough grade.
-3. **Tailor.** For each pick it writes a one-page resume from your experience bank, grades every line against the post
-   with a red note saying why, and checks every number against your bank.
-4. **Review in your tracker.** A private page on claude.ai, only yours. Read the summary, click any resume line to edit
-   it, leave comments, then Approve, Send for revision, or Pass.
-5. **Ship.** Approve and Claude builds the final PDF, opens the job post for you to apply, and moves the job to your
-   applications. It learns from your edits, so you don't make the same fix twice.
-6. **Track.** With Gmail connected, stages move on their own from confirmations, recruiter emails, interview
-   scheduling, rejections, and LinkedIn's application emails.
-7. **Mock interview.** Pick an application: likely questions to approve, four questions with no feedback in between,
-   then a scorecard with rewrites in your own words.
+## Why skills for a job search
 
-It never applies, never messages anyone, and never signs in to LinkedIn. You apply yourself.
+Applying well is slow. Every post needs a careful read, a tailored resume and follow-up, and most of that work is
+mechanical. These skills do the mechanical parts and leave every decision to you:
 
-## What you need
-- A Mac (the resume builder and PDF export use macOS).
-- The Claude desktop app with a paid plan, using its **Code** tab (Claude Code). The tracker page and the scheduled
-  scans come from the app.
-- Pages, free from the App Store (turns the resume into a PDF).
-- Optional: Gmail connected in Claude (Settings → Connectors) for automatic stage tracking.
+- **Every resume line comes from your own facts.** An experience bank holds what you've actually done. A checker
+  fails any resume with a number that isn't in it, a changed title or date, or a second page.
+- **You see why.** Each job gets a plain summary and a table of what it screens on next to your evidence. Each
+  resume line gets a red note saying which part of the post it answers and how strongly.
+- **You decide and you apply.** You edit, approve or pass in your tracker. The agent never applies, never contacts
+  anyone, and reads email read-only.
+- **It learns your taste.** Make the same edit twice and it becomes a rule, so you never say it a third time.
 
-## Set up (about 10 minutes, plus 30–60 minutes of questions)
-1. Download this repository (green **Code** button → **Download ZIP**) and unzip it somewhere like `Documents/`.
-2. Open the Claude app → **Code** → choose the unzipped folder.
-3. Say **"set me up"**. It checks your Mac, asks whether to try a made-up sample first, interviews you, writes your
-   profile and LinkedIn search, creates your tracker page, and schedules the scans.
+**[job-search-start](skills/job-search-start/SKILL.md)** is the entry point. It sets up a job-search folder (or a
+made-up sample to try first) and routes you to the right skill.
 
-> **Tip: talk, don't type.** The interview goes much faster if you dictate your answers: use the microphone button in
-> the Claude app, or Mac dictation (press Fn twice). Talk the way you'd tell a friend about a project: what happened,
-> who was involved, what changed. Rambling is fine; Claude pulls out the facts and asks about anything that's missing.
-> You'll say far more out loud than you'd type, and that detail is what makes your resume lines and interview answers
-> specific. The same goes for mock interviews: say your answers out loud.
+## Installation
 
-## Try it on the sample first
-`examples/sample_profile/` is a made-up person (Alex Rivera, a UX researcher in Chicago). [TESTING.md](TESTING.md)
-walks through the whole loop with it in about 30 minutes, with what each step should give you.
+Claude Code, as a plugin:
 
-## Things you can say
-| Say | What happens |
-|---|---|
-| "set me up" | First-run setup (or redo your profile) |
-| "run the job scan" | A scan now (they also run on their own twice a day) |
-| "add this job: <paste a post or a LinkedIn link>" | Grades and tailors one job you found, and puts it in your tracker |
-| "ship approved" | Builds the PDF for everything you approved (it also happens the moment you click Approve) |
-| "check my inbox" | Updates application stages from your email |
-| "mock interview for <company>" | Prep questions, the mock, and a scorecard |
-| "add to my bank: …" | Adds a fact your resumes can use |
+```
+/plugin marketplace add justinstmkim-stack/job-search-kit
+/plugin install job-search@job-search-kit
+```
 
-## How LinkedIn works here
-- **Finding jobs:** the scan reads LinkedIn's public job search and job pages, the ones anyone can see without signing
-  in, slowly (a few seconds between requests, one search at a time, a cap per run). It never uses your account.
-- **Tracking applications:** LinkedIn emails you when an application is sent, viewed, or closed, and when a recruiter
-  messages you. With Gmail connected, the tracker reads those emails and moves the stage. Turn them on in LinkedIn:
-  Settings → Notifications → Job seeking. When there's no email (Easy Apply often sends none), click "I applied
-  myself" in the tracker.
-- **Not included:** reading your signed-in LinkedIn "My jobs" page. That would need your LinkedIn login, which the kit
-  never asks for.
+Any agent, with [npx skills](https://github.com/vercel-labs/skills):
 
-## Before you start: three disclaimers
-**The fit grade is rough.** The pass/fail gates do the real filtering. After that, each job gets a score out of 100
-from five parts (domain 30, methods 20, level and scope 20, must-haves covered 20, how much the role draws you 10),
-shown as a grade: S 85+, A 75–84, B 65–74, C 60–64. It's a fairly arbitrary rating, there to sort the list and make
-fit easy to see at a glance, not to measure it; a few points either way mean nothing. What's worth reading is the job
-summary and the table of what the job screens on next to your evidence.
+```bash
+npx skills add https://github.com/justinstmkim-stack/job-search-kit
+```
 
-**LinkedIn's rules.** LinkedIn's User Agreement doesn't allow automated access to its site. The scan only reads
-public, signed-out pages, slowly and in small numbers, for your own search, but use it at your own risk. If you'd
-rather not, turn the scheduled scans off and add jobs yourself with "add this job".
+Install one skill only:
 
-**Check what it writes.** Every line is built from facts you gave it and checked against your bank, but you're the one
-sending the resume. Read it before you approve.
+```bash
+npx skills add https://github.com/justinstmkim-stack/job-search-kit --skill mock-interview
+```
 
-## Privacy
-Your profile, scans and resumes stay in this folder on your Mac; `.gitignore` keeps `profile/`, `data/` and `jobs/`
-out of git. Your tracker is a private page on your own claude.ai account. Gmail is read-only: the kit never sends,
-replies, labels or deletes.
+Check for updates:
 
-## What's in it
-| Path | What it is |
-|---|---|
-| `CLAUDE.md` | How the agent works: the loop, the tracker's data, the rules it never breaks |
-| `.claude/skills/` | setup, job-scan, read-jd, tailor-resume, sync-tracker, ship-resume, add-job, inbox-check, mock-interview |
-| `intake/questions.md` | The intake questions setup asks |
-| `config/search.json` | Your LinkedIn searches: titles, cities, radius, filters, limits |
-| `scripts/` | LinkedIn search and job fetch (Perl), resume builder (macOS JavaScript), PDF export (Pages), resume check (Python) |
-| `tracker/tracker.html` | Your tracker page; setup creates your own copy on claude.ai |
-| `examples/` | The made-up sample profile, resume and job post |
+```bash
+npx skills check
+npx skills update
+```
+
+Or copy the folders in `skills/` into your agent's skills folder.
+
+**You'll need** Python 3.9 or newer (nothing else to install). To make PDFs: Pages or Word on a Mac, Word on Windows,
+or LibreOffice anywhere. Optional: an email connector for your agent (for email tracking) and a web search tool
+(for finding new companies).
+
+Then tell your agent: **"Set up my job search."**
+
+## Available skills
+
+| Skill | What it does |
+|-------|-------------|
+| [job-search-start](skills/job-search-start/SKILL.md) | Entry point. Sets up your job-search folder (or the sample) and routes to the right skill |
+| [build-experience-bank](skills/build-experience-bank/SKILL.md) | Intake interview that turns your resume and stories into the facts every resume line comes from |
+| [find-jobs](skills/find-jobs/SKILL.md) | New postings from company career pages, a web search for new companies, and LinkedIn if you opt in |
+| [grade-job](skills/grade-job/SKILL.md) | Pass/fail gates, a rough grade for sorting, a plain job summary, and what they screen on next to your evidence |
+| [tailor-resume](skills/tailor-resume/SKILL.md) | A one-page resume for one job, built only from your bank, with a graded red note on every line, then checked |
+| [build-tracker](skills/build-tracker/SKILL.md) | Your own tracker page to review picks, edit lines, approve, and follow every application |
+| [review-and-ship](skills/review-and-ship/SKILL.md) | Acts on what you did in the tracker: final PDF from your edits, comments applied, edits learned |
+| [track-applications](skills/track-applications/SKILL.md) | Keeps stages current from your email (read-only): confirmations, recruiter replies, interviews, rejections |
+| [mock-interview](skills/mock-interview/SKILL.md) | Agreed questions, four asked with no feedback in between, then a scorecard with rewrites in your words |
+| [run-job-search](skills/run-job-search/SKILL.md) | The whole loop now or on a schedule (twice a day works well) |
+
+## How it fits together
+
+```mermaid
+flowchart LR
+  bank[build-experience-bank] --> grade[grade-job]
+  find[find-jobs] --> grade --> tailor[tailor-resume] --> tracker[(your tracker)]
+  tracker -- approve, edit, comment --> ship[review-and-ship] --> you([you apply])
+  email[track-applications] --> tracker
+  tracker --> mock[mock-interview]
+```
+
+run-job-search puts these in order: tracker decisions first, then find, grade, tailor, post to the tracker, check
+email, and a short report.
+
+## Where jobs come from
+
+- **Company career pages.** Most companies post jobs through an applicant system (Greenhouse, Lever, Ashby, Workable,
+  SmartRecruiters, Workday) that publishes a public job feed. You keep a watchlist of companies; each scan reads their
+  feeds. Exact post dates, no sign-in, no key.
+- **Web search.** Your agent searches the web for postings on those systems, which finds companies you haven't
+  listed. Each link is checked against the company's feed, because search results are often weeks old.
+- **LinkedIn, if you opt in.** Signed-out public job pages, slowly, one search at a time. LinkedIn's terms don't
+  allow automated access, so it's off by default and the skill explains the risk before you turn it on.
+- **Anything you paste.** A link or the text of any post.
+
+Details: [find-jobs/sources.md](skills/find-jobs/sources.md).
+
+## Your tracker
+
+[build-tracker](skills/build-tracker/SKILL.md) starts from one skeleton page in two flavors:
+
+- **A page on your own computer** (default, any agent): `python3 tracker/tracker.py serve` and open
+  `http://127.0.0.1:8765`. Data stays as files in your job-search folder.
+- **Your own Claude page**, if you use Claude's apps: a private page on claude.ai that also checks Gmail when you open
+  it, and tells your open Claude session the moment you click Approve.
+
+Either way you get the same page: picks with a job summary and the screened-on table, resume lines you click to
+edit or comment, Approve / Send for revision / Pass, and every application with its stage, follow-up date and
+history. It's a skeleton on purpose: ask your agent to change stages, columns or colors.
+
+## Tips
+
+- **Talk, don't type. It saves a lot of time.** Dictate your intake answers and mock interview answers (the microphone
+  in your agent's app, or your computer's dictation: Fn twice on a Mac, Windows+H on Windows). It's faster, and you'll
+  say far more out loud than you'd type. That detail is what makes resume lines and interview answers specific.
+- **Spend the time on the bank.** A resume can only be as specific as your experience bank. An hour of intake
+  saves you from rewriting every resume by hand.
+- **Trust the table, not the grade.** The grade is a rough sort. What a job screens on next to your evidence is what
+  tells you whether to apply.
+- **Try the sample first.** Say "set up my job search" and choose the sample: a made-up person, a full run, about 20
+  minutes. See [TESTING.md](TESTING.md).
+
+## Privacy and safety
+
+Your profile, jobs, resumes and tracker data live in your job-search folder (or your own Claude page). The skills
+never put your details in URLs or send them anywhere else, never sign in to job sites for you, never apply or
+contact anyone, and only read email. Job feeds are read politely, with a pause between requests.
+
+## Write your own skills
+
+These cover the parts of a job search that apply to most people. Your field may need more: a portfolio review, a
+cover letter in your voice, a case-study prep. Copy a skill's folder, change its `SKILL.md`, and keep the job-search
+folder layout ([job-search-start](skills/job-search-start/SKILL.md)) so the skills can share files.
+
+## License
+
+MIT
