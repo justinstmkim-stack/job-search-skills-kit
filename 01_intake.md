@@ -1,9 +1,15 @@
 # Intake: get the assistant to know you
 
-Answer these once, in one sitting (about 45–60 minutes). Paste your answers into the chat, or save them as
+Answer these once, in one sitting (about 30–60 minutes). Paste your answers into the chat, or save them as
 `my_profile.md` and add it to your Claude Project or ChatGPT project. Everything else in the kit reads from it.
 
-Short answers are fine. Bullet points are fine. **Only write things that are true**: the kit will put them on your
+> **Tip: talk, don't type.** Intake goes much faster if you dictate your answers instead of typing them. Use the
+> microphone button in the Claude or ChatGPT app, or your computer's dictation (Mac: press Fn twice; Windows: Win + H).
+> Talk the way you'd tell a friend about a project: what happened, who was involved, what changed. Rambling is fine;
+> the assistant pulls out the facts and asks about anything that's missing. Most people say far more out loud than
+> they'd ever type, and that extra detail is what makes the resume lines and interview answers specific.
+
+Short answers are fine. Bullet points are fine. Spoken, unpolished answers are fine too. **Only write things that are true**: the kit will put them on your
 resume, and it is told never to add facts you didn't give it.
 
 If you already have a resume, paste it at the end. The assistant will still ask you the questions below, because a

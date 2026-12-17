@@ -2,6 +2,11 @@
 
 A text mock with a hiring manager who doesn't interrupt, then a scorecard.
 
+> **Tip: say your answers out loud.** Dictate them (the microphone in the Claude or ChatGPT app, or Mac: Fn twice;
+> Windows: Win + H) instead of typing. It's faster, and it's closer to the real interview: typed answers come out
+> tidier than you'll sound on a call, so the scorecard would be grading the wrong thing. Don't clean up the
+> transcript before you send it.
+
 ## Before: set it up
 Give the assistant:
 1. The job post (it's already there if you graded the job in this chat).

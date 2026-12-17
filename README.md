@@ -18,13 +18,19 @@ https://jusutaki.me/side-projects/job-search/
 | `project_instructions.md` | Paste into your Claude or ChatGPT project's instructions. |
 | `TESTING.md` + `examples/` | A made-up resume and job post, and a 20-minute run-through to check the kit works. |
 
-## Set up (about 10 minutes, plus an hour for intake)
+## Set up (about 10 minutes, plus 30–60 minutes for intake)
 1. Download this folder (green **Code** button → **Download ZIP**).
 2. **Claude:** create a Project. **ChatGPT:** create a Project (or a custom GPT).
 3. Paste `project_instructions.md` into the project's instructions.
 4. Add files 01–04 to the project's knowledge (Claude: "Project knowledge"; ChatGPT: "Files").
 5. Start a chat: "Let's do intake." Save the `my_profile.md` it gives you and add it to the project.
 6. Paste a job post. Then "tailor" or "mock".
+
+> **Tip: talk, don't type.** Intake goes much faster if you dictate your answers instead of typing them. Use the
+> microphone button in the Claude or ChatGPT app, or your computer's dictation (Mac: press Fn twice; Windows: Win + H).
+> Talk the way you'd tell a friend about a project: what happened, who was involved, what changed. Rambling is fine;
+> the assistant pulls out the facts and asks about anything that's missing. Most people say far more out loud than
+> they'd ever type, and that extra detail is what makes the resume lines and interview answers specific.
 
 ## Try it on the sample first
 
