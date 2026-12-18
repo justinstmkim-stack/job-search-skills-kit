@@ -250,9 +250,6 @@ def slug(s):
     return re.sub(r"[^a-z0-9]+", "-", (s or "").lower()).strip("-")[:60] or "job"
 
 
-SCREEN_ROWS = 6   # the "what they screen on" table shows at most this many rows
-
-
 def build_card(folder, rank=None):
     folder = os.path.abspath(folder)
     brief = load(os.path.join(folder, "brief.json"), {}) or {}
@@ -270,8 +267,7 @@ def build_card(folder, rank=None):
         "pay": brief.get("pay", ""), "job_url": brief.get("url", ""), "apply_url": brief.get("apply_url", ""),
         "why": brief.get("why", ""), "gaps": brief.get("gaps", ""), "source": brief.get("found_via", ""),
         "scan_date": dt.date.today().isoformat(), "rank": rank if rank is not None else brief.get("rank"),
-        "jd_brief": {k: (brief.get(k)[:SCREEN_ROWS] if k == "screen" else brief.get(k))
-                     for k in ("summary", "snapshot", "screen", "success", "methods", "nice", "watch") if brief.get(k)},
+        "jd_brief": {k: brief.get(k) for k in ("summary", "snapshot", "screen", "success", "methods", "nice", "watch") if brief.get(k)},
         "jd_parse": brief.get("parse") or {}, "status": "review", "job_folder": folder,
     }
     if doc_id.startswith("li-"):
@@ -282,13 +278,7 @@ def build_card(folder, rank=None):
             text = f.read()
         m = re.search(r"## Description\s*\n(.*)", text, re.S)
         doc["jd_text"] = re.sub(r"\n{3,}", "\n\n", (m.group(1) if m else text)).strip()
-    if not resume and base.get("experience"):
-        # Not tailored yet: show the base resume so the person can start editing now. tailor-resume replaces it.
-        resume, source = base, "base"
-    else:
-        source = "tailored"
     if resume:
-        doc["resume_source"] = source
         header = dict(base.get("header") or {})
         header.update(resume.get("header") or {})
         header["education"] = resume.get("education") or base.get("education")
@@ -319,10 +309,6 @@ def cmd_card(a):
     with LOCK:
         cur = read_doc("suggestions/" + doc_id) or {}
         keep = {k: cur[k] for k in USER_FIELDS if k in cur}
-        if cur.get("resume_source") == "base" and doc.get("resume_source") == "tailored":
-            # tailor-resume started from their edits and comments on the base resume, so the tailored copy replaces them
-            for k in ("resume_edit", "line_comments", "general_comment"):
-                keep.pop(k, None)
         if cur.get("status") in ("approved", "shipped", "passed"):
             keep["status"] = cur["status"]   # a decision the person made stays
         write_doc("suggestions/" + doc_id, {**doc, **keep})

@@ -22,12 +22,6 @@ Read **`profile/resume-rules.md` first, in full**: it's the rulebook grown from 
 overrides anything below. Then `profile/experience-bank.md` (the only source of facts), `profile/about-me.md`,
 `profile/base-resume.json`, and the job's `brief.json`.
 
-**If the pick is already in the tracker** (grade-job posts picks with the base resume), read its entry first. When it
-has `resume_edit`, `line_comments` or `general_comment`, the person has started on the base resume: start from
-`resume_edit`, keep every line they wrote unless a rule below forbids it (then say why in `agent_reply`), and apply
-their comments as review-and-ship step 2 does. Posting the tailored card then replaces the base copy and clears those
-fields, because they're now inside the tailored resume.
-
 Rules that never bend:
 - **Truth.** Every claim traces to a bank fact. Never invent a number, tool, title, scope or outcome. Respect every
   "Don't claim" item. Company context ("as sales grew to…") is never their result. A missing requirement is a gap,
@@ -103,8 +97,7 @@ python3 scripts/check_resume.py <job>
 
 ## 5. Hand it over
 
-- **With a tracker** (build-tracker): post it there for review (build-tracker explains how); it replaces the base
-  resume the card showed. The person edits, comments
+- **With a tracker** (build-tracker): post it there for review (build-tracker explains how). The person edits, comments
   and approves there; review-and-ship builds the final PDF.
 - **Without one:** show the summary lines and the red notes in chat, and give the paths of the DRAFT and ANNOTATED
   files. Ask for changes; when they're happy, review-and-ship (or step 4 again) makes the final PDF.

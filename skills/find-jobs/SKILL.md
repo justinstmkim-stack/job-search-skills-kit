@@ -44,6 +44,17 @@ or ask: target titles, levels to skip, cities, remote, how fresh.
 | `skip_companies` | Job boards that relist other companies' jobs, and companies they'd never join |
 | `limits` | `max_new_per_run` (40), `max_tailor_per_run` (5), `seconds_between_requests` (1) |
 
+**Always ask where to look, the sample included,** as its own question with the choices spelled out. They can pick
+any mix:
+
+> Where should I look for jobs? Pick any:
+> 1. **Company career pages:** the companies on your watchlist, checked directly (recommended)
+> 2. **Web search:** finds companies you haven't heard of, then checks each posting is still open (recommended)
+> 3. **LinkedIn:** off unless you turn it on. Read the note in sources.md first: LinkedIn's terms don't allow
+>    automated access, so it's your call and your risk.
+
+Save the answer in `sources`. They can change it anytime ("change my job sources").
+
 Show the search back in plain words ("Senior Product Designer roles in Austin within 50 miles or US remote, posted in
 the last 3 days, skipping manager and director") and confirm.
 

@@ -38,10 +38,6 @@ and merge.
 
 ## 3. Approved → ship
 
-If the pick still shows the base resume (`resume_source: "base"`: approved before it was tailored), tailor it first
-(tailor-resume, starting from their `resume_edit`) so every line has a red note and passes the check, then ship.
-Their wording stays; tell them in `agent_reply` if a line had to change and why.
-
 1. **Their version.** Use `resume_edit` exactly (summary, bullets, skills). Apply any comments first (step 2); don't
    ship if one can't be applied. Skills typed with commas become items joined with " · ". If they added a fact that
    isn't in the bank, ask before shipping and add it once they confirm.

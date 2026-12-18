@@ -24,11 +24,10 @@ A run is often unattended: **don't ask questions mid-run.** Anything that needs 
 2. **Find** (find-jobs): `scan`, then the web search and `verify --run <stamp>` if `web_search` is on. `PARTIAL`
    (LinkedIn slowed down) → carry on with what it found. "Another scan is running" → skip to step 6.
 3. **Grade** (grade-job) every candidate, newest first: gates, rough grade, `brief.json` for the ones that pass. Write
-   `decisions.json` (pick = S, A or B; skip = everything else) and run `find_jobs.py record <stamp>`. Post each pick
-   to the tracker right away (grade-job step 6): it shows with the base resume until it's tailored.
+   `decisions.json` (pick = S, A or B; skip = everything else) and run `find_jobs.py record <stamp>`.
 4. **Tailor** (tailor-resume) each pick in order (best grade, then fewest applicants if known, then newest), up to
-   `limits.max_tailor_per_run`. Post each one that passes its check to the tracker (build-tracker); it replaces the
-   base resume. Picks past the cap stay in the tracker with the base resume; say so.
+   `limits.max_tailor_per_run`. Post each one that passes its check to the tracker (build-tracker). Picks past the cap
+   stay graded; say so.
 5. **Log the run** in the tracker: `scans/<stamp>` with `run_at`, `label`, `scanned`, `new_real`, `picks`,
    `dropped_not_real`, and `near_misses` (C and D grades: grade, role, company, url, one-line note).
 6. **Email** (track-applications), if an email tool is connected.

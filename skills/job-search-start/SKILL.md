@@ -72,7 +72,7 @@ Only create what's needed. A folder used just for mock interviews needs `profile
    (`"sample"` or `"real"`).
    - **Sample:** copy the five files in build-experience-bank's `sample-profile/` folder into `profile/`, set
      `"name": "Alex Rivera (sample)"`, and copy find-jobs' `search-template.json` to
-     `search/search.json` as is (UX research roles in Chicago and US remote). Tell them everything will be for Alex, a
+     `search/search.json` (UX research roles in Chicago and US remote). Its job sources are still asked in step 4. Tell them everything will be for Alex, a
      made-up person, and that `profile/` gets replaced when they set up for real. Mark steps 1 and 2 done.
    - **Real:** mark step 1 done and go to build-experience-bank.
 4. **Then walk the rest of the map, one step at a time** (below): tracker, find jobs, first picks, review and ship,
@@ -95,7 +95,7 @@ Setup
   ✓ 1. Folder                    your job-search folder
   ✓ 2. Profile                   sample person: Alex Rivera (already filled in)
   ▶ 3. Tracker (you are here)    generate the page where you review, edit and approve jobs and resumes   ~5 min
-  ○ 4. Find jobs                 set the roles, places and companies to look for, then run a first search   ~10 min
+  ○ 4. Find jobs                 choose your job sources, roles and places, then run a first search   ~10 min
   ○ 5. First picks               grade the matches, tailor a resume, post it to the tracker   ~10 min
   ○ 6. Review and ship           edit and approve in the tracker; the final PDF is built   ~5 min
   ○ 7. Schedule                  run the search twice a day (optional)   ~5 min

@@ -6,15 +6,14 @@ database. Entries are JSON objects at `<collection>/<id>`. IDs: letters, numbers
 Read an entry before changing it, and change only the fields you mean to (merge). Never overwrite what the person
 wrote: `resume_edit`, `line_comments`, `general_comment`, `notes`, or a stage they set themselves.
 
-## `suggestions/<job id>`: picks (base resume until tailored, then the red-line resume)
+## `suggestions/<job id>`: picks with a tailored resume
 
 | Field | Written by | What |
 |---|---|---|
 | company, role, level, grade, score, applicants, location, workplace, posted, pay, job_url, apply_url, why, gaps, source, scan_date, rank | agent | Job info (`tracker.py card` fills these from `brief.json`) |
-| `jd_brief` | agent | `summary`, `snapshot`, `screen` [{ask, weight, evidence, fit}] (6 rows at most), `success`, `methods`, `nice`, `watch` |
+| `jd_brief` | agent | `summary`, `snapshot`, `screen` [{ask, weight, evidence, fit}], `success`, `methods`, `nice`, `watch` |
 | `jd_parse`, `jd_text` | agent | The parsed post and its description text |
 | `header` | agent | Name and contact line, education |
-| `resume_source` | agent | `base` (the base resume, not tailored yet) or `tailored`. Posting a tailored card over a `base` one clears `resume_edit`, `line_comments` and `general_comment`: tailor-resume has already folded them in |
 | `resume` | agent | `headline`, `summary`, `summary_notes`, `experience` [{company, dates, title, location, bullets, notes}], `skills`, `skills_notes`, `annotation_key` |
 | `status` | both | `review` → `changes_requested` / `approved` / `passed` (page); `shipped` (agent) |
 | `resume_edit` | page | The person's working copy, saved as they type. Ship from this |

@@ -30,7 +30,7 @@ Setup
   ✓ 1. Folder                    your job-search folder
   ✓ 2. Profile                   sample person: Alex Rivera (already filled in)
   ▶ 3. Tracker (you are here)    generate the page where you review, edit and approve jobs and resumes   ~5 min
-  ○ 4. Find jobs                 set the roles, places and companies to look for, then run a first search   ~10 min
+  ○ 4. Find jobs                 choose your job sources, roles and places, then run a first search   ~10 min
   ○ 5. First picks               grade the matches, tailor a resume, post it to the tracker   ~10 min
   ○ 6. Review and ship           edit and approve in the tracker; the final PDF is built   ~5 min
   ○ 7. Schedule                  run the search twice a day (optional)   ~5 min
