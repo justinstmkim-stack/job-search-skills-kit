@@ -43,6 +43,34 @@ Setup
     Mock interview  practice for a specific job, with a scorecard
 ```
 
+## Full kit or free chat: what you get
+
+The full kit needs a **coding agent**: an AI that works in a folder on your computer and runs the kit's small Python
+scripts. Claude Code is one (it needs a paid Claude plan or an API account); Codex, Cursor and Gemini CLI are others,
+each with its own plans. A **chat app** (free Claude, ChatGPT or Gemini in a browser) can't open your folder or run
+scripts, so it gets the thinking parts but not the automation.
+
+| | Coding agent (full kit) | Free chat app |
+|---|---|---|
+| **Experience bank** | Saved in your folder and read every time | Text you keep and paste in, or keep in a project |
+| **Find jobs** | Scans every company on your watchlist, searches the web, checks each link is still open and new, and remembers what you've seen | You find posts yourself and paste them in |
+| **Grade a job** | Yes | Yes, for a post you paste |
+| **Tailored resume** | Red note on every line, and a script fails any number, title or date that isn't in your bank | The text with notes; you check every number yourself |
+| **Final PDF** | One page, built and checked | You copy the text into your own document |
+| **Tracker** | A page to edit lines, approve and follow every application | None |
+| **Learns your edits** | Same edit twice becomes a rule, applied from then on | Only if you keep the rulebook and paste it in |
+| **Email updates** | Reads your inbox (read-only) and updates each application's stage | No |
+| **Runs on its own** | Twice a day, or any schedule | No |
+| **Mock interviews** | Yes | Yes, nearly the same |
+
+**In short:** a free chat app is enough to grade a job, tailor a resume as text and practice interviews. Finding
+jobs, the truth check, the PDF, the tracker and anything automatic need a coding agent. On a free plan, expect to hit
+usage limits sooner: the skill's instructions and your bank fill much of each conversation.
+
+To use a skill in a chat app, give it the skill's `SKILL.md` (for example
+[grade-job](skills/grade-job/SKILL.md), [tailor-resume](skills/tailor-resume/SKILL.md) or
+[mock-interview](skills/mock-interview/SKILL.md)) and your experience bank, then paste the job post.
+
 ## Installation
 
 Claude Code, as a plugin:
