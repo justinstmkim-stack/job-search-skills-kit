@@ -63,6 +63,9 @@ def numbers_in(text):
 
 def main():
     args = sys.argv[1:]
+    if any(a in ("-h", "--help") for a in args):
+        print(__doc__)
+        sys.exit(0)
     pdf_arg = None
     if "--pdf" in args:
         i = args.index("--pdf")
@@ -75,6 +78,9 @@ def main():
         print(__doc__)
         sys.exit(2)
     folder = os.path.abspath(args[0])
+    if not os.path.isfile(os.path.join(folder, "resume.json")):
+        print("No resume.json in %s. Give the job folder that holds resume.json." % folder)
+        sys.exit(2)
     resume = json.loads(read(os.path.join(folder, "resume.json")))
     profile = find_profile(folder)
     if not profile:
