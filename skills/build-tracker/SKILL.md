@@ -82,7 +82,8 @@ const CONFIG = { title: "Job Application Tracker", picks: true, followUpDays: 7 
 
 ## 4. Post to it (other skills call this)
 
-- **A pick** (tailor-resume made a resume that passed its check): local, `tracker.py card <job folder> --rank N`;
+- **A pick**, twice: when grade-job grades it S to B (the card shows their base resume so they can start editing),
+  and again when tailor-resume's resume passes its check (the red-line resume replaces it). Local, `tracker.py card <job folder> --rank N`;
   Claude page, as in 2b. Rank = the order to review (best grade first, then fewest applicants, then newest).
 - **A run** (run-job-search): `scans/<stamp>` with the counts and near misses.
 - **An application**: create or merge `applications/<id>` (fields in data-format.md).
