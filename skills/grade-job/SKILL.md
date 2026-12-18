@@ -13,7 +13,7 @@ Work in the person's job-search folder (see job-search-start). Needs `profile/ab
 `profile/experience-bank.md`. Without them, grade against a pasted resume and say the grade is rougher; offer
 build-experience-bank.
 
-**Setup map.** If `job-search.json` has `"setup"` with `"finished": false`, this is step 5 (First picks) of the setup map: start by showing the map with this step marked ▶ (the map and how to draw it are in job-search-start; the step names are in `setup.steps`), and the step is done once tailor-resume has posted the first pick.
+**Setup map.** If `job-search.json` has `"setup"` with `"finished": false`, this is step 5 (First picks) of the setup map: start by showing the map with this step marked ▶ and "(you are here)" (the map and how to draw it are in job-search-start; the step names are in `setup.steps`), and the step is done once tailor-resume has posted the first pick.
 
 ## 1. Get the post
 

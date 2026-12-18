@@ -12,7 +12,7 @@ Work in the person's job-search folder (see job-search-start). The skeleton is i
 `index.html` (the page) and `tracker.py` (a small local server and command-line tool, standard library only). The
 data shape is in [data-format.md](data-format.md).
 
-**Setup map.** If `job-search.json` has `"setup"` with `"finished": false`, this is step 3 (Tracker) of the setup map: start by showing the map with this step marked ▶ (the map and how to draw it are in job-search-start; the step names are in `setup.steps`), and when it's done, add 3 to `done` and show the map again with the next step current.
+**Setup map.** If `job-search.json` has `"setup"` with `"finished": false`, this is step 3 (Tracker) of the setup map: start by showing the map with this step marked ▶ and "(you are here)" (the map and how to draw it are in job-search-start; the step names are in `setup.steps`), and when it's done, add 3 to `done` and show the map again with the next step current.
 
 ## 1. Pick a kind
 

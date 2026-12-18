@@ -26,16 +26,18 @@ made-up sample to try first) and routes you to the right skill. During setup it 
 steps ahead, with rough times, so you always know what's next:
 
 ```
-Setup · you are here
-  ✓ 1. Folder            your job-search folder
-  ✓ 2. Profile           sample person: Alex Rivera (already filled in)
-  ▶ 3. Tracker           the page where you review, edit and approve   ~5 min
-  ○ 4. Job search        what to look for and where, then a first search   ~10 min
-  ○ 5. First picks       grade the matches, tailor a resume, post it   ~10 min
-  ○ 6. Review and ship   edit and approve in the tracker; the final PDF is built   ~5 min
-  ○ 7. Email             stage updates from your inbox (optional)   ~5 min
-  ○ 8. Schedule          run it twice a day (optional)   ~5 min
-  Anytime: mock interview
+Setup
+  ✓ 1. Folder                    your job-search folder
+  ✓ 2. Profile                   sample person: Alex Rivera (already filled in)
+  ▶ 3. Tracker (you are here)    generate the page where you review, edit and approve jobs and resumes   ~5 min
+  ○ 4. Find jobs                 set the roles, places and companies to look for, then run a first search   ~10 min
+  ○ 5. First picks               grade the matches, tailor a resume, post it to the tracker   ~10 min
+  ○ 6. Review and ship           edit and approve in the tracker; the final PDF is built   ~5 min
+  ○ 7. Schedule                  run the search twice a day (optional)   ~5 min
+
+  Anytime
+    Email sync      sync to your inbox to automatically update each application's status from the emails you receive
+    Mock interview  practice for a specific job, with a scorecard
 ```
 
 ## Installation

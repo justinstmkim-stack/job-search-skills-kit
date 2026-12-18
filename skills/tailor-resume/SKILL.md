@@ -14,7 +14,7 @@ run the scripts by their full path from the job-search folder (`python3`, or `py
 Needs `profile/experience-bank.md` and `profile/base-resume.json` (build-experience-bank), and the job's folder with
 `post.md` and `brief.json` (grade-job). If the job hasn't been graded, do grade-job first.
 
-**Setup map.** If `job-search.json` has `"setup"` with `"finished": false`, this is step 5 (First picks) of the setup map: start by showing the map with this step marked ▶ (the map and how to draw it are in job-search-start; the step names are in `setup.steps`), and when it's done, add 5 to `done` and show the map again with the next step current.
+**Setup map.** If `job-search.json` has `"setup"` with `"finished": false`, this is step 5 (First picks) of the setup map: start by showing the map with this step marked ▶ and "(you are here)" (the map and how to draw it are in job-search-start; the step names are in `setup.steps`), and when it's done, add 5 to `done` and show the map again with the next step current.
 
 ## 0. Load context, every time
 

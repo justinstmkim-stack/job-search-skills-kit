@@ -13,7 +13,7 @@ The bank is the only source of resume facts. A tailored resume can only be as sp
 the time goes. Work in the person's job-search folder (it has `job-search.json`; see job-search-start). Setup can stop
 and resume: check which `profile/` files already exist before redoing a part.
 
-**Setup map.** If `job-search.json` has `"setup"` with `"finished": false`, this is step 2 (Profile) of the setup map: start by showing the map with this step marked ▶ (the map and how to draw it are in job-search-start; the step names are in `setup.steps`), and when it's done, add 2 to `done` and show the map again with the next step current.
+**Setup map.** If `job-search.json` has `"setup"` with `"finished": false`, this is step 2 (Profile) of the setup map: start by showing the map with this step marked ▶ and "(you are here)" (the map and how to draw it are in job-search-start; the step names are in `setup.steps`), and when it's done, add 2 to `done` and show the map again with the next step current.
 
 ## 1. Before the first question
 

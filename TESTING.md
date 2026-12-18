@@ -8,8 +8,8 @@ About 20–30 minutes. Use a new, empty folder, for example `~/job-search-test`,
 Say **"Set up my job search"** and choose the **sample**.
 - ✅ It checks Python and creates `job-search.json`, `.gitignore`, `profile/` (five sample files) and
   `search/search.json` (UX research roles in Chicago and US remote, LinkedIn off).
-- ✅ Its first reply shows a "you are here" setup map with the eight steps and rough times. After you pick the
-  sample, steps 1 and 2 are ticked and 3 (Tracker) is marked ▶. Each later step shows the map again.
+- ✅ Its first reply shows the setup map: seven steps with rough times, plus email sync and mock interviews under
+  "Anytime". After you pick the sample, steps 1 and 2 are ticked and Tracker reads "(you are here)". Each later step shows the map again.
 
 ## 2. Tracker (2 minutes)
 
