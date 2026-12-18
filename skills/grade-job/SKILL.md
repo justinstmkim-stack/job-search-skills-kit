@@ -99,17 +99,28 @@ mean nothing, and the grade only decides the order. The table in step 5 is what 
 - `job_id`: the find-jobs id, or a short slug (`acme-senior-designer`) for a pasted post.
 - `summary`: what the role is, for which team or product; what the person would mostly do; any big condition
   (contract, on-site days, level, pay if stated). No fit judgment, no praise, no buzzwords. Under ~70 words.
-- `screen`: every must-have plus the center of gravity, most important first (`center` → `must` → `deliverable` →
-  `preferred`). `evidence` is a 3–10 word pointer to a bank fact, never a new claim. `fit`: `strong` (a fact proves
-  it), `partial` (related, not the same), `gap` (missing; say so plainly).
+- `screen`: **6 rows at most**, so it reads at a glance. The center of gravity first, then the must-haves that
+  decide the screen, most important first (`center` → `must` → `deliverable` → `preferred`). Merge asks that one fact
+  answers into one row, and leave out boilerplate (work authorization, "degree or equivalent") unless it's a real
+  blocker. Keep the biggest gap in the six even if it's a deliverable; the full list stays in `parse`. `evidence` is a
+  3–10 word pointer to a bank fact, never a new claim. `fit`: `strong` (a fact proves it), `partial` (related, not the
+  same), `gap` (missing; say so plainly).
 - `snapshot`, `success`, `methods`, `nice`, `watch`: short tags in the post's own terms.
 - `parse` drives the resume: relevance order is center of gravity > must-haves > deliverables > responsibilities >
   preferred.
 - A skipped job only needs the header fields, `gates` ("fail: location"), and `why`.
 
-## 6. Tell the person
+## 6. Post picks to the tracker
+
+If there's a tracker (`job-search.json` → `tracker.mode`), post each pick (S to B) right away, before any tailoring,
+so the person can read it and start editing: local, `python3 tracker/tracker.py card <job folder> --rank N`; Claude
+page, as in build-tracker 2b. With no tailored resume yet, the card carries their base resume (`profile/base-resume.json`),
+marked "Base resume" on the page. tailor-resume later replaces it with the red-line version, starting from their edits.
+Near misses (C, D) and skipped jobs aren't posted.
+
+## 7. Tell the person
 
 One job: the summary, the top of the screen table (strong matches and gaps), the grade with the "rough sort" caveat,
-and the next step (tailor-resume, or skip). Many jobs (from a run): a table sorted by grade, then fewest applicants if
+whether it's in the tracker, and the next step (tailor-resume, or skip). Many jobs (from a run): a table sorted by grade, then fewest applicants if
 known, then newest: grade, role and link, company, where, posted, one-line why, main gap. Then counts of skipped jobs
 by gate.
