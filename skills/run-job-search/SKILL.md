@@ -14,6 +14,8 @@ any step whose skill isn't installed or isn't set up, and say which in the repor
 
 A run is often unattended: **don't ask questions mid-run.** Anything that needs the person goes in the report.
 
+**Setup map.** If `job-search.json` has `"setup"` with `"finished": false`, this is step 8 (Schedule) of the setup map: start by showing the map with this step marked ▶ (the map and how to draw it are in job-search-start; the step names are in `setup.steps`), and when it's done, add 8 to `done` and show the map again with the next step current. Not during an unattended run.
+
 ## A run, step by step
 
 0. **Guard** (scheduled runs): `python3 <this skill's folder>/scripts/run_guard.py <job-search folder>`. `SKIP` → say

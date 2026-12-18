@@ -55,7 +55,9 @@ Only create what's needed. A folder used just for mock interviews needs `profile
    wait.
 2. **Create the folder** where they want it, with `job-search.json`:
    ```json
-   {"name": "", "tracker": {"mode": "none"}, "created": "<today>"}
+   {"name": "", "tracker": {"mode": "none"}, "created": "<today>",
+    "setup": {"profile": "", "steps": ["Folder", "Profile", "Tracker", "Job search", "First picks",
+              "Review and ship", "Email", "Schedule"], "done": [], "skipped": [], "current": 1, "finished": false}}
    ```
    and a `.gitignore` that keeps personal files out of git if they ever version the folder:
    ```
@@ -65,15 +67,61 @@ Only create what's needed. A folder used just for mock interviews needs `profile
    tracker/data/
    *.tsv
    ```
-3. **Sample or real?** Ask once: "Try it first with a made-up sample person (about 15 minutes), or set it up for
-   yourself (30 to 60 minutes of questions)?"
+3. **Sample or real?** Ask once: "Try it first with a made-up sample person (no questions about you), or set it up
+   for yourself (30 to 60 minutes of questions about your work first)?" Save the answer as `setup.profile`
+   (`"sample"` or `"real"`).
    - **Sample:** copy the five files in build-experience-bank's `sample-profile/` folder into `profile/`, set
      `"name": "Alex Rivera (sample)"`, and copy find-jobs' `search-template.json` to
      `search/search.json` as is (UX research roles in Chicago and US remote). Tell them everything will be for Alex, a
-     made-up person, and that `profile/` gets replaced when they set up for real.
-   - **Real:** go to build-experience-bank.
-4. **Then offer the next steps, in order, one at a time:** build-tracker (where they'll review and approve), find-jobs
-   (where to look), track-applications (email), run-job-search (twice a day on a schedule). They can stop anywhere.
+     made-up person, and that `profile/` gets replaced when they set up for real. Mark steps 1 and 2 done.
+   - **Real:** mark step 1 done and go to build-experience-bank.
+4. **Then walk the rest of the map, one step at a time** (below): tracker, job search, first picks, review and ship,
+   email, schedule. They can skip a step or stop anywhere, and pick it up later with "continue setup".
+
+## The setup map ("you are here")
+
+From the reply to their first setup message onward, show the map so they always know where they are, what's next and
+roughly how long it takes. Show it:
+
+- in that first reply (step 1 current), before the first question;
+- each time a step finishes or is skipped, with the next step marked current;
+- when they come back ("continue setup", or any job-search skill used while setup isn't finished).
+
+Draw it in a plain code block so it lines up in any app. ✓ done, ▶ you are here, ○ to come, – skipped:
+
+```
+Setup · you are here
+  ✓ 1. Folder            your job-search folder
+  ✓ 2. Profile           sample person: Alex Rivera (already filled in)
+  ▶ 3. Tracker           the page where you review, edit and approve   ~5 min
+  ○ 4. Job search        what to look for and where, then a first search   ~10 min
+  ○ 5. First picks       grade the matches, tailor a resume, post it   ~10 min
+  ○ 6. Review and ship   edit and approve in the tracker; the final PDF is built   ~5 min
+  ○ 7. Email             stage updates from your inbox (optional)   ~5 min
+  ○ 8. Schedule          run it twice a day (optional)   ~5 min
+  Anytime: mock interview
+```
+
+Step 2 reads "sample person: Alex Rivera (already filled in)" for the sample, or "your experience bank: questions about
+your work   30–60 min" for a real setup. Under the map, one line on what happens in the current step and what you
+need from them. Keep the times as written; they're rough.
+
+Save progress in `job-search.json` so any skill can redraw the map, even one installed on its own:
+
+```json
+"setup": {
+  "profile": "sample",
+  "steps": ["Folder", "Profile", "Tracker", "Job search", "First picks", "Review and ship", "Email", "Schedule"],
+  "done": [1, 2], "skipped": [], "current": 3, "finished": false
+}
+```
+
+If they only want some parts (say, just mock interviews), mark the steps they don't want as skipped rather than
+walking them through everything. If they say to stop showing the map, set `"finished": true`.
+
+Each step is done by its skill: 2 build-experience-bank (or the sample copy), 3 build-tracker, 4 find-jobs, 5 grade-job
+then tailor-resume, 6 review-and-ship, 7 track-applications, 8 run-job-search. When the last step is done or skipped,
+set `"finished": true`, show the map once more with everything ticked, and stop showing it.
 
 ## Rules every job-search skill follows
 

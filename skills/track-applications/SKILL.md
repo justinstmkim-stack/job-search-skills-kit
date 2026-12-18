@@ -14,6 +14,8 @@ Work in the person's job-search folder (see job-search-start). Applications live
 `applications.md` in the job-search folder: one Markdown table row per application (company, role, stage, applied on,
 next follow-up, last update).
 
+**Setup map.** If `job-search.json` has `"setup"` with `"finished": false`, this is step 7 (Email) of the setup map: start by showing the map with this step marked ▶ (the map and how to draw it are in job-search-start; the step names are in `setup.steps`), and when it's done, add 7 to `done` and show the map again with the next step current.
+
 ## Rules
 
 - **Read only.** Search and read; never send, reply, draft, forward, label, archive, trash or mark anything.

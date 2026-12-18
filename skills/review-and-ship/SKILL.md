@@ -17,6 +17,8 @@ scripts. Read `job-search.json` for the tracker kind:
 - **Claude page:** the artifact database tools with the slug. A tracker comment that reaches you ("Approved: ship
   <Company> (suggestions/<id>)") means do it now, then reply in that comment's thread with the result.
 
+**Setup map.** If `job-search.json` has `"setup"` with `"finished": false`, this is step 6 (Review and ship) of the setup map: start by showing the map with this step marked ▶ (the map and how to draw it are in job-search-start; the step names are in `setup.steps`), and when it's done, add 6 to `done` and show the map again with the next step current.
+
 ## 1. Find what to do
 
 Read every `suggestions` entry whose `status` is `approved`, `changes_requested` or `passed`, and any in `review`

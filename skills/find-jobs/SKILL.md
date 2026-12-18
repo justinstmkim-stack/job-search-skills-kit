@@ -14,6 +14,8 @@ folder next to this file. Run the script from the job-search folder by its full 
 `python3 <this skill's folder>/scripts/find_jobs.py <command>` (on Windows, `py` instead of `python3`). It needs
 Python 3.9+ and nothing else.
 
+**Setup map.** If `job-search.json` has `"setup"` with `"finished": false`, this is step 4 (Job search) of the setup map: start by showing the map with this step marked ▶ (the map and how to draw it are in job-search-start; the step names are in `setup.steps`), and when it's done, add 4 to `done` and show the map again with the next step current.
+
 ## Where jobs come from
 
 Read [sources.md](sources.md) once before the first search; it explains each source and its limits.

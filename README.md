@@ -4,17 +4,14 @@ Skills that guide an AI coding agent (Claude Code, Codex, Cursor and others) thr
 read what each one really screens on, tailor a one-page resume from your real experience, review and approve it in
 your own tracker, keep applications current from your email, and practice interviews.
 
-I built the first version for my own job search as a UX researcher. These skills are that setup rebuilt so anyone can use
+I built the first version for my own search as a UX researcher. These skills are that setup rebuilt so anyone can use
 it, for any role, with my details taken out. Use all of them, or only the parts you want: each skill works on its own. The write-up of why
 and how is at [jusutaki.me/side-projects/job-search](https://jusutaki.me/side-projects/job-search/).
 
 ## Why skills for a job search
 
-Job searching is a full-time job in itself. It runs end to end: finding roles, tailoring a resume, applying, following up, and preparing for interviews. Each phase lives somewhere different. My resume sat in a Google Doc where I made my edits, notes about my work were scattered across Claude chats, and openings were on LinkedIn or HiringCafe. Nothing tied them together, so it was hard to keep track of where everything stood.
-
-Interview prep is the most crucial part and the hardest to practice. It takes repetition and honest feedback, and a second person to run mock interviews isn’t always available. I built this kit to keep the whole search in one place, from the first job post to the last interview, with a mock interviewer that’s ready whenever I am.
-
-These skills do the mechanical parts and leave every decision to you:
+Applying well is slow. Every post needs a careful read, a tailored resume and follow-up, and most of that work is
+mechanical. These skills do the mechanical parts and leave every decision to you:
 
 - **Every resume line comes from your own facts.** An experience bank holds what you've actually done. A checker
   fails any resume with a number that isn't in it, a changed title or date, or a second page.
@@ -25,7 +22,21 @@ These skills do the mechanical parts and leave every decision to you:
 - **It learns your taste.** Make the same edit twice and it becomes a rule, so you never say it a third time.
 
 **[job-search-start](skills/job-search-start/SKILL.md)** is the entry point. It sets up a job-search folder (or a
-made-up sample to try first) and routes you to the right skill.
+made-up sample to try first) and routes you to the right skill. During setup it shows a "you are here" map of the
+steps ahead, with rough times, so you always know what's next:
+
+```
+Setup · you are here
+  ✓ 1. Folder            your job-search folder
+  ✓ 2. Profile           sample person: Alex Rivera (already filled in)
+  ▶ 3. Tracker           the page where you review, edit and approve   ~5 min
+  ○ 4. Job search        what to look for and where, then a first search   ~10 min
+  ○ 5. First picks       grade the matches, tailor a resume, post it   ~10 min
+  ○ 6. Review and ship   edit and approve in the tracker; the final PDF is built   ~5 min
+  ○ 7. Email             stage updates from your inbox (optional)   ~5 min
+  ○ 8. Schedule          run it twice a day (optional)   ~5 min
+  Anytime: mock interview
+```
 
 ## Installation
 
@@ -92,7 +103,7 @@ flowchart LR
 run-job-search puts these in order: tracker decisions first, then find, grade, tailor, post to the tracker, check
 email, and a short report.
 
-## Where jobs can be sourced from 
+## Where jobs come from
 
 - **Company career pages.** Most companies post jobs through an applicant system (Greenhouse, Lever, Ashby, Workable,
   SmartRecruiters, Workday) that publishes a public job feed. You keep a watchlist of companies; each scan reads their
