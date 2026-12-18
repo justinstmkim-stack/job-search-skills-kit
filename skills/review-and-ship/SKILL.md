@@ -62,7 +62,8 @@ Their wording stays; tell them in `agent_reply` if a line had to change and why.
 4. **Record.**
    - The pick: `status: "shipped"`, `shipped_at`, `final_pdf_path` (keep `resume_edit` as is).
    - Create or merge `applications/<id>`: stage `ready`, `origin: "agent"`, company, role, grade, applicants,
-     job_url, workplace, `resume_file`, `last_update` and an `updates` entry "Resume ready" (source agent). Their
+     job_url, workplace, `resume_file`, and one update `{"date": "<today>", "source": "agent", "text": "Resume
+     ready"}`, appended to `updates` and also written as `last_update` (the same object, not a timestamp). Their
      "I applied" click, or the email check, moves it to `applied`.
    - `outcomes.tsv` in the job-search folder (create with the header
      `job_id	company	role	grade	shipped_on	resume_pdf	lead_lines	outcome	heard_on	notes`): one row, outcome

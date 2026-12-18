@@ -32,7 +32,7 @@ wrote: `resume_edit`, `line_comments`, `general_comment`, `notes`, or a stage th
 | `applied_on`, `next_follow_up`, `follow_up_note` | Dates (YYYY-MM-DD) and what's owed |
 | `source`, `origin` | Where it came from; `origin` is `agent` (a pick) or `own` (they applied on their own) |
 | `resume_file` | The PDF that was sent |
-| `last_update`, `updates` | `{date, source: agent / email / you, text}`; `updates` is the history, newest last |
+| `last_update`, `updates` | Each update is an object, `{"date": "YYYY-MM-DD", "source": "agent" \| "email" \| "you", "text": "…"}`. `updates` is the history, newest last; `last_update` is a copy of the newest entry (the whole object, never just a date: the page shows it as "AGENT · Dec 18 · Resume ready") |
 | `notes` | The person's own notes. Never overwrite |
 
 The job id for an application is the same as its pick's, so the two stay linked. For jobs found elsewhere, use a

@@ -64,7 +64,7 @@ Never move a stage backward, and never overwrite a stage or notes the person set
 | Not moving forward, position filled | `rejected` | none |
 
 Add an `updates` entry `{date, source: "email", text}` per meaningful email (one plain sentence: who, what, what's
-next) and set `last_update` to the newest. If they owe a reply (pick a time, send availability), say so in
+next) and set `last_update` to a copy of the newest entry (the whole object, not just its date). If they owe a reply (pick a time, send availability), say so in
 `follow_up_note`. No reply 21 days after applying → `no_response`.
 
 Not every application sends an email (one-click applies often don't). A `ready` application with no confirmation:
