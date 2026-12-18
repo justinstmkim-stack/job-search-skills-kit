@@ -14,7 +14,7 @@ wrote: `resume_edit`, `line_comments`, `general_comment`, `notes`, or a stage th
 | `jd_brief` | agent | `summary`, `snapshot`, `screen` [{ask, weight, evidence, fit}] (6 rows at most), `success`, `methods`, `nice`, `watch` |
 | `jd_parse`, `jd_text` | agent | The parsed post and its description text |
 | `header` | agent | Name and contact line, education |
-| `resume_source` | agent | `base` (the base resume, not tailored yet) or `tailored`. Posting a tailored card over a `base` one clears `resume_edit`, `line_comments` and `general_comment`: tailor-resume has already folded them in |
+| `resume_source` | agent | `base` (the base resume with grade-job's `base_notes`, not tailored yet) or `tailored`. Posting a tailored card over a `base` one clears `resume_edit`, `line_comments` and `general_comment`: tailor-resume has already folded them in |
 | `resume` | agent | `headline`, `summary`, `summary_notes`, `experience` [{company, dates, title, location, bullets, notes}], `skills`, `skills_notes`, `annotation_key` |
 | `status` | both | `review` → `changes_requested` / `approved` / `passed` (page); `shipped` (agent) |
 | `resume_edit` | page | The person's working copy, saved as they type. Ship from this |

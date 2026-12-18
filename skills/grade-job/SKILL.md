@@ -93,7 +93,13 @@ mean nothing, and the grade only decides the order. The table in step 5 is what 
   ],
   "success": ["…"], "methods": ["…"], "nice": ["…"], "watch": ["3 days a week in office"],
   "parse": {"center_of_gravity": "…", "must_haves": ["…"], "deliverables": ["…"], "responsibilities": ["…"],
-            "preferred": ["…"], "hard_filters": ["…"], "keywords": ["…"]}
+            "preferred": ["…"], "hard_filters": ["…"], "keywords": ["…"]},
+  "base_notes": {
+    "summary_notes": ["A — JD: \"own end-to-end design\" → Led the checkout redesign end to end."],
+    "experience_notes": [["S — JD: \"…\" → …", "B — JD: \"…\" → …"], ["C — JD: \"…\" → …"]],
+    "skills_notes": ["B — JD: \"…\" → …"],
+    "annotation_key": ["Grades: S hits their top ask · A strong · B solid · C partial · D weak.", "Not covered anywhere: …"]
+  }
 }
 ```
 - `job_id`: the find-jobs id, or a short slug (`acme-senior-designer`) for a pasted post.
@@ -108,14 +114,20 @@ mean nothing, and the grade only decides the order. The table in step 5 is what 
 - `snapshot`, `success`, `methods`, `nice`, `watch`: short tags in the post's own terms.
 - `parse` drives the resume: relevance order is center of gravity > must-haves > deliverables > responsibilities >
   preferred.
+- `base_notes` (picks only): a red note for **every line of `profile/base-resume.json` as it is**, so the tracker can
+  show the base resume marked up against this post before it's tailored. Same format and grades as tailor-resume:
+  `"<GRADE> — JD: \"<the post's exact words>\" → <one plain sentence on how this line matches>"`, in line order
+  (`summary_notes`; `experience_notes`, one list per job, one note per bullet; `skills_notes`). A line that answers
+  nothing in the post gets `"D — JD: none → <what it shows instead>"`, so weak lines stand out. `annotation_key`:
+  the grades line and "Not covered anywhere: …" quoting the asks no line meets (or "none").
 - A skipped job only needs the header fields, `gates` ("fail: location"), and `why`.
 
 ## 6. Post picks to the tracker
 
 If there's a tracker (`job-search.json` → `tracker.mode`), post each pick (S to B) right away, before any tailoring,
 so the person can read it and start editing: local, `python3 tracker/tracker.py card <job folder> --rank N`; Claude
-page, as in build-tracker 2b. With no tailored resume yet, the card carries their base resume (`profile/base-resume.json`),
-marked "Base resume" on the page. tailor-resume later replaces it with the red-line version, starting from their edits.
+page, as in build-tracker 2b. With no tailored resume yet, the card carries their base resume (`profile/base-resume.json`)
+with the red notes from `base_notes`, marked "Base resume" on the page. tailor-resume later replaces it with the red-line version, starting from their edits.
 Near misses (C, D) and skipped jobs aren't posted.
 
 ## 7. Tell the person

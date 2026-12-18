@@ -38,7 +38,7 @@ Say **"Grade this job and tailor my resume"** with a match from step 3, or paste
 - ✅ A job folder in `jobs/` with `post.md` and `brief.json`: a plain summary, and a table of what the job screens on
   next to Alex's evidence (strong, partial, gap). The grade comes with a note that it's a rough sort.
 - ✅ A one-page `…_DRAFT.docx`, an `…_ANNOTATED.pdf` with a red note on every line, and `RESULT=PASS` from the check.
-- ✅ Right after grading, a pick (B or better) appears in the tracker with Alex's base resume, marked "Base resume",
+- ✅ Right after grading, a pick (B or better) appears in the tracker with Alex's base resume, marked "Base resume", a red note on every line,
   so you can edit lines before tailoring. The "what they screen on" table has 6 rows at most.
 - ✅ After tailoring, the red-line resume replaces it and keeps any edits you made (reload the page).
 

@@ -533,7 +533,7 @@ function renderPane(p) {
   const resume = !R ? `<div class="hint">Your resume appears here once your profile has a base resume (build-experience-bank), or once the agent tailors one.</div>` : `<div class="resume">
       <div class="resume-head"><h2>${locked ? "Shipped resume" : p.resume_source === "base" ? "Base resume" : "Red-line resume"}</h2>
         <div class="meter" id="meter"><span id="meterTxt">Checking fit…</span><span class="bar"><i id="meterBar" style="width:0%"></i></span></div></div>
-      ${p.resume_source === "base" && !locked ? `<div class="hint">Not tailored to this job yet. Edit lines or comment now: when your agent tailors it, it starts from your edits and adds a red note to every line.</div>` : ""}
+      ${p.resume_source === "base" && !locked ? `<div class="hint">Not tailored to this job yet. The red notes show which part of the post each line answers, and how strongly. Edit lines or comment now: when your agent tailors it, it starts from your edits.</div>` : ""}
       ${(R.annotation_key || []).length ? `<div class="keybox">${R.annotation_key.map(k => `<div>${esc(k)}</div>`).join("")}</div>` : ""}
       ${R.headline !== undefined ? `<div class="rs"><h3>Headline</h3><div class="items"><div>${ta("h.0", R.headline || "", locked)}${locked ? "" : `<div class="under">${cbtn("h.0")}</div>`}${cmt("h.0")}</div></div></div>` : ""}
       <div class="rs"><h3>Summary</h3><div class="items">${(R.summary || []).map((b, i) => `<div class="item"><span class="dot">•</span><div>${ta(`s.${i}`, b, locked)}${under(`s.${i}`, (R.summary_notes || [])[i])}${locked ? "" : `<div class="under">${cbtn(`s.${i}`)}</div>`}${cmt(`s.${i}`)}</div></div>`).join("")}</div></div>

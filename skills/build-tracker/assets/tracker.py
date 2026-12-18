@@ -250,6 +250,17 @@ def slug(s):
     return re.sub(r"[^a-z0-9]+", "-", (s or "").lower()).strip("-")[:60] or "job"
 
 
+def with_base_notes(base, notes):
+    """The base resume with grade-job's red notes for this job (brief.json "base_notes"), line for line."""
+    r = json.loads(json.dumps(base))
+    r["summary_notes"] = notes.get("summary_notes") or []
+    r["skills_notes"] = notes.get("skills_notes") or []
+    r["annotation_key"] = notes.get("annotation_key") or []
+    for j, n in zip(r.get("experience") or [], notes.get("experience_notes") or []):
+        j["notes"] = n or []
+    return r
+
+
 SCREEN_ROWS = 6   # the "what they screen on" table shows at most this many rows
 
 
@@ -284,7 +295,7 @@ def build_card(folder, rank=None):
         doc["jd_text"] = re.sub(r"\n{3,}", "\n\n", (m.group(1) if m else text)).strip()
     if not resume and base.get("experience"):
         # Not tailored yet: show the base resume so the person can start editing now. tailor-resume replaces it.
-        resume, source = base, "base"
+        resume, source = with_base_notes(base, brief.get("base_notes") or {}), "base"
     else:
         source = "tailored"
     if resume:
@@ -294,13 +305,15 @@ def build_card(folder, rank=None):
         header["education"] = resume.get("education") or base.get("education")
         doc["header"] = header
         doc["resume"] = {
-            "headline": resume.get("headline", ""), "font": resume.get("font") or base.get("font", ""),
+            "font": resume.get("font") or base.get("font", ""),
             "annotation_key": resume.get("annotation_key") or [], "summary": resume.get("summary") or [],
             "summary_notes": resume.get("summary_notes") or [],
             "experience": [dict({k: j.get(k) for k in ("company", "dates", "title", "location")},
                                 bullets=j.get("bullets") or [], notes=j.get("notes") or []) for j in resume.get("experience") or []],
             "skills": resume.get("skills") or [], "skills_notes": resume.get("skills_notes") or [],
         }
+        if source == "tailored" or resume.get("headline"):
+            doc["resume"]["headline"] = resume.get("headline", "")
         drafts = glob.glob(os.path.join(folder, "Resume_*_DRAFT.docx"))
         if drafts:
             doc["draft_docx_path"] = drafts[0]
