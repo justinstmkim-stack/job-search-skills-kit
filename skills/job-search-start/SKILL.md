@@ -105,7 +105,7 @@ app can't do and say why in a few words. Skip anything they've already answered.
 | Step | Question | Choices |
 |---|---|---|
 | 2. Scan | "2. Scan: when should I look for new jobs?" | **On a schedule, and when you ask:** runs by itself, for example twice a day; you pick the times after the first run works · **Only when you ask** |
-| 3. Grade and tailor | "3. Grade and tailor: what do you want to see for each job?" | **The grade, why, and the resume:** a grade from S to F, and what they screen on next to your evidence · **The evidence and the resume, no grade** |
+| 3. Grade and tailor | "3. Grade and tailor: what do you want to see for each job?" | **The grade, why, and the resume:** a grade from S to F, and what they screen on next to your experience · **Your experience and the resume, no grade:** the same table, without a score |
 | 4. Review | "4. Review: where do you want to review and approve?" | **Your own Claude page:** private, on claude.ai, opens on any device · **A page on this computer:** your data stays in files here, and the page works while it's running · **In the chat:** no page, you approve by saying so |
 | 5. Track | "5. Track: how should stages stay up to date?" | **From your email, and by hand:** I read it, never send or change anything · **By hand:** you change the stage or tell me |
 | 6. Mock interview | No setting. Say so in one line: "6. Mock interview is ready whenever you are. Say 'mock interview for Acme'." | |

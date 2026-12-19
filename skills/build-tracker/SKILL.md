@@ -108,7 +108,7 @@ const CONFIG = { title: "Job Application Tracker", picks: true, followUpDays: 7 
 
 ## 5. Show them around
 
-Open it and walk through one pick: the job summary, the table of what they screen on with their evidence, the rough
+Open it and walk through one pick: the job summary, the table of what they screen on with their experience, the rough
 grade (a sort, not a measurement), clicking a resume line to edit it, comments, then Approve, Send for revision, or
 Pass. Say what Approve does: you build the PDF from exactly what's on the page and mark the job as submitted, and
 **Not submitted yet** undoes that if they haven't sent it. Then the applications list: stages and follow-up dates.

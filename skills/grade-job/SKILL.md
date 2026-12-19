@@ -3,7 +3,7 @@ name: grade-job
 description: >
   Use when someone asks whether a job fits them, "what is this job really asking for?", "summarize this post",
   "should I apply?", or when find-jobs has candidates to sort. Reads the post section by section, applies pass/fail
-  gates, gives a rough fit grade for sorting, and writes the short summary and "what they screen on → your evidence"
+  gates, gives a rough fit grade for sorting, and writes the short summary and "what they screen on → your experience"
   table that the tracker and the resume are built from.
 ---
 
@@ -130,6 +130,8 @@ mean nothing, and the grade only decides the order. The table in step 5 is what 
 - A skipped job only needs the header fields, `gates` ("fail: location"), and `why`.
 
 ## 6. Post picks to the tracker
+
+Say "your experience", never "evidence", in anything they read. `evidence` is only a field name in `brief.json`.
 
 If there's a tracker (`job-search.json` → `tracker.mode`), post each pick (S to B) right away, before any tailoring,
 so the person can read it and start editing: local, `python3 tracker/tracker.py card <job folder> --rank N`; Claude

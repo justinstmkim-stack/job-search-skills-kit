@@ -51,7 +51,7 @@ Spoken length ≈ words ÷ 150 per minute. Score each answer 1–5 on five crite
 |---|---|
 | Direct | The first sentence answers the question |
 | Concise | Within the target length; nothing after the point lands |
-| Evidence | A specific story, their own role ("I"), a real number from the bank |
+| Experience | A specific story, their own role ("I"), a real number from the bank |
 | Fit | Tied to this company's moment or the job post |
 | Landing | Ends cleanly and ties back to the question or role |
 

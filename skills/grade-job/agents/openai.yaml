@@ -1,6 +1,6 @@
 interface:
   display_name: "Grade Job"
-  short_description: "Summarize a job post, check the gates, and map what it screens on to your evidence."
+  short_description: "Summarize a job post, check the gates, and map what it screens on to your experience."
   default_prompt: "Use $grade-job to tell me if this job fits me."
 policy:
   allow_implicit_invocation: true

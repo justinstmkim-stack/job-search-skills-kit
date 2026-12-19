@@ -167,7 +167,7 @@ def main():
         if not (brief.get("summary") or "").strip():
             style("brief.json: no summary (the short job summary the tracker shows)")
         if not brief.get("screen"):
-            style("brief.json: no screen table (what they screen on, your evidence, match)")
+            style("brief.json: no screen table (what they screen on, your experience, match)")
     else:
         warn("No brief.json yet (grade the job before posting it to the tracker)")
 
