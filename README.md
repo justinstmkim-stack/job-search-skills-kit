@@ -12,7 +12,8 @@ it, for any role, with my details taken out. The write-up of why and how is at
 
 1. **Intake.** You share your resume and talk through your work. That becomes your experience bank, the only place your
    resume lines come from.
-2. **Scan.** It searches the web for new jobs that match, when you ask or on a schedule.
+2. **Scan (optional).** It searches the web for new jobs that match, when you ask or on a schedule. Already have jobs in
+   mind? Skip this and bring your own job links or descriptions.
 3. **Grade and tailor.** It grades how well each job fits you and drafts a one-page resume for it.
 4. **Review.** You check the grade, edit the resume and approve it. Approving builds the PDF and marks the job as
    submitted. You send it in yourself.
@@ -124,7 +125,7 @@ starts. Each also works on its own.
 |---|---|---|---|
 | Start | [job-search-start](skills/job-search-start/SKILL.md) | Shows how it works, asks which parts you want, sets up your folder | Yes |
 | 1. Intake | [build-experience-bank](skills/build-experience-bank/SKILL.md) | Interviews you and turns your resume and stories into the facts every resume line comes from | Yes |
-| 2. Scan | [find-jobs](skills/find-jobs/SKILL.md) | Finds new postings on company career pages and the web, and on LinkedIn if you turn it on | Optional |
+| 2. Scan | [find-jobs](skills/find-jobs/SKILL.md) | Finds new postings on company career pages and the web, and on LinkedIn if you turn it on | Optional. You can bring your own job links or descriptions |
 | 3. Grade and tailor | [grade-job](skills/grade-job/SKILL.md) | Reads the post, grades the fit, and lists what they screen on next to your evidence | Yes. Tailoring is built on it, but you can turn the grade off |
 | 3. Grade and tailor | [tailor-resume](skills/tailor-resume/SKILL.md) | Writes a one-page resume from your bank, with a red note on every line saying what it answers | Yes |
 | 4. Review | [build-tracker](skills/build-tracker/SKILL.md) | Makes the page where you read grades, edit resumes, approve and follow applications | Optional |

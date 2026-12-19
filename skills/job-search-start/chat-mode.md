@@ -19,7 +19,8 @@ ask what they'd like to do. Skip the rest of this section.
 >
 > 1. **Intake.** You share your resume and tell me about your work. That becomes your experience bank, the only place
 >    your resume lines come from.
-> 2. **Scan.** I search the web for new jobs that match, when you ask.
+> 2. **Scan (optional).** I search the web for new jobs that match, when you ask. Or skip this and bring your own job
+>    links or descriptions.
 > 3. **Grade and tailor.** I grade how well each job fits you and draft a one-page resume for it.
 > 4. **Review.** You check the grade and ask for changes. When you approve, I give you the final version and mark the
 >    job as submitted. You send it in yourself.

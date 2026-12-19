@@ -15,7 +15,7 @@ The kit is one loop with six steps. Step 1 happens once. Steps 2 to 6 repeat and
 | Step | What happens | Skill |
 |---|---|---|
 | 1. Intake | Their resume and stories become the experience bank, the only source of resume lines | build-experience-bank |
-| 2. Scan | New jobs from the web, when they ask or on a schedule | find-jobs; run-job-search for the schedule |
+| 2. Scan (optional) | New jobs from the web, when they ask or on a schedule. Or they bring their own job links or descriptions | find-jobs; run-job-search for the schedule |
 | 3. Grade and tailor | How well each job fits, and a one-page resume for it | grade-job, then tailor-resume |
 | 4. Review | They read the grade, edit and approve; the PDF is built and the job is marked submitted | build-tracker for the page, review-and-ship |
 | 5. Track | Every application's stage, from their email or by hand | track-applications |
@@ -58,7 +58,8 @@ Your first reply starts with this, as written (translate it if they write in ano
 >
 > 1. **Intake.** You share your resume and tell me about your work. That becomes your experience bank, the only place
 >    your resume lines come from.
-> 2. **Scan.** I search the web for new jobs that match, when you ask or on a schedule.
+> 2. **Scan (optional).** I search the web for new jobs that match, when you ask or on a schedule. Or skip this and bring
+>    your own job links or descriptions.
 > 3. **Grade and tailor.** I grade how well each job fits you and draft a one-page resume for it.
 > 4. **Review.** You check the grade, edit the resume and approve it. Approving builds the PDF and marks the job as
 >    submitted. You send it in yourself.
@@ -81,7 +82,7 @@ In the same reply, ask both questions:
 
 > **Which parts do you want?** Intake and the tailored resume are always on. Say "all", or give me the letters.
 >
-> a. **Scan**: I search the web for new jobs that match
+> a. **Scan**: I search the web for new jobs that match (without it, you send me job links or descriptions)
 > b. **Schedule**: the scan runs by itself, for example twice a day
 > c. **Grade**: I score how well each job fits you and show you why
 > d. **Tracker page**: one page to see the grades, edit your resume and approve it
