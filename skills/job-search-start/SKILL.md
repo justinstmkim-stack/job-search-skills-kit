@@ -112,8 +112,13 @@ app can't do and say why in a few words. Skip anything they've already answered.
 
 Then, last, as its own question:
 
-> **Who is this for?** Try it with a made-up person first (about 20 minutes, no questions about you), or set it up for
-> yourself (30 to 60 minutes talking about your work)?
+> **Test run first, or set it up for you?**
+>
+> - **Test run** (about 20 minutes). Go through the steps you picked as Alex, a made-up UX researcher whose resume and
+>   stories are already filled in. Nothing about you is needed. It's a quick way to see if this is worth your time.
+> - **Set it up for me** (30 to 60 minutes). We start with your resume and talk about your work.
+
+Suggest the test run if they're new to the kit.
 
 Say their choices back in one or two lines. Then go on.
 
@@ -151,9 +156,8 @@ applications.md
 
 - **Made-up person** (`setup.profile: "sample"`): copy the five files in build-experience-bank's `sample-profile/`
   folder into `profile/`, set `"name": "Alex Rivera (sample)"`, and copy find-jobs' `search-template.json` to
-  `search/search.json` (UX research roles in Chicago and US remote; step 2 still asks where to look). Tell them
-  everything will be for Alex, a made-up person, and that `profile/` gets replaced when they set up for real. Intake is
-  done.
+  `search/search.json` (UX research roles in Chicago and US remote; step 2 still asks where to look). Intake is
+  done. Then introduce Alex and follow "The test run" below.
 - **Themselves** (`"real"`): start the intake (build-experience-bank).
 
 ### 5. Show the map, then go one step at a time
@@ -163,6 +167,43 @@ later with "continue setup".
 
 If the first scan finds nothing, don't stall: for the sample, use grade-job's `sample-job-post.md`; for a real search,
 ask for a job link or post they've seen, or widen the dates.
+
+## The test run
+
+The point is to let someone see every step quickly and decide if the kit is worth their time. Before the map, introduce
+Alex, as written:
+
+> **Meet Alex Rivera.** Alex is made up, so you can see how this works before sharing anything about yourself.
+>
+> - **Job:** Senior UX Researcher in Chicago, 6 years in
+> - **Now:** Northwind Pay, payments for small businesses. Alex's research shaped a reminders feature, and overdue invoices
+>   fell 18%
+> - **Before:** Bluebird Market, an online marketplace for handmade goods
+> - **Looking for:** senior or lead research roles, in Chicago or remote in the US, ideally in fintech or tools for small
+>   businesses
+> - **Won't take:** jobs that require a PhD or are mostly statistics
+>
+> Alex's intake is already done: the resume, stories and preferences are filled in, the way yours would be after we talk.
+> The jobs we find are real postings, so please don't apply as Alex.
+
+(Leave out the last line if they left scanning out.) Then keep it moving:
+
+- At each step, say in one line what they're about to see and what it would look like with their own information. Give them
+  the exact words to say next, and do one job only.
+- Suggest a choice whenever you ask something, so they can just say yes. Don't ask them to make up facts about Alex.
+- Don't turn on a schedule or connect email unless they ask. Say in one line what each would do, and mark Schedule as
+  skipped.
+
+**When the steps they picked are done, or they've seen enough,** end with this, and wait:
+
+> **That's the whole kit.** With your own information, the one big difference is the intake: 30 to 60 minutes talking about
+> your work, once. After that, it's what you just saw, with your experience and your jobs. **Want to set it up for you?**
+
+If yes, keep Alex's files apart from theirs: move `profile/`, `search/`, `jobs/`, `tracker/`, `applications.md`,
+`outcomes.tsv` and `mock-scores.tsv` (the ones that exist) into `test-run/`. In `job-search.json`, keep `parts`, clear
+`name`, set `tracker` back to `{"mode": "none", "wanted": …}`, `setup.profile` to `"real"`, and start `setup` again from
+"1. Intake". A Claude page made for Alex stays as it is; they get a new one of their own. Then start the intake. If no,
+leave it there: no follow-up questions.
 
 ## The setup map ("you are here")
 

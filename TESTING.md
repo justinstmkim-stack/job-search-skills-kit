@@ -13,7 +13,8 @@ Answer **"all"**.
 - ✅ Now the settings, one question per step, each starting with the step's number: when to scan, what to see for each job,
   where to review, how stages stay up to date. Then who it's for.
 
-Pick a schedule, the grade, a tracker page, by hand, and the made-up person.
+Pick a schedule, the grade, a tracker page, by hand, and the test run.
+- ✅ It introduces Alex: job, past work, what Alex is looking for and won't take.
 - ✅ It creates `job-search.json` (your choices are under `parts`), `.gitignore`, `profile/` (five sample files) and
   `search/search.json` (UX research roles in Chicago and US remote, LinkedIn off).
 - ✅ It shows a map with Intake ticked and "2. Scan (you are here)". Each later step shows the map again.
@@ -95,7 +96,9 @@ and say **"start"**.
 
 ## When you're done
 
-Delete the test folder. To set up for real, make a new folder and say "Set up my job search" again.
+- ✅ After the last step it says that's the whole kit, and asks if you want to set it up for yourself.
+
+Say yes and Alex's files move to `test-run/`, then your own intake starts. Otherwise, delete the test folder.
 
 ## Testing the scripts without an agent
 

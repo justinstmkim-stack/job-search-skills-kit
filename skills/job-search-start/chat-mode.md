@@ -56,7 +56,12 @@ ask what they'd like to do. Skip the rest of this section.
 Change a line if it isn't true here (for example, they connected their email to this chat, or they're in a project that
 keeps files). Wait for their answer. Then ask the one setting a chat has: "For the final resume, should I write a new one-page
 file, or list what to change in your own document so it keeps your design?" Save their choices in the notes file, leave out
-parts they don't want, and start the intake.
+parts they don't want. Last, ask:
+
+> **Test run first, or start with you?** In a test run (about 15 minutes) you go through the steps as Alex, a made-up UX
+> researcher, so you can see if this is worth your time before sharing anything about yourself.
+
+If they want the test run, follow "Test run" at the end of this file. Otherwise start the intake.
 
 ## 1. Intake
 
@@ -174,3 +179,23 @@ a project, if this app has them).
 - **They apply.** Never fill in an application, sign in to a job site or contact anyone for them. "Submitted" in the
   table is a label, not something you did.
 - **Their details stay here.** Never put them in links or searches. Search for titles and places, not for the person.
+
+## Test run
+
+Introduce Alex in a few lines, then go through the steps they picked with one job. Say in one line what each step shows,
+suggest the next thing to say, and don't ask them for facts about Alex. If no open job fits, write a short made-up post and
+call it made up. Real postings may come up, so ask them not to apply as Alex. Everything true about Alex:
+
+- **Alex Rivera,** made up. Senior UX Researcher in Chicago, 6 years in UX research. US citizen.
+- **Wants:** senior or lead research roles without managing people, in Chicago or remote in the US, ideally in fintech,
+  marketplaces or tools for small businesses. **Won't take:** a required PhD, mostly statistics, agencies.
+- **Northwind Pay,** Senior UX Researcher, 2022 to now (small-business payments). Led a diary study and 24 interviews on how
+  owners chase late invoices; it shaped the reminders feature, and overdue invoices fell 18% in its first quarter. Runs a
+  1,200-person survey on payout trust every quarter. Mentored 2 junior researchers.
+- **Bluebird Market,** UX Researcher, 2019 to 2022 (marketplace for handmade goods). Ran 40+ usability tests on seller
+  onboarding; the redesign raised completed listings from new sellers by 11%. Card sort and tree test for the help center;
+  search exits dropped by a third.
+- **Tools:** Qualtrics, Dovetail, Figma, basic SQL. **Don't claim:** managing people, or advanced statistics.
+
+At the end, say that with their own information the big difference is the intake, 30 to 60 minutes talking about their work,
+once. Ask if they want to start it. If so, drop Alex completely: none of Alex's facts go in their notes file.

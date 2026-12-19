@@ -57,6 +57,16 @@ These skills do the mechanical parts and leave every decision to you:
   anyone, and reads email read-only.
 - **It learns your taste.** Make the same edit twice and it becomes a rule, so you never say it a third time.
 
+## Try it before you put your own information in
+
+You can do a test run first. You go through the steps as **Alex Rivera**, a made-up senior UX researcher in Chicago whose
+resume, work stories and preferences are already filled in. Nothing about you is needed, and it takes about 20 minutes.
+
+You see Alex get a real job graded, a resume tailored for it, and a practice interview. Then you decide if the kit is worth
+your time. If it is, you start your own intake, and Alex's files are kept apart from yours.
+
+Follow the steps below, and pick **Test run** when setup asks.
+
 ## Get started
 
 Two ways in, depending on the AI you have. Not sure which? See [Which AI to use](#which-ai-to-use).
@@ -111,7 +121,8 @@ npx skills add https://github.com/justinstmkim-stack/job-search-kit
    the app you're using.
 2. You pick the steps you want, then go through the settings for those: a schedule or not, where to review, email or by
    hand.
-3. You choose a made-up person to try it with (about 20 minutes), or yourself (30 to 60 minutes of talking).
+3. You choose a [test run](#try-it-before-you-put-your-own-information-in) as a made-up person (about 20 minutes), or
+   setting it up for yourself (30 to 60 minutes of talking).
 4. Then the intake starts. In an agent app, a map shows where you are:
 
 ```
@@ -204,7 +215,8 @@ yet, one click puts it back. Ask your agent to change the stages, columns or col
   saves you from rewriting every resume by hand.
 - **Trust the table, not the grade.** The grade is a rough sort. How the job description matches your experience, point by point, is what
   tells you whether to apply.
-- **Try the sample first.** Say "set up my job search" and choose the made-up person: a full run, about 20 minutes. See
+- **Do the test run first.** Say "set up my job search" and pick the test run: every step as a made-up person, about 20
+  minutes. See
   [TESTING.md](TESTING.md).
 
 ## Privacy and safety
