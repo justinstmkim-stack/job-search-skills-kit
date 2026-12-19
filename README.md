@@ -56,26 +56,53 @@ These skills do the mechanical parts and leave every decision to you:
 
 ## Get started
 
-**In an app that works on your computer** (Claude Code, Codex and others like them). In Claude Code, add it as a plugin:
+Two ways in, depending on the AI you have. Not sure which? See [Which AI to use](#which-ai-to-use).
+
+### In an app that works on your computer (Claude Code, Codex and others)
+
+1. **Make a folder** for your job search, for example `job-search` in your Documents. Everything the kit makes is saved
+   there.
+2. **Download the kit:** [get the ZIP](https://github.com/justinstmkim-stack/job-search-kit/archive/refs/heads/main.zip),
+   or click the green **Code** button at the top of this page, then **Download ZIP**. Unzip it and move the
+   `job-search-kit-main` folder into your job search folder.
+3. **Open your job search folder in your app.** In the Claude app: the Code tab, a new session, then pick the folder.
+4. **Add the skills.** Paste this into the chat:
+
+   > Copy every folder in `job-search-kit-main/skills` into this project's skills folder (`.claude/skills` for Claude
+   > Code, `.agents/skills` for Codex and most others).
+
+5. **Start a new session** in the same folder, so it loads the skills, and say **"Set up my job search."**
+
+You'll need Python 3.9 or newer, and something that makes PDFs (Pages or Word on a Mac, Word on Windows, or LibreOffice
+anywhere). Setup checks for Python. An email connector and a web search tool are optional.
+
+<details>
+<summary>Prefer the command line?</summary>
+
+These replace steps 2 and 4. In Claude Code in a terminal, add the kit as a plugin:
 
 ```
 /plugin marketplace add justinstmkim-stack/job-search-kit
 /plugin install job-search@job-search-kit
 ```
 
-In any other agent app, use [npx skills](https://github.com/vercel-labs/skills), or copy the folders in `skills/` into
-your app's skills folder:
+In any other agent app, run [npx skills](https://github.com/vercel-labs/skills) from your job search folder (it needs
+Node.js):
 
 ```bash
 npx skills add https://github.com/justinstmkim-stack/job-search-kit
 ```
 
-Then say **"Set up my job search."**
+</details>
 
-**In a chat** (Claude, ChatGPT, Gemini, free or paid). Download [chat-mode.md](skills/job-search-start/chat-mode.md),
-start a new chat, attach it with your resume, and say **"start"**. That one file is the whole kit.
+### In a chat (Claude, ChatGPT or Gemini, free or paid)
 
-**What happens first:**
+1. **Download one file:** open [chat-mode.md](skills/job-search-start/chat-mode.md) and click the download button at the
+   top right of the file. It's the whole kit.
+2. **Start a new chat** and attach that file and your resume.
+3. Say **"start"**.
+
+### What happens next
 
 1. It shows you the six steps and tells you what works differently in the app you're using, if anything.
 2. You pick the parts you want.
@@ -94,10 +121,6 @@ Anytime
     5. Track                  sync to your inbox to update each application's status from the emails you receive
     6. Mock interview         practice for a specific job, with a scorecard
 ```
-
-**You'll need**, for an agent app: Python 3.9 or newer (nothing else to install), and something that makes PDFs (Pages
-or Word on a Mac, Word on Windows, or LibreOffice anywhere). An email connector and a web search tool are optional. A
-chat needs nothing.
 
 ## Which AI to use
 

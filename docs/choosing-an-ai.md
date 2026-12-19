@@ -73,9 +73,11 @@ how each model is described in the model menu. If you only have one model, use i
 
 ## Adding the kit
 
+The README has the [steps, starting with the download](../README.md#get-started). In short:
+
 | App | How |
 |---|---|
-| Claude Code | `/plugin marketplace add justinstmkim-stack/job-search-kit`, then `/plugin install job-search@job-search-kit` |
+| Claude Code | Copy the folders in `skills/` into `.claude/skills` in your job search folder. Or, in a terminal: `/plugin marketplace add justinstmkim-stack/job-search-kit`, then `/plugin install job-search@job-search-kit` |
 | Codex, Antigravity, Grok Build | `npx skills add https://github.com/justinstmkim-stack/job-search-kit`, or copy the folders in `skills/` into `.agents/skills` in your job-search folder |
 | Any chat | Attach [chat-mode.md](../skills/job-search-start/chat-mode.md) and your resume, and say "start" |
 

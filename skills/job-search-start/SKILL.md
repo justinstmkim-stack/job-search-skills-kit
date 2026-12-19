@@ -99,7 +99,8 @@ the scan.
 
 ### 4. Create the folder
 
-Where they want it (suggest `~/job-search`), with `job-search.json`:
+Where they want it, with `job-search.json`. If the folder that's open was made for this (it's empty, or holds only the kit),
+suggest using it as it is, with no second folder inside. Otherwise suggest `~/job-search`.
 
 ```json
 {
