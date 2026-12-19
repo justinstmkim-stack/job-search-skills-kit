@@ -61,21 +61,27 @@ and summary, not just the title. Buzzwords add no weight: translate them to plai
 
 ## 3. Gates (pass or fail; one fail and it's skipped, with the reason)
 
-This is the filter that does the real work.
+**Be generous here.** People don't need to match every requirement to apply: posts often describe an ideal candidate. A
+missing tool, skill, method or industry, or being a year or two short, is a gap to show in the table, never a reason to
+skip. When a gate is a close call, it passes, with the doubt in `watch`.
 - **Real:** not a relist on behalf of another company, not a job already seen.
 - **Role:** one of their targets or a close neighbor (`about-me.md`).
-- **Level:** within their levels, judged from years and scope in the post.
+- **Level:** within their levels or close, judged from years and scope in the post. Skip only a clear mismatch, such as an
+  internship or a director role for a mid-level person.
 - **Location:** on-site or hybrid near a city they listed, or remote open to their country. Read the post, not just
   the location field. If the post never says, that's not a fail: keep it, put "location not listed" in `watch`, and
   leave it to them.
-- **No hard blocker:** a required degree, license, clearance, tool or skill the bank doesn't support, or anything in
-  their hard no's.
+- **No hard blocker:** only what they truly can't get around: a license, clearance or work authorization the job can't be
+  done without, a required degree with no "or equivalent experience", or anything in their hard no's.
 
 ## 4. Rough fit grade (for sorting only)
 
 Score 0–100: **domain 30 · skills and methods 20 · level and scope 20 · must-haves covered 20 · draw 10**.
 Grade **S** 85+ · **A** 75–84 · **B** 65–74 · **C** 60–64 · **D** 45–59 · **F** under 45. Picks are S to B; C and D are
 near misses.
+
+Score must-haves by how many they cover, with part credit for related experience. Don't expect all of them: covering
+most is a strong match. Never hide a gap to lift the grade.
 
 Say this plainly whenever a grade comes up: the points inside each part are a judgment call, a few points either way
 mean nothing, and the grade only decides the order. The table in step 5 is what to rely on.

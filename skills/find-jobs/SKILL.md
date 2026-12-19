@@ -37,6 +37,10 @@ Read [sources.md](sources.md) once before the first search; it explains each sou
 `search/search.json`. Start from `search-template.json` (next to this file) and fill it from `profile/about-me.md`,
 or ask: target titles, levels to skip, cities, remote, how fresh.
 
+**Keep the search wide.** They don't need to match every requirement to apply, so include close titles and neighboring
+levels, and skip only what they said no to. Never drop a job at this stage over a missing skill, tool or years: grade-job
+shows the gaps and they decide.
+
 | Key | What it does |
 |---|---|
 | `title_include` | A title must contain one of these (lowercase substrings), e.g. `["research"]`, `["designer"]`, `["nurse"]` |

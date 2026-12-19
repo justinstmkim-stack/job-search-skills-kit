@@ -42,7 +42,7 @@ the map out of unattended runs.
    1. Picks and near misses in one table (grade, role and link, company, where, posted, applicants if known, one-line
       why, main gap), then one line of counts: scanned, dropped as not real, skipped by gate. Under it, any Workday
       links the site wouldn't show you, for them to open and judge.
-   2. Where to review: the tracker link (`job-search.json`). "Read the summary and what they screen on, click a line
+   2. Where to review: the tracker link (`job-search.json`). "Read the summary and how well it matches your experience, click a line
       to edit or comment, then Approve, Send for revision, or Pass."
    3. What step 1 did (submitted, with the PDF paths; revised; passed).
    4. Inbox changes and anything to act on (a reply owed, an interview coming up).

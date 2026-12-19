@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Job Application Tracker</title>
-<meta name="claude:search" content="A job application tracker. It lists picked job openings, each with a short job summary, what the job screens on next to the applicant's experience, and a tailored resume to edit and approve, then tracks every application's stage from submitted to offer. Dark two-pane review queue, like a job-hunt CRM.">
+<meta name="claude:search" content="A job application tracker. It lists picked job openings, each with a short job summary, how well the job description matches the applicant's experience, and a tailored resume to edit and approve, then tracks every application's stage from submitted to offer. Dark two-pane review queue, like a job-hunt CRM.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap">
@@ -499,7 +499,7 @@ function briefHTML(p) {
     <div class="brief-top"><div class="tags">${tags(b.snapshot)}</div>
 </div>
     ${b.summary ? `<div><div class="lbl">Job summary</div><p class="bsum">${esc(b.summary)}</p></div>` : ""}
-    <div class="lbl">What they screen on → how you fit <span class="hint">(most important first)</span></div>
+    <div class="lbl">How well the job description matches your experience <span class="hint">(most important first)</span></div>
     ${view === "table" ? `<div class="stable"><div class="srow shead"><span></span><span>They screen on</span><span>Your experience</span><span>Fit</span></div>${rows}</div>` : `<div class="scards">${rows}</div>`}
     <div class="tgroups">${group("What success looks like", b.success)}${group("Methods and skills named", b.methods)}${group("Nice to have", b.nice)}${group("Watch-outs", b.watch)}</div>
   </div>`;

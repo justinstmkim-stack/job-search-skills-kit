@@ -38,8 +38,8 @@ No matches? It offers the made-up post in `skills/grade-job/sample-job-post.md` 
 ## 3. Grade and tailor (5 minutes)
 
 Say **"Grade this job and tailor my resume"** with a match from step 2, or with the made-up post.
-- ✅ A job folder in `jobs/` with `post.md` and `brief.json`: a plain summary, and a table of what the job screens on
-  next to Alex's experience (strong, partial, gap), 6 rows at most. The grade comes with a note that it's a rough sort.
+- ✅ A job folder in `jobs/` with `post.md` and `brief.json`: a plain summary, and a table of how well the job
+  description matches Alex's experience (strong, partial, gap), 6 rows at most. The grade comes with a note that it's a rough sort.
 - ✅ A one-page `…_DRAFT.docx`, an `…_ANNOTATED.pdf` with a red note on every line, and `RESULT=PASS` from the check.
 
 **Check the checker:** change a number in the job's `resume.json` (for example 18% → 19%) and say "run the resume

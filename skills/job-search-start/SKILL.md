@@ -77,9 +77,9 @@ answer before they know what the parts are. As written (translate it if they wri
 >
 > **Which of these do you want?**
 >
-> - **2. Scan.** I search the web for new jobs that match you, when you ask or on a schedule. Without it, you bring your own
->   job links or descriptions.
-> - **3. Grade and tailor.** I grade how well each job fits you and show you why, then draft a one-page resume for it.
+> - **2. Scan.** I search the web for new jobs that match you, when you ask or on a schedule. I keep it generous: you don't
+>   need to meet every requirement to apply. Without it, you bring your own job links or descriptions.
+> - **3. Grade and tailor.** I grade how well the job description matches your experience and show you why, then draft a one-page resume for it.
 >   Without it, you still get the resume, just no grade.
 > - **4. Review.** A tracker page where you see the grades, edit the resume and approve it. Approving builds the PDF and
 >   marks the job as submitted; you send it in yourself. Without it, we do this in the chat.
@@ -105,7 +105,7 @@ app can't do and say why in a few words. Skip anything they've already answered.
 | Step | Question | Choices |
 |---|---|---|
 | 2. Scan | "2. Scan: when should I look for new jobs?" | **On a schedule, and when you ask:** runs by itself, for example twice a day; you pick the times after the first run works · **Only when you ask** |
-| 3. Grade and tailor | "3. Grade and tailor: what do you want to see for each job?" | **The grade, why, and the resume:** a grade from S to F, and what they screen on next to your experience · **Your experience and the resume, no grade:** the same table, without a score |
+| 3. Grade and tailor | "3. Grade and tailor: what do you want to see for each job?" | **The grade, why, and the resume:** a grade from S to F, and how well the job description matches your experience, point by point. You don't need to match everything · **The match and the resume, no grade:** the same comparison, without a score |
 | 4. Review | "4. Review: where do you want to review and approve?" | **Your own Claude page:** private, on claude.ai, opens on any device · **A page on this computer:** your data stays in files here, and the page works while it's running · **In the chat:** no page, you approve by saying so |
 | 5. Track | "5. Track: how should stages stay up to date?" | **From your email, and by hand:** I read it, never send or change anything · **By hand:** you change the stage or tell me |
 | 6. Mock interview | No setting. Say so in one line: "6. Mock interview is ready whenever you are. Say 'mock interview for Acme'." | |

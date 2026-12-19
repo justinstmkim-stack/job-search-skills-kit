@@ -48,7 +48,10 @@ These skills do the mechanical parts and leave every decision to you:
 
 - **Every resume line comes from your own facts.** An experience bank holds what you've actually done. A checker
   fails any resume with a number that isn't in it, a changed title or date, or a second page.
-- **You see why.** Each job gets a plain summary and a table of what it screens on next to your experience. Each
+- **You don't need to match everything.** The scan and the grade are generous on purpose, because you don't have to meet
+  every requirement to apply. A missing tool or skill shows up as a gap, and you decide. Only real blockers rule a job out,
+  such as a license you don't have or something on your own "no" list.
+- **You see why.** Each job gets a plain summary and a table of how well the job description matches your experience. Each
   resume line gets a red note saying which part of the post it answers and how strongly.
 - **You decide and you apply.** You edit, approve or pass in your tracker. The agent never applies, never contacts
   anyone, and reads email read-only.
@@ -151,7 +154,7 @@ starts. Each also works on its own.
 | Start | [job-search-start](skills/job-search-start/SKILL.md) | Shows how it works, asks which parts you want, sets up your folder | Yes |
 | 1. Intake | [build-experience-bank](skills/build-experience-bank/SKILL.md) | Interviews you and turns your resume and stories into the facts every resume line comes from | Yes |
 | 2. Scan | [find-jobs](skills/find-jobs/SKILL.md) | Finds new postings on company career pages and the web, and on LinkedIn if you turn it on | Optional. You can bring your own job links or descriptions |
-| 3. Grade and tailor | [grade-job](skills/grade-job/SKILL.md) | Reads the post, grades the fit, and lists what they screen on next to your experience | Yes. Tailoring is built on it, but you can turn the grade off |
+| 3. Grade and tailor | [grade-job](skills/grade-job/SKILL.md) | Reads the post, grades the fit, and shows how well the job description matches your experience | Yes. Tailoring is built on it, but you can turn the grade off |
 | 3. Grade and tailor | [tailor-resume](skills/tailor-resume/SKILL.md) | Writes a one-page resume from your bank, with a red note on every line saying what it answers | Yes |
 | 4. Review | [build-tracker](skills/build-tracker/SKILL.md) | Makes the page where you read grades, edit resumes, approve and follow applications | Optional |
 | 4. Review | [review-and-ship](skills/review-and-ship/SKILL.md) | Builds the final PDF from what you approved, marks the job as submitted, and learns from your edits | Yes |
@@ -199,7 +202,7 @@ yet, one click puts it back. Ask your agent to change the stages, columns or col
   say far more out loud than you'd type. That detail is what makes resume lines and interview answers specific.
 - **Spend the time on the bank.** A resume can only be as specific as your experience bank. An hour of intake
   saves you from rewriting every resume by hand.
-- **Trust the table, not the grade.** The grade is a rough sort. What a job screens on next to your experience is what
+- **Trust the table, not the grade.** The grade is a rough sort. How the job description matches your experience, point by point, is what
   tells you whether to apply.
 - **Try the sample first.** Say "set up my job search" and choose the made-up person: a full run, about 20 minutes. See
   [TESTING.md](TESTING.md).

@@ -42,9 +42,9 @@ ask what they'd like to do. Skip the rest of this section.
 >
 > **If that's OK, which of these do you want?**
 >
-> - **2. Scan.** I search the web for new jobs that match you, when you ask. Without it, you bring your own job links or
->   descriptions.
-> - **3. Grade and tailor.** I grade how well each job fits you and show you why, then draft a one-page resume for it.
+> - **2. Scan.** I search the web for new jobs that match you, when you ask. I keep it generous: you don't need to meet every
+>   requirement to apply. Without it, you bring your own job links or descriptions.
+> - **3. Grade and tailor.** I grade how well the job description matches your experience and show you why, then draft a one-page resume for it.
 >   Without it, you still get the resume, just no grade.
 > - **4. Review** (always on). You ask for changes here, or share your own PDF. When you approve, I give you the final
 >   version and mark the job as submitted. You send it in yourself.
@@ -90,13 +90,15 @@ paste.
 
 ## 3. Grade and tailor
 
-**Grade.** First pass or fail: a target role or a close neighbor, the right level, a place that works, no hard blocker (a
-required degree, license, tool or skill they don't have). Then a rough score out of 100: domain 30, skills and methods
+**Grade.** First pass or fail: a target role or a close neighbor, a level that's right or close, a place that works, no
+hard blocker (a license, clearance or work authorization the job can't be done without, a required degree with no "or
+equivalent experience", or one of their hard no's). Be generous: nobody has to match every requirement to apply. A missing
+tool or skill, or being a year or two short, is a gap to show, never a reason to skip. Then a rough score out of 100: domain 30, skills and methods
 20, level and scope 20, must-haves covered 20, draw 10. **S** 85+, **A** 75–84, **B** 65–74, **C** 60–64, **D** 45–59,
 **F** below. Say that the grade is a rough sort, and that the table is what to rely on. Show:
 
 - 2–3 plain sentences on what the job is;
-- a table of what they screen on, most important first, 6 rows at most: the ask, "your experience" (from the bank), and
+- how well the job description matches their experience, as a table, most important first, 6 rows at most: the ask, "your experience" (from the bank), and
   strong, partial or gap;
 - the main reason it fits and the biggest gap, one line each.
 
