@@ -104,8 +104,10 @@ npx skills add https://github.com/justinstmkim-stack/job-search-kit
 
 ### What happens next
 
-1. It shows you the six steps and tells you what works differently in the app you're using, if anything.
-2. You pick the parts you want.
+1. It welcomes you with a diagram of the six steps and what each one does, and tells you if anything works differently in
+   the app you're using.
+2. You pick the steps you want, then go through the settings for those: a schedule or not, where to review, email or by
+   hand.
 3. You choose a made-up person to try it with (about 20 minutes), or yourself (30 to 60 minutes of talking).
 4. Then the intake starts. In an agent app, a map shows where you are:
 

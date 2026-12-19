@@ -37,6 +37,9 @@ follow-ups that are due first.
 
 ## From email
 
+**They chose by hand** (`parts.email` is false in `job-search.json`)? Skip this section unless they ask you to check their
+email. If they want it every time, set `parts.email: true`.
+
 ### 0. Connect email (first time)
 
 Use whatever email tool the agent has that can search and read mail: a Gmail or Outlook connector or MCP server, for

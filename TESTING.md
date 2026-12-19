@@ -6,17 +6,21 @@ About 20–30 minutes. Use a new, empty folder, for example `~/job-search-test`,
 ## 1. Set up (3 minutes)
 
 Say **"Set up my job search"**.
-- ✅ The first reply is short: the six steps as a numbered list, one line about the app you're in (and what's missing, if
-  anything), then two questions: which parts you want, and whether it's for a made-up person or for you. It asks nothing
-  about your work yet.
+- ✅ The first reply is a welcome: a diagram of the six steps, one line about the app you're in, and what steps 2 to 6 do.
+  It asks which ones you want, and no question box opens yet. It asks nothing about your work.
 
-Answer **"All of it, with the made-up person"**.
+Answer **"all"**.
+- ✅ Now the settings, one question per step, each starting with the step's number: when to scan, what to see for each job,
+  where to review, how stages stay up to date. Then who it's for.
+
+Pick a schedule, the grade, a tracker page, by hand, and the made-up person.
 - ✅ It creates `job-search.json` (your choices are under `parts`), `.gitignore`, `profile/` (five sample files) and
   `search/search.json` (UX research roles in Chicago and US remote, LinkedIn off).
 - ✅ It shows a map with Intake ticked and "2. Scan (you are here)". Each later step shows the map again.
 
-**Try a "no" too:** in another empty folder, say you don't want the schedule or the tracker page.
-- ✅ Those parts read "off" on the map, and it doesn't bring them up again.
+**Try a "no" too:** in another empty folder, answer "3 and 6".
+- ✅ It only asks about the settings for step 3 and who it's for. Scan and Schedule read "off" on the map, and it doesn't
+  bring up the steps you left out again.
 
 ## 2. Scan (5 minutes)
 
@@ -43,7 +47,7 @@ check". ✅ `FAIL: … the number 19 isn't in the experience bank`. Change it ba
 
 ## 4. Review (5 minutes)
 
-It offers to make your tracker page: a Claude page if you're in Claude's apps, or a page on your own computer.
+It makes the kind of tracker page you chose in setup, without asking again.
 - ✅ The job is there with its summary, table, grade and resume. A job that isn't tailored yet shows Alex's base resume,
   marked "Base resume", also with red notes.
 

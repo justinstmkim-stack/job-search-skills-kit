@@ -37,7 +37,7 @@ the map out of unattended runs.
    base resume. Picks past the cap stay in the tracker with the base resume; say so.
 5. **Log the run** in the tracker: `scans/<stamp>` with `run_at`, `label`, `scanned`, `new_real`, `picks`,
    `dropped_not_real`, and `near_misses` (C and D grades: grade, role, company, url, one-line note).
-6. **Email** (track-applications), if an email tool is connected.
+6. **Email** (track-applications), if an email tool is connected and `parts.email` isn't false.
 7. **Report:**
    1. Picks and near misses in one table (grade, role and link, company, where, posted, applicants if known, one-line
       why, main gap), then one line of counts: scanned, dropped as not real, skipped by gate. Under it, any Workday

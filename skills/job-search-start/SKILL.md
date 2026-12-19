@@ -32,8 +32,9 @@ parts, or start fresh in another folder. Never delete or empty their folder your
 
 ## First-time setup
 
-Keep this order: check the app, show how it works, let them pick, then start the intake. Ask nothing about their work
-before that. Keep the first reply short: no file lists, no version numbers unless something is missing.
+Keep this order: check the app, welcome them and show everything it can do, let them pick, go through the settings for
+what they picked, then start the intake. Ask nothing about their work before that. In the welcome: no file lists, no
+version numbers unless something is missing.
 
 ### 1. Check which app you're in (silently)
 
@@ -50,52 +51,71 @@ Judge by what you can do here, not by the app's name. Can you run a command (`py
   computer and may be gone next time. Say so, and ask if that's OK or if they'd rather start in the desktop app, where
   their files stay.
 
-### 2. Show how it works
+### 2. Welcome them and show everything it can do
 
-Your first reply starts with this, as written (translate it if they write in another language):
+This is also their tour of the kit, so they see every option before they set anything. **Send the welcome as a normal
+message and end your turn there. Don't open a multiple-choice question yet:** it would cover the diagram, and they can't
+answer before they know what the parts are. As written (translate it if they write in another language):
 
-> **Here's how this works**
+> **Welcome to your job search kit.** It takes you from your resume to the interview, in six steps:
 >
-> 1. **Intake.** You share your resume and tell me about your work. That becomes your experience bank, the only place
->    your resume lines come from.
-> 2. **Scan (optional).** I search the web for new jobs that match, when you ask or on a schedule. Or skip this and bring
->    your own job links or descriptions.
-> 3. **Grade and tailor.** I grade how well each job fits you and draft a one-page resume for it.
-> 4. **Review.** You check the grade, edit the resume and approve it. Approving builds the PDF and marks the job as
->    submitted. You send it in yourself.
-> 5. **Track.** You see every application's stage, kept current from your email or by hand.
-> 6. **Mock interview.** You practice with the job's post and your own stories. New things you tell me go back into
->    your experience bank.
+> ```
+> 1. Intake (once)
+>    │
+>    ▼
+> Your experience bank ◀──────────────────────────────┐
+>    │                                                │
+>    ▼                                                │
+> 2. Scan ─▶ 3. Grade  ─▶ 4. Review ─▶ 5. Track ─▶ 6. Mock
+>               and tailor                            interview
+> ```
 >
-> You do step 1 once. Steps 2 to 6 keep going, in any order or at the same time, and each round makes the next one
-> better.
+> You do step 1 once. Steps 2 to 6 keep going side by side, and what you say in mock interviews goes back into your bank,
+> so each round gets better.
+>
+> **1. Intake** (always on). You share your resume and tell me about your work. Every resume line comes from that.
+>
+> **Which of these do you want?**
+>
+> - **2. Scan.** I search the web for new jobs that match you, when you ask or on a schedule. Without it, you bring your own
+>   job links or descriptions.
+> - **3. Grade and tailor.** I grade how well each job fits you and show you why, then draft a one-page resume for it.
+>   Without it, you still get the resume, just no grade.
+> - **4. Review.** A tracker page where you see the grades, edit the resume and approve it. Approving builds the PDF and
+>   marks the job as submitted; you send it in yourself. Without it, we do this in the chat.
+> - **5. Track.** Every application's stage and follow-up date in one place, from your email or by hand.
+> - **6. Mock interview.** Practice for a real job, with a scorecard and your answers rewritten in your own words.
+>
+> Say **"all"**, or give me the numbers, like "2, 3 and 6". Next I'll go through the settings for the ones you pick. You can
+> change any of this later.
 
-Then one line about this app, by name:
+Put one line about this app, by name, just before "Which of these do you want?":
 
 - **Nothing missing:** "You're in Claude Code, so all of this works here."
 - **Something missing:** say what, what it means for them, and ask. "You're in Codex. One thing to know: there's no
   email tool here, so you'd update stages by hand until you connect one. Is that OK?"
 
-### 3. Let them pick
+### 3. Go through the settings
 
-In the same reply, ask both questions:
+Only for the steps they picked, in order. If this app has a multiple-choice tool, use it now, one question per step, all
+together if it allows that (Claude Code takes four at a time). Otherwise ask them as a short list. Start each question with
+the step's number and name, say what each choice gets them, and put the one you'd suggest first. Leave out a choice this
+app can't do and say why in a few words. Skip anything they've already answered.
 
-> **Which parts do you want?** Intake and the tailored resume are always on. Say "all", or give me the letters.
->
-> a. **Scan**: I search the web for new jobs that match (without it, you send me job links or descriptions)
-> b. **Schedule**: the scan runs by itself, for example twice a day
-> c. **Grade**: I score how well each job fits you and show you why
-> d. **Tracker page**: one page to see the grades, edit your resume and approve it
-> e. **Track**: every application's stage in one place, from your email or by hand
-> f. **Mock interview**: practice for a real job, with a scorecard
->
-> **Who is it for?** Try it with a made-up person first (no questions about you), or set it up for yourself (30 to 60
-> minutes talking about your work)?
+| Step | Question | Choices |
+|---|---|---|
+| 2. Scan | "2. Scan: when should I look for new jobs?" | **On a schedule, and when you ask:** runs by itself, for example twice a day; you pick the times after the first run works · **Only when you ask** |
+| 3. Grade and tailor | "3. Grade and tailor: what do you want to see for each job?" | **The grade, why, and the resume:** a grade from S to F, and what they screen on next to your evidence · **The evidence and the resume, no grade** |
+| 4. Review | "4. Review: where do you want to review and approve?" | **Your own Claude page:** private, on claude.ai, opens on any device · **A page on this computer:** your data stays in files here, and the page works while it's running · **In the chat:** no page, you approve by saying so |
+| 5. Track | "5. Track: how should stages stay up to date?" | **From your email, and by hand:** I read it, never send or change anything · **By hand:** you change the stage or tell me |
+| 6. Mock interview | No setting. Say so in one line: "6. Mock interview is ready whenever you are. Say 'mock interview for Acme'." | |
 
-If this app has a tool for multiple-choice questions, use it: a–c as one question and d–f as another (more than one
-answer allowed), then who it's for. Put the explanation on each choice, because the list above may be hidden while the
-question is open. Leave out a question they've already answered ("set up the sample"). Don't offer a schedule without
-the scan.
+Then, last, as its own question:
+
+> **Who is this for?** Try it with a made-up person first (about 20 minutes, no questions about you), or set it up for
+> yourself (30 to 60 minutes talking about your work)?
+
+Say their choices back in one or two lines. Then go on.
 
 ### 4. Create the folder
 
@@ -105,8 +125,8 @@ suggest using it as it is, with no second folder inside. Otherwise suggest `~/jo
 ```json
 {
   "name": "", "created": "<today>", "app": "Claude Code",
-  "parts": {"scan": true, "schedule": false, "grade": true, "page": true, "track": true, "mock": true},
-  "tracker": {"mode": "none"},
+  "parts": {"scan": true, "schedule": false, "grade": true, "page": true, "track": true, "email": false, "mock": true},
+  "tracker": {"mode": "none", "wanted": "claude"},
   "setup": {
     "profile": "sample",
     "steps": ["1. Intake", "2. Scan", "3. Grade and tailor", "4. Review", "Schedule"],
@@ -115,7 +135,10 @@ suggest using it as it is, with no second folder inside. Otherwise suggest `~/jo
 }
 ```
 
-and a `.gitignore` that keeps personal files out of git if they ever version the folder:
+`tracker.wanted` is the page they chose, `claude` or `local`; leave it out if they review in the chat (`page: false`). A step
+they left out is `false`.
+
+Add a `.gitignore` that keeps personal files out of git if they ever version the folder:
 
 ```
 profile/
@@ -164,6 +187,7 @@ Anytime
 - Without the tracker page, step 4 reads "edit and approve each resume in this chat; the final PDF is built".
 - With a schedule, the last line reads "the scan runs by itself, at the times you choose   ~5 min". Set it up last, after
   one run has worked.
+- If they chose to track by hand, step 5 reads "see every application's stage, and change it by hand".
 - Leave a part they turned off in the map as "–" with "off".
 
 Under the map, one line on what happens now and what you need from them. Keep the times as written; they're rough.
@@ -176,7 +200,7 @@ showing the map, set `"finished": true`.
 
 ## What each choice changes
 
-`parts` in `job-search.json` holds their choices. No `parts` there means everything is on. Every skill follows this:
+`parts` in `job-search.json` holds their choices. No `parts` there, or a part that isn't listed, means it's on. Every skill follows this:
 
 | Part | When it's off |
 |---|---|
@@ -185,6 +209,7 @@ showing the map, set `"finished": true`.
 | `grade` | No pass/fail, score or grade, in the chat or on the page. Still read the post and write the brief, because tailoring is built from it |
 | `page` | No tracker page (`tracker.mode` stays `"none"`). Show grades and resumes in the chat, they approve by saying so, and applications go in `applications.md` |
 | `track` | Note each submitted job once. No email check, no follow-ups |
+| `email` | Never read their email. They change stages on the page or tell you |
 | `mock` | Don't offer mock interviews |
 
 They can change their mind anytime ("turn on the schedule", "add the tracker page"): update `parts` and run that part's

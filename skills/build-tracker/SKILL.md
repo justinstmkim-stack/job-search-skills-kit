@@ -23,7 +23,8 @@ The page is optional. If they left it out (`parts.page` is false in `job-search.
 in the chat, they approve by saying so, and applications are kept in `applications.md` (data-format.md). If they ask for
 the page later, set `parts.page: true` and go on.
 
-Build it when there's a first pick to show, so it doesn't open empty. Recommend the **Claude page** if you're in one of
+Build it when there's a first pick to show, so it doesn't open empty. If they chose a kind in setup (`tracker.wanted` in
+`job-search.json`), build that one and don't ask again, unless it can't work here. Otherwise recommend the **Claude page** if you're in one of
 Claude's apps and have its artifact tools, and the **local page** anywhere else. Say which one and why, and let them
 choose:
 
@@ -72,7 +73,7 @@ say so and offer the local page.
    ```
    If that's refused because Gmail isn't connected, declare it without `mcp`; email can be added later.
    With Gmail declared, the page searches their inbox (read-only) each time they open it and adds applications it finds
-   there. Say so and ask first. Leave `mcp` out if they left tracking out or want to update stages by hand, and always
+   there. Say so and ask first. Leave `mcp` out if they left tracking out or want to update stages by hand (`parts.email` is false), and always
    for the made-up person (`setup.profile` is `"sample"`): it would put the tester's own applications in Alex's tracker.
 3. In `job-search.json`: `"tracker": {"mode": "claude", "url": "<link>", "slug": "<slug>"}`.
 4. Ask them to open the link signed in to claude.ai and pin it.

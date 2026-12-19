@@ -15,20 +15,21 @@ ask what they'd like to do. Skip the rest of this section.
 
 **Otherwise** your first reply is this, as written (translate it if they write in another language):
 
-> **Here's how this works**
+> **Welcome to your job search kit.** It takes you from your resume to the interview, in six steps:
 >
-> 1. **Intake.** You share your resume and tell me about your work. That becomes your experience bank, the only place
->    your resume lines come from.
-> 2. **Scan (optional).** I search the web for new jobs that match, when you ask. Or skip this and bring your own job
->    links or descriptions.
-> 3. **Grade and tailor.** I grade how well each job fits you and draft a one-page resume for it.
-> 4. **Review.** You check the grade and ask for changes. When you approve, I give you the final version and mark the
->    job as submitted. You send it in yourself.
-> 5. **Track.** I keep a list of your applications. You tell me what's new.
-> 6. **Mock interview.** You practice with the job's post and your own stories. New things you tell me go back into
->    your experience bank.
+> ```
+> 1. Intake (once)
+>    │
+>    ▼
+> Your experience bank ◀──────────────────────────────┐
+>    │                                                │
+>    ▼                                                │
+> 2. Scan ─▶ 3. Grade  ─▶ 4. Review ─▶ 5. Track ─▶ 6. Mock
+>               and tailor                            interview
+> ```
 >
-> You do step 1 once. Steps 2 to 6 keep going, in any order, and each round makes the next one better.
+> You do step 1 once. Steps 2 to 6 keep going, and what you say in mock interviews goes back into your bank, so each round
+> gets better.
 >
 > **You're in a chat, so three things work differently** than in an app that works on your computer, like Claude Code or
 > Codex:
@@ -37,11 +38,25 @@ ask what they'd like to do. Skip the rest of this section.
 > - No schedule. I search when you ask.
 > - I won't remember this in a new chat. I'll give you one notes file to keep and attach next time.
 >
-> **Is that OK?** If so, which parts do you want: scanning, grading, tracking, mock interviews, or all of them? Intake
-> and the tailored resume are always on.
+> **1. Intake** (always on). You share your resume and tell me about your work. Every resume line comes from that.
+>
+> **If that's OK, which of these do you want?**
+>
+> - **2. Scan.** I search the web for new jobs that match you, when you ask. Without it, you bring your own job links or
+>   descriptions.
+> - **3. Grade and tailor.** I grade how well each job fits you and show you why, then draft a one-page resume for it.
+>   Without it, you still get the resume, just no grade.
+> - **4. Review** (always on). You ask for changes here, or share your own PDF. When you approve, I give you the final
+>   version and mark the job as submitted. You send it in yourself.
+> - **5. Track.** I keep a list of your applications, with follow-up dates. You tell me what's new.
+> - **6. Mock interview.** Practice for a real job, with a scorecard and your answers rewritten in your own words.
+>
+> Say **"all"**, or give me the numbers, like "2, 3 and 6". You can change this later.
 
 Change a line if it isn't true here (for example, they connected their email to this chat, or they're in a project that
-keeps files). Leave out parts they don't want. Then start the intake.
+keeps files). Wait for their answer. Then ask the one setting a chat has: "For the final resume, should I write a new one-page
+file, or list what to change in your own document so it keeps your design?" Save their choices in the notes file, leave out
+parts they don't want, and start the intake.
 
 ## 1. Intake
 
