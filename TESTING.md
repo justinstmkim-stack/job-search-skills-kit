@@ -62,8 +62,8 @@ Say **"The company wants a call on Tuesday"** about the job you just approved.
 - ✅ It moves to Recruiter screen, with Tuesday as the follow-up date.
 
 With an email connector, say **"Check my email for application updates"**.
-- ✅ It only searches and reads. For the sample, expect "no changes" (Alex isn't real), plus a line on when it
-  checked, which the tracker shows.
+- ✅ It only searches and reads. With the made-up person it only looks for jobs already in the tracker, so expect "no
+  changes", plus a line on when it checked. None of your own applications should show up.
 
 ## 6. Mock interview (5 minutes)
 

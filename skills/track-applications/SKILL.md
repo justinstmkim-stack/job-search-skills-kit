@@ -66,6 +66,9 @@ alerts, "jobs you may like" digests and newsletters.
 Match by a job link or job ID in the email first, then company and role. A real application or recruiter thread with
 no entry yet (they applied on their own) → create one with `source: "Applied on your own"`, `origin: "own"`.
 
+**With the made-up person** (`setup.profile` is `"sample"` in `job-search.json`), only update jobs already in the tracker.
+The inbox belongs to whoever is testing, so don't add their own applications or repeat what's in their emails.
+
 ### 3. Update the stage
 
 Never move a stage backward, and never overwrite a stage or notes the person set themselves.

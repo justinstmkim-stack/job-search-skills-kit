@@ -61,17 +61,19 @@ python3 tracker/tracker.py inbox --wait 900 --clear           wait up to 15 minu
 
 Needs Claude's artifact tools (publish, declare capabilities, and the database tools). If they aren't available,
 say so and offer the local page.
-1. Copy `assets/index.html` into `<job-search>/tracker/`, then publish that copy as a **new** artifact: title "Job
-   Application Tracker", icon "briefcase". (Publishing tools usually refuse files outside the person's own folder, and
-   this skill's folder often is. It also leaves them a copy to customize.)
+1. Copy `assets/index.html` into `<job-search>/tracker/`, then publish that copy as a **new** artifact, never over one
+   they already have: title "Job Application Tracker" ("Job Application Tracker (sample)" for the made-up person), icon
+   "briefcase". (Publishing tools usually refuse files outside the person's own folder, and this skill's folder often is.
+   It also leaves them a copy to customize.)
 2. Declare its capabilities, exactly:
    ```json
    {"db": {}, "comments": {}, "assets": {}, "sample": {}, "user": {},
     "mcp": {"servers": [{"server": "Gmail", "tools": ["search_threads", "get_thread"]}]}}
    ```
    If that's refused because Gmail isn't connected, declare it without `mcp`; email can be added later.
-   With Gmail declared, the page searches their inbox (read-only) each time they open it. Say so and ask first. If they
-   left tracking out, or want to update stages by hand, leave `mcp` out.
+   With Gmail declared, the page searches their inbox (read-only) each time they open it and adds applications it finds
+   there. Say so and ask first. Leave `mcp` out if they left tracking out or want to update stages by hand, and always
+   for the made-up person (`setup.profile` is `"sample"`): it would put the tester's own applications in Alex's tracker.
 3. In `job-search.json`: `"tracker": {"mode": "claude", "url": "<link>", "slug": "<slug>"}`.
 4. Ask them to open the link signed in to claude.ai and pin it.
 

@@ -26,6 +26,10 @@ something another skill makes (tailor-resume needs the experience bank), say so 
 
 **They want to get set up, or see what this does?** Go through the first-time setup below.
 
+**There's already a `job-search.json`** (in this folder or one below it)? Don't set up over it. If its setup isn't
+finished, show the map and carry on from there. Otherwise say whose it is in one line and ask: keep using it, change its
+parts, or start fresh in another folder. Never delete or empty their folder yourself.
+
 ## First-time setup
 
 Keep this order: check the app, show how it works, let them pick, then start the intake. Ask nothing about their work
