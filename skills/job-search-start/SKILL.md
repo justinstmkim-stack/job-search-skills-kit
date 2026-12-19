@@ -81,7 +81,8 @@ answer before they know what the parts are. As written (translate it if they wri
 >   need to meet every requirement to apply. Without it, you bring your own job links or descriptions.
 > - **3. Grade and tailor.** I grade how well the job description matches your experience and show you why, then draft a one-page resume for it.
 >   Without it, you still get the resume, just no grade.
-> - **4. Review.** A tracker page where you see the grades, edit the resume and approve it. Approving builds the PDF and
+> - **4. Review.** A tracker page, opened once your first job is graded, where you see the grades, edit the resume and
+>   approve it. Approving builds the PDF and
 >   marks the job as submitted; you send it in yourself. Without it, we do this in the chat.
 > - **5. Track.** Every application's stage and follow-up date in one place, from your email or by hand.
 > - **6. Mock interview.** Practice for a real job, with a scorecard and your answers rewritten in your own words.
@@ -216,7 +217,7 @@ Your setup
   ✓ 1. Intake                 sample person: Alex Rivera (already filled in)
   ▶ 2. Scan (you are here)    choose where to look, which roles and places, then run a first search   ~10 min
   ○ 3. Grade and tailor       see how each job fits, then get a one-page resume for it   ~10 min
-  ○ 4. Review                 generate the page where you review, edit and approve jobs and resumes   ~5 min
+  ○ 4. Review                 review, edit and approve on your page (it opens after the first grade)   ~5 min
   – Schedule                  off
 
 Anytime

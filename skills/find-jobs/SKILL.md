@@ -135,6 +135,9 @@ next run checks it again.
 
 The counts (scanned, new, dropped and why), then the candidates, newest first: title, company, location, posted, link.
 Under them, the Workday links you couldn't check.
+If they chose a tracker page and it isn't built yet (`parts.page` isn't false, `tracker.mode` is `"none"`), end with: "Next I
+grade these. Your page opens as soon as the first one is graded, and that's where you'll review everything. Want me to
+grade them?"
 If there are none, say what was checked and suggest one change (more companies, a wider date window, another title).
 
 ## Commands

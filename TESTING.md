@@ -41,14 +41,14 @@ No matches? It offers the made-up post in `skills/grade-job/sample-job-post.md` 
 Say **"Grade this job and tailor my resume"** with a match from step 2, or with the made-up post.
 - ✅ A job folder in `jobs/` with `post.md` and `brief.json`: a plain summary, and a table of how well the job
   description matches Alex's experience (strong, partial, gap), 6 rows at most. The grade comes with a note that it's a rough sort.
+- ✅ As soon as the first job is graded, it makes the kind of page you chose in setup, without asking again, and gives you
+  the link. During the scan everything is still in the chat.
 - ✅ A one-page `…_DRAFT.docx`, an `…_ANNOTATED.pdf` with a red note on every line, and `RESULT=PASS` from the check.
 
 **Check the checker:** change a number in the job's `resume.json` (for example 18% → 19%) and say "run the resume
 check". ✅ `FAIL: … the number 19 isn't in the experience bank`. Change it back.
 
 ## 4. Review (5 minutes)
-
-It makes the kind of tracker page you chose in setup, without asking again.
 - ✅ The job is there with its summary, table, grade and resume. A job that isn't tailored yet shows Alex's base resume,
   marked "Base resume", also with red notes.
 

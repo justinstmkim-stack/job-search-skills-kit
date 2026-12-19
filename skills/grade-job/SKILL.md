@@ -137,6 +137,11 @@ mean nothing, and the grade only decides the order. The table in step 5 is what 
 
 ## 6. Post picks to the tracker
 
+**They chose a page and it isn't built yet** (`parts.page` isn't false, `tracker.mode` is `"none"`)? Build it now with
+build-tracker, as soon as the first pick is graded and before tailoring it, then post the pick and give them the link. They
+shouldn't have to ask for it. A `job-search.json` with no `setup` means they only wanted a grade: offer the page instead of
+building it. No picks during setup? Use the closest near miss, if they agree, so they still see the page.
+
 If there's a tracker (`job-search.json` → `tracker.mode`), post each pick (S to B) right away, before any tailoring,
 so the person can read it and start editing: local, `python3 tracker/tracker.py card <job folder> --rank N`; Claude
 page, as in build-tracker 2b. With no tailored resume yet, the card carries their base resume
@@ -149,6 +154,6 @@ that exact resume becomes the PDF. Near misses (C, D) and skipped jobs aren't po
 Say "your experience", never "evidence", in anything they read. `evidence` is only a field name in `brief.json`.
 
 One job: the summary, the top of the screen table (strong matches and gaps), the grade with the "rough sort" caveat,
-whether it's in the tracker, and the next step (tailor-resume, or skip). Many jobs (from a run): a table sorted by grade,
+the link to their page if the job is on it, and the next step (tailor-resume, or skip). Many jobs (from a run): a table sorted by grade,
 then fewest applicants if known, then newest: grade, role and link, company, where, posted, one-line why, main gap. Then
 counts of skipped jobs by gate.

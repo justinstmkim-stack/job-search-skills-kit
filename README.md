@@ -130,7 +130,7 @@ Your setup
   ✓ 1. Intake                 your resume and stories, turned into your experience bank   30–60 min
   ▶ 2. Scan (you are here)    choose where to look, which roles and places, then run a first search   ~10 min
   ○ 3. Grade and tailor       see how each job fits, then get a one-page resume for it   ~10 min
-  ○ 4. Review                 generate the page where you review, edit and approve jobs and resumes   ~5 min
+  ○ 4. Review                 review, edit and approve on your page (it opens after the first grade)   ~5 min
   ○ Schedule                  the scan runs by itself, at the times you choose   ~5 min
 
 Anytime
@@ -147,7 +147,7 @@ All six steps work in a chat and in an agent app. The difference is how much hap
 | **1. Intake** | Saved in a folder on your computer | Saved in one notes file you attach next time |
 | **2. Scan** | Reads company career pages and searches the web, when you ask **or on a schedule** | Searches the web when you ask, or paste a post |
 | **3. Grade and tailor** | Same grade and resume. A script checks every number against your bank | Same grade and resume. Check the numbers yourself |
-| **4. Review** | **A tracker page** where you edit, comment and approve | In the chat: ask for changes, or share your own PDF |
+| **4. Review** | **A tracker page**, opened after the first grade, where you edit, comment and approve | In the chat: ask for changes, or share your own PDF |
 | **5. Track** | On the page, from your email or by hand | A table in your notes file. Tell it what's new |
 | **6. Mock interview** | Yes | Yes |
 

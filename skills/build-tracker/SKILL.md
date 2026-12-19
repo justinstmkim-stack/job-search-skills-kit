@@ -23,7 +23,7 @@ The page is optional. If they left it out (`parts.page` is false in `job-search.
 in the chat, they approve by saying so, and applications are kept in `applications.md` (data-format.md). If they ask for
 the page later, set `parts.page: true` and go on.
 
-Build it when there's a first pick to show, so it doesn't open empty. If they chose a kind in setup (`tracker.wanted` in
+Build it as soon as there's a first pick to show (grade-job asks for it), so it doesn't open empty. If they chose a kind in setup (`tracker.wanted` in
 `job-search.json`), build that one and don't ask again, unless it can't work here. Otherwise recommend the **Claude page** if you're in one of
 Claude's apps and have its artifact tools, and the **local page** anywhere else. Say which one and why, and let them
 choose:
