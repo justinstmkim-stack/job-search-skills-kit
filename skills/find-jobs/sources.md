@@ -16,7 +16,8 @@ job as a public feed, the same one the company's careers page is built from. The
 
 Good: exact post dates, the full description, no sign-in, no key, light on the company's servers (one request per
 company per scan, a pause between requests, and a site that asks it to slow down is left alone until the next run).
-It's the source the kit trusts most.
+It's the source the kit trusts most. Workday is the fussiest: its sites slow a script down quickly and won't show it
+some jobs, so a Workday link that can't be checked is kept for you to open, not thrown away.
 
 Limits: it only sees companies on the watchlist, and some companies use systems it can't read (iCIMS, Taleo,
 SuccessFactors, their own sites). Web search and pasted links cover those.

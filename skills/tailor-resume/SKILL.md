@@ -14,7 +14,10 @@ run the scripts by their full path from the job-search folder (`python3`, or `py
 Needs `profile/experience-bank.md` and `profile/base-resume.json` (build-experience-bank), and the job's folder with
 `post.md` and `brief.json` (grade-job). If the job hasn't been graded, do grade-job first.
 
-**Setup map.** If `job-search.json` has `"setup"` with `"finished": false`, this is step 5 (First picks) of the setup map: start by showing the map with this step marked ▶ and "(you are here)" (the map and how to draw it are in job-search-start; the step names are in `setup.steps`), and when it's done, add 5 to `done` and show the map again with the next step current.
+**Setup map.** While `job-search.json` has `"setup"` with `"finished": false`, this is **3. Grade and tailor** on the map. Show the map
+when you start, with this step marked ▶ and "(you are here)"; job-search-start says how to draw it, and the step names
+are in `setup.steps`. When the first resume is made, add `"3. Grade and tailor"` to `setup.done`, move
+`setup.current` to the next step, and show the map again.
 
 ## 0. Load context, every time
 
@@ -104,9 +107,9 @@ python3 scripts/check_resume.py <job>
 ## 5. Hand it over
 
 - **With a tracker** (build-tracker): post it there for review (build-tracker explains how); it replaces the base
-  resume the card showed. The person edits, comments
-  and approves there; review-and-ship builds the final PDF.
-- **Without one:** show the summary lines and the red notes in chat, and give the paths of the DRAFT and ANNOTATED
-  files. Ask for changes; when they're happy, review-and-ship (or step 4 again) makes the final PDF.
+  resume the card showed. The person edits, comments and approves there; review-and-ship builds the final PDF and marks
+  the job as submitted.
+- **Without one:** show the whole resume in the chat with its red notes, and give the paths of the DRAFT and ANNOTATED
+  files. Ask for changes; when they approve, review-and-ship makes the final PDF and marks the job as submitted.
 
 Write `notes.md` in the job folder: grade, why, gaps, and 2–3 talking points for an interview.

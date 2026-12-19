@@ -13,7 +13,13 @@ Work in the person's job-search folder (see job-search-start). Needs `profile/ab
 `profile/experience-bank.md`. Without them, grade against a pasted resume and say the grade is rougher; offer
 build-experience-bank.
 
-**Setup map.** If `job-search.json` has `"setup"` with `"finished": false`, this is step 5 (First picks) of the setup map: start by showing the map with this step marked ▶ and "(you are here)" (the map and how to draw it are in job-search-start; the step names are in `setup.steps`), and the step is done once tailor-resume has posted the first pick.
+**Setup map.** While `job-search.json` has `"setup"` with `"finished": false`, this is **3. Grade and tailor** on the map. Show the map
+when you start, with this step marked ▶ and "(you are here)"; job-search-start says how to draw it, and the step names
+are in `setup.steps`. The step is done once tailor-resume has made the first resume.
+
+**They left grading out** (`parts.grade` is false in `job-search.json`)? Do steps 1, 2 and 5 without the gates, score and
+grade (leave `gates`, `score`, `grade` and `score_parts` out of `brief.json`), and never show a grade. The summary, the
+table and `parse` are still needed: the resume is built from them. Every job they bring is a pick.
 
 ## 1. Get the post
 
@@ -60,7 +66,8 @@ This is the filter that does the real work.
 - **Role:** one of their targets or a close neighbor (`about-me.md`).
 - **Level:** within their levels, judged from years and scope in the post.
 - **Location:** on-site or hybrid near a city they listed, or remote open to their country. Read the post, not just
-  the location field.
+  the location field. If the post never says, that's not a fail: keep it, put "location not listed" in `watch`, and
+  leave it to them.
 - **No hard blocker:** a required degree, license, clearance, tool or skill the bank doesn't support, or anything in
   their hard no's.
 
@@ -126,13 +133,14 @@ mean nothing, and the grade only decides the order. The table in step 5 is what 
 
 If there's a tracker (`job-search.json` → `tracker.mode`), post each pick (S to B) right away, before any tailoring,
 so the person can read it and start editing: local, `python3 tracker/tracker.py card <job folder> --rank N`; Claude
-page, as in build-tracker 2b. With no tailored resume yet, the card carries their base resume (`profile/base-resume.json`)
-with the red notes from `base_notes`, marked "Base resume" on the page. tailor-resume later replaces it with the red-line version, starting from their edits.
-Near misses (C, D) and skipped jobs aren't posted.
+page, as in build-tracker 2b. With no tailored resume yet, the card carries their base resume
+(`profile/base-resume.json`) with the red notes from `base_notes`, marked "Base resume" on the page. tailor-resume later
+replaces it with the red-line version, starting from their edits. They can also approve the base resume as it is; then
+that exact resume becomes the PDF. Near misses (C, D) and skipped jobs aren't posted.
 
 ## 7. Tell the person
 
 One job: the summary, the top of the screen table (strong matches and gaps), the grade with the "rough sort" caveat,
-whether it's in the tracker, and the next step (tailor-resume, or skip). Many jobs (from a run): a table sorted by grade, then fewest applicants if
-known, then newest: grade, role and link, company, where, posted, one-line why, main gap. Then counts of skipped jobs
-by gate.
+whether it's in the tracker, and the next step (tailor-resume, or skip). Many jobs (from a run): a table sorted by grade,
+then fewest applicants if known, then newest: grade, role and link, company, where, posted, one-line why, main gap. Then
+counts of skipped jobs by gate.

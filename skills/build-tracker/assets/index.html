@@ -1,6 +1,10 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
 <meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Job Application Tracker</title>
-<meta name="claude:search" content="A job application tracker. It lists picked job openings, each with a short job summary, what the job screens on next to the applicant's evidence, and a tailored resume to edit and approve, then tracks every application's stage from applied to offer. Dark two-pane review queue, like a job-hunt CRM.">
+<meta name="claude:search" content="A job application tracker. It lists picked job openings, each with a short job summary, what the job screens on next to the applicant's evidence, and a tailored resume to edit and approve, then tracks every application's stage from submitted to offer. Dark two-pane review queue, like a job-hunt CRM.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap">
@@ -214,6 +218,8 @@ details.hist > summary { padding: 0 18px 12px; cursor: pointer; font-size: 12px;
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
 </style>
+</head>
+<body>
 
 <div class="wrap">
   <header>
@@ -230,7 +236,7 @@ details.hist > summary { padding: 0 18px 12px; cursor: pointer; font-size: 12px;
       <h2 id="picksH">Agent picks</h2>
       <div class="seg" role="group" aria-label="Filter picks" id="pickTabs">
         <button type="button" data-p="open" aria-pressed="true">To review</button>
-        <button type="button" data-p="shipped" aria-pressed="false">Shipped</button>
+        <button type="button" data-p="shipped" aria-pressed="false">Submitted</button>
         <button type="button" data-p="all" aria-pressed="false">All</button>
       </div>
     </div>
@@ -259,8 +265,8 @@ details.hist > summary { padding: 0 18px 12px; cursor: pointer; font-size: 12px;
           <option value="active">Most active first</option>
           <option value="updated">Latest update</option>
           <option value="followup">Follow-up due soonest</option>
-          <option value="applied_new">Applied, newest</option>
-          <option value="applied_old">Applied, oldest</option>
+          <option value="applied_new">Submitted, newest</option>
+          <option value="applied_old">Submitted, oldest</option>
           <option value="grade">Fit grade</option>
           <option value="applicants">Fewest applicants</option>
           <option value="company">Company A–Z</option>
@@ -288,10 +294,10 @@ details.hist > summary { padding: 0 18px 12px; cursor: pointer; font-size: 12px;
 const CONFIG = {
   title: "Job Application Tracker",
   picks: true,          // show "Agent picks" (tailored resumes to review). Set false to only track applications.
-  followUpDays: 7,      // days after applying before a follow-up is due
+  followUpDays: 7,      // days after submitting before a follow-up is due
 };
 /* Stages, in order. Keep the keys (left); rename the labels (right) freely. */
-const STAGES = [["ready","Ready to apply"],["applied","Applied"],["screen","Recruiter screen"],["interview","Interviewing"],["final","Final round"],["offer","Offer"],["rejected","Rejected"],["no_response","No response"],["withdrawn","Withdrawn"]];
+const STAGES = [["ready","Ready to apply"],["applied","Submitted"],["screen","Recruiter screen"],["interview","Interviewing"],["final","Final round"],["offer","Offer"],["rejected","Rejected"],["no_response","No response"],["withdrawn","Withdrawn"]];
 const LABEL = Object.fromEntries(STAGES);
 /* ---------- Where the data lives ----------
    As a Claude page, window.claude gives the page its database, comments to Claude, and Gmail.
@@ -334,13 +340,20 @@ function localBackend() {
   return { local: true, reveal: path => api("/api/reveal", { path }), use: async name => ({ db, comments, user }[name] || null) };
 }
 const AGENT = LOCAL ? "your agent" : "Claude";
+let picksLoaded = false;
+let settings = {};   // meta/settings, written by your agent: { schedule: "8:30 AM and 2:30 PM" } once scans run on a schedule
+const orNextRun = () => settings.schedule ? ", or wait for the next scheduled run" : "";
 
 const CLOSED = new Set(["rejected","no_response","withdrawn"]);
 const ACTIVE_RANK = { offer: 0, final: 1, interview: 2, screen: 3, applied: 4, ready: 5, no_response: 6, rejected: 7, withdrawn: 8 };
 const GRADE_RANK = { S: 0, A: 1, B: 2, C: 3, D: 4, F: 5 };
 const WP_LABEL = { remote: "Remote", hybrid: "Hybrid", onsite: "On-site" };
-const PSTAT = { review: "Needs review", changes_requested: "Changes requested", approved: "Approved", shipped: "Shipped", passed: "Passed" };
+const PSTAT = { review: "Needs review", changes_requested: "Changes requested", approved: "Approved", shipped: "Submitted", passed: "Passed" };
 const st = { apps: [], picks: [], scans: [], pickFilter: "open", sel: null, appFilter: "active", sort: "active", src: "any", wp: "any", q: "" };
+// Exporting the PDF marks the job submitted. It counts as not submitted only while its application is at "Ready to apply".
+const appOf = p => st.apps.find(a => a._id === p._id);
+const unsent = p => { const a = appOf(p); return !a || !a.stage || a.stage === "ready"; };
+const statusLabel = p => p.status === "shipped" && unsent(p) ? "PDF ready" : PSTAT[p.status || "review"];
 let canWrite = true, db = null, asking = false, paneKey = "", busy = false, paneMsg = "";
 const edits = {};          // pick id -> working copy of its resume
 const cstate = {};         // pick id -> { lines: {path: text}, general: text }
@@ -357,10 +370,12 @@ const save = () => { try { localStorage.setItem("trk3", JSON.stringify({ pickFil
 
 const $ = s => document.querySelector(s);
 const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
-const today = () => new Date().toISOString().slice(0, 10);
+const isoDay = d => new Date(d - d.getTimezoneOffset() * 6e4).toISOString().slice(0, 10);   // in your time zone
+const today = () => isoDay(new Date());
 const daysSince = d => d ? Math.floor((Date.parse(today()) - Date.parse(d)) / 864e5) : null;
 const fmt = d => d ? new Date(String(d).slice(0, 10) + "T12:00:00").toLocaleDateString(undefined, { month: "short", day: "numeric" }) : "—";
 const safeUrl = u => /^(https:\/\/|\/_blob\/)/.test(u || "") ? u : "";
+const onLinkedIn = u => /^https:\/\/([a-z0-9-]+\.)*linkedin\.com\//i.test(u || "");
 const noteHTML = n => n ? `<span class="rn">${esc(n).replace(/^([SABCDF]) —/, "<b>$1</b> —")}</span>` : "";
 const applicantsNum = a => { const s = String(a ?? ""); if (!s) return Infinity; const n = parseInt(s.replace(/\D/g, ""), 10); return isNaN(n) ? Infinity : s.startsWith("<") ? n - 1 : n; };
 const origin = a => a.origin || (/^agent/i.test(a.source || "") ? "agent" : "own");
@@ -422,7 +437,7 @@ const pdfReady = () => !!(window.jspdf && window.jspdf.jsPDF);
 function renderCounts() {
   const n = keys => st.apps.filter(a => keys.includes(a.stage)).length;
   const review = st.picks.filter(p => ["review", "changes_requested", "approved"].includes(p.status || "review")).length;
-  const items = [["To review", review], ["Applied", st.apps.filter(a => a.stage && a.stage !== "ready").length], ["Interviewing", n(["screen", "interview", "final"])], ["Offers", n(["offer"])], ["Closed", n([...CLOSED])]];
+  const items = [["To review", review], ["Submitted", st.apps.filter(a => a.stage && a.stage !== "ready").length], ["Interviewing", n(["screen", "interview", "final"])], ["Offers", n(["offer"])], ["Closed", n([...CLOSED])]];
   $("#counts").innerHTML = items.map(([l, v]) => `<div class="count"><b class="num">${v}</b>${l}</div>`).join("");
 }
 function renderScanline() {
@@ -442,12 +457,13 @@ function visiblePicks() {
 }
 function renderPicks(force) {
   document.querySelectorAll("#pickTabs button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.p === st.pickFilter)));
+  if (!picksLoaded) return;
   const list = visiblePicks();
-  if (!st.picks.length) { $("#queue").innerHTML = `<div class="empty">No picks yet. After each scan (10:30 AM and 3:30 PM), the agent's best matches land here.</div>`; $("#pane").innerHTML = ""; $("#side").innerHTML = ""; paneKey = ""; return; }
-  if (!list.length) { $("#queue").innerHTML = `<div class="empty">${st.pickFilter === "open" ? "Nothing waiting on you. New picks arrive after each scan." : "Nothing here."}</div>`; $("#pane").innerHTML = ""; $("#side").innerHTML = ""; paneKey = ""; return; }
+  if (!st.picks.length) { $("#queue").innerHTML = `<div class="empty">${settings.schedule ? `No picks yet. Your agent scans at ${esc(settings.schedule)}, and the best matches land here.` : "No picks yet. Ask your agent to “find jobs for me”, or send it a job link or post. The ones that fit land here."}</div>`; $("#pane").innerHTML = ""; $("#side").innerHTML = ""; paneKey = ""; return; }
+  if (!list.length) { $("#queue").innerHTML = `<div class="empty">${st.pickFilter === "open" ? `Nothing waiting on you.${settings.schedule ? " New picks arrive after each scan." : ""}` : "Nothing here."}</div>`; $("#pane").innerHTML = ""; $("#side").innerHTML = ""; paneKey = ""; return; }
   if (!list.some(p => p._id === st.sel)) st.sel = list[0]._id;
   $("#queue").innerHTML = list.map(p => `<button type="button" class="qitem" data-id="${esc(p._id)}" aria-current="${p._id === st.sel}">
-      <span class="qtop"><span class="qco">${esc(p.company)}</span><span class="pill p-${esc(p.status || "review")}">${esc(PSTAT[p.status || "review"])}</span></span>
+      <span class="qtop"><span class="qco">${esc(p.company)}</span><span class="pill p-${esc(p.status || "review")}">${esc(statusLabel(p))}</span></span>
       <span class="qrole">${esc(p.role)}</span>
       <span class="qmeta">${p.grade ? `<span>Grade ${esc(p.grade)}</span>` : ""}${p.applicants ? `<span class="num">${esc(p.applicants)} applicants</span>` : ""}${p.scan_date ? `<span>${esc(fmt(p.scan_date))}</span>` : ""}</span>
     </button>`).join("");
@@ -462,7 +478,7 @@ function renderPicks(force) {
     if (srcSig[q._id] !== undefined && sig !== srcSig[q._id] && !pendingSave.has(q._id)) { delete edits[q._id]; dirty.delete(q._id); cacheGen++; }
   }
   // Don't rebuild the pane while you're typing in it; only when the pick or its state changes.
-  const key = [p._id, p.status, p.final_pdf_url, p.final_pdf_path, p.agent_reply, asking, busy, paneMsg, cacheGen].join("|");
+  const key = [p._id, p.status, p.final_pdf_url, p.final_pdf_path, p.agent_reply, appOf(p)?.stage, asking, busy, paneMsg, cacheGen].join("|");
   const typing = document.activeElement && document.activeElement.closest && document.activeElement.closest("#pane, #side");
   if (force || key !== paneKey || !typing) { paneKey = key; renderPane(p); }
 }
@@ -494,29 +510,35 @@ function renderPane(p) {
   const locked = s === "shipped" || s === "passed" || !canWrite;
   const R = p.resume ? working(p) : null;
   const msgs = (s === "changes_requested" && p.change_request ? `<div class="msg"><span class="who">YOU</span>${esc(p.change_request)}</div>` : "") +
-    (s === "changes_requested" && claudePing.revise !== undefined ? `<div class="msg"><span class="who">NEXT</span>${claudePing.revise === "sending" ? `Sending to ${AGENT}…` : claudePing.revise ? (LOCAL ? "Saved for your agent. If it's watching the tracker, it applies your comments now; if not, say “apply my tracker comments” to it, or it happens at the next scheduled run. It comes back here as Needs review." : "Sent to Claude. Your comments are being applied, and it comes back here as Needs review.") : `${AGENT[0].toUpperCase() + AGENT.slice(1)} didn't get the message. Your comments are saved: say “apply my tracker comments” in the chat, or they're applied at the next scheduled run.`}</div>` : "") +
+    (s === "changes_requested" && claudePing.revise !== undefined ? `<div class="msg"><span class="who">NEXT</span>${claudePing.revise === "sending" ? `Sending to ${AGENT}…` : claudePing.revise ? (LOCAL ? `Saved for your agent. If it's watching the tracker, it applies your comments now. If not, say “apply my tracker comments” to it${orNextRun()}. It comes back here as Needs review.` : "Sent to Claude. Your comments are being applied, and it comes back here as Needs review.") : `${AGENT[0].toUpperCase() + AGENT.slice(1)} didn't get the message. Your comments are saved: say “apply my tracker comments” in the chat${orNextRun()}.`}</div>` : "") +
     (p.agent_reply && s !== "shipped" ? `<div class="msg"><span class="who">AGENT</span>${esc(p.agent_reply)}</div>` : "");
   const finderPath = p.final_pdf_path || (p.job_folder ? `${p.job_folder}/${fileName(p)}` : "");
+  const notSent = unsent(p);
+  const ownOnly = p.applied_self && !p.final_pdf_path;   // you applied outside the tracker, so there's no PDF from here
+  const on = p.shipped_at ? ` ${esc(fmt(p.shipped_at))}` : "";
   const final = s === "shipped" ? `<div class="final">
-      <div>${p.applied_self && !p.final_pdf_path ? `<b>You applied yourself${p.shipped_at ? ` ${esc(fmt(p.shipped_at))}` : ""}.</b> It's in Applications as Applied.` : `<b>Shipped${p.shipped_at ? ` ${esc(fmt(p.shipped_at))}` : ""}.</b> Your one-page PDF is in this job's folder, ready to upload.${p.applied_self ? " You marked it applied." : ""}`}</div>
-      ${finderPath && !(p.applied_self && !p.final_pdf_path) ? `<div class="row"><code id="fp">${esc(finderPath)}</code></div>` : ""}
+      <div>${ownOnly ? `<b>You applied yourself${on}.</b> It's in Applications as Submitted.`
+        : notSent ? `<b>PDF exported${on}. Not submitted yet.</b> Upload it on the company's page, then click “I submitted it”.`
+        : `<b>PDF exported${on} and marked as submitted.</b> Upload it on the company's page if you haven't yet.`}</div>
+      ${finderPath && !ownOnly ? `<div class="row"><code id="fp">${esc(finderPath)}</code></div>` : ""}
       <div class="actions">
-        ${finderPath && !(p.applied_self && !p.final_pdf_path) ? `<button type="button" class="btn primary copy" data-copy="${esc(finderPath)}">${LOCAL ? "Show the file" : "Copy file path"}</button>` : ""}
-        ${safeUrl(p.job_url) ? `<a class="btn" href="${esc(p.job_url)}" target="_blank" rel="noopener">Open job post to apply</a>` : ""}
-        ${canWrite && !p.applied_self && (!(st.apps.find(a => a._id === p._id)) || st.apps.find(a => a._id === p._id).stage === "ready") ? `<button type="button" class="btn act" data-act="selfapplied">I applied</button>` : ""}
+        ${finderPath && !ownOnly ? `<button type="button" class="btn primary copy" data-copy="${esc(finderPath)}">${LOCAL ? "Show the file" : "Copy file path"}</button>` : ""}
+        ${safeUrl(p.apply_url || p.job_url) ? `<a class="btn" href="${esc(safeUrl(p.apply_url) || p.job_url)}" target="_blank" rel="noopener">Open job post to apply</a>` : ""}
+        ${canWrite && notSent ? `<button type="button" class="btn act" data-act="selfapplied">I submitted it</button>` : ""}
+        ${canWrite && !notSent && appOf(p).stage === "applied" && !ownOnly ? `<button type="button" class="btn quiet act" data-act="notsubmitted" title="Puts it back to Ready to apply">Not submitted yet</button>` : ""}
       </div>
-      <div class="hint" id="finderHint">${LOCAL ? "Show the file opens its folder on your computer." : "Copy file path, then paste it into your file browser's address bar (on a Mac: Finder, ⇧⌘G)."} The agent also opens the folder when it ships while you're in the chat.</div>
-    </div>` : s === "approved" ? `<div class="msg"><span class="who">NEXT</span>Approved. ${LOCAL ? "Your agent" : "Claude"} builds the final one-page PDF into <code>${esc(p.job_folder ? p.job_folder.replace(/^.*[\/\\](jobs[\/\\])/, "$1") : "jobs/")}</code> and opens the folder. ${claudePing.approved === "sending" ? `Sending to ${AGENT}…` : claudePing.approved === false ? `${AGENT[0].toUpperCase() + AGENT.slice(1)} didn't get the message. Say “ship approved” in the chat, or it ships at the next scheduled run.` : LOCAL ? "If your agent is watching the tracker, that starts now; if not, say “ship approved” to it, or it ships at the next scheduled run." : "Sent to Claude, so the build starts now. The folder opens when it's ready."}</div>` : "";
+      <div class="hint" id="finderHint">${LOCAL ? "Show the file opens its folder on your computer." : "Copy file path, then paste it into your file browser's address bar (on a Mac: Finder, ⇧⌘G)."} If you're in the chat when you approve, your agent opens the folder for you.</div>
+    </div>` : s === "approved" ? `<div class="msg"><span class="who">NEXT</span>Approved. ${LOCAL ? "Your agent" : "Claude"} builds the final one-page PDF into <code>${esc(p.job_folder ? p.job_folder.replace(/^.*[\/\\](jobs[\/\\])/, "$1") : "jobs/")}</code>, opens the folder and marks the job as submitted. ${claudePing.approved === "sending" ? `Sending to ${AGENT}…` : claudePing.approved === false ? `${AGENT[0].toUpperCase() + AGENT.slice(1)} didn't get the message. Say “ship approved” in the chat${orNextRun()}.` : LOCAL ? `If your agent is watching the tracker, that starts now. If not, say “ship approved” to it${orNextRun()}.` : "Sent to Claude, so the build starts now. The folder opens when it's ready."}</div>` : "";
   const C = comments(p);
   const nC = Object.keys(C.lines).length + (C.general.trim() ? 1 : 0);
   const buttons = `<div class="actions">
         <button type="button" class="btn primary act" data-act="approve">${s === "approved" ? "Approved" : "Approve"}</button>
         <button type="button" class="btn act" data-act="revise">Send for revision</button>
         <button type="button" class="btn quiet act" data-act="passed">Pass</button>
-        <button type="button" class="btn quiet act" data-act="selfapplied" title="You already applied outside the tracker: moves it to Applications as Applied">I applied myself</button>
+        <button type="button" class="btn quiet act" data-act="selfapplied" title="You already applied outside the tracker: moves it to Applications as Submitted">I applied myself</button>
       </div>`;
   const actions = locked ? (s === "passed" && canWrite ? `<div class="actions"><button type="button" class="btn act" data-act="review">Move back to review</button></div>` : "")
-    : `${buttons}<div class="hint">Fix lines directly, or leave comments. ${nC ? `You have ${nC} comment${nC > 1 ? "s" : ""}: Approve and the agent applies them, then builds the PDF; Send for revision and it applies them and sends the resume back here first.` : (LOCAL ? "Approve when it fits on one page; your agent builds the PDF from your edits." : "Approve when it fits on one page; Claude builds the PDF from your edits the moment you click.")}</div>`;
+    : `${buttons}<div class="hint">Fix lines directly, or leave comments. ${nC ? `You have ${nC} comment${nC > 1 ? "s" : ""}: Approve and the agent applies them, then builds the PDF; Send for revision and it applies them and sends the resume back here first.` : (LOCAL ? "Approve when it fits on one page: your agent builds the PDF from exactly what's here and marks the job as submitted." : "Approve when it fits on one page: Claude builds the PDF from exactly what's here and marks the job as submitted.")}</div>`;
   const cr = "";
   const ta = (path, text, ro) => `<textarea class="ed" rows="1" data-path="${path}" ${ro ? "readonly" : ""} aria-label="Resume line">${esc(text)}</textarea>`;
   const under = (key, n) => `<div class="under">${noteHTML(n)}<span class="lines" data-lines="${key}"></span></div>`;
@@ -529,11 +551,11 @@ function renderPane(p) {
         ${buttons}</div>`;
   const LM = p.level_match;
   const lvlCard = LM && (LM.levels || []).length ? `<div class="lvl"><div class="lbl">Level match${LM.target ? ` · this role is ${esc(LM.target)}` : ""}</div>${LM.summary ? `<div style="font-size:13px">${esc(LM.summary)}</div>` : ""}${LM.levels.map(l => `<div class="lvl-row"><span class="lv">${esc(l.level)}${l.level === LM.target ? `<span class="target">target</span>` : ""}</span><span><span class="pill r-${esc(l.rating)}">${esc(l.rating)}</span></span><details><summary>${esc(l.raise || "Details")}</summary><div class="why">${l.shows ? `<span><b>Shows:</b> ${esc(l.shows)}</span>` : ""}${l.missing ? `<span><b>Missing:</b> ${esc(l.missing)}</span>` : ""}</div></details></div>`).join("")}</div>` : "";
-  const jdPanel = p.jd_text ? `<div class="sidebox jdbox"><div class="lbl">Job description</div><div class="jdtext">${esc(p.jd_text)}</div>${safeUrl(p.job_url) ? `<a href="${esc(p.job_url)}" target="_blank" rel="noopener" class="hint">Open the posting on LinkedIn</a>` : ""}</div>` : "";
+  const jdPanel = p.jd_text ? `<div class="sidebox jdbox"><div class="lbl">Job description</div><div class="jdtext">${esc(p.jd_text)}</div>${safeUrl(p.job_url) ? `<a href="${esc(p.job_url)}" target="_blank" rel="noopener" class="hint">${onLinkedIn(p.job_url) ? "Open the posting on LinkedIn" : "Open the job post"}</a>` : ""}</div>` : "";
   const resume = !R ? `<div class="hint">Your resume appears here once your profile has a base resume (build-experience-bank), or once the agent tailors one.</div>` : `<div class="resume">
-      <div class="resume-head"><h2>${locked ? "Shipped resume" : p.resume_source === "base" ? "Base resume" : "Red-line resume"}</h2>
+      <div class="resume-head"><h2>${s === "shipped" ? "Final resume" : p.resume_source === "base" ? "Base resume" : "Red-line resume"}</h2>
         <div class="meter" id="meter"><span id="meterTxt">Checking fit…</span><span class="bar"><i id="meterBar" style="width:0%"></i></span></div></div>
-      ${p.resume_source === "base" && !locked ? `<div class="hint">Not tailored to this job yet. The red notes show which part of the post each line answers, and how strongly. Edit lines or comment now: when your agent tailors it, it starts from your edits.</div>` : ""}
+      ${p.resume_source === "base" && !locked ? `<div class="hint">Not tailored to this job yet. The red notes show which part of the post each line answers, and how strongly. Approve to use it exactly as it is here, or comment “tailor it” and send it for revision. Your edits are kept either way.</div>` : ""}
       ${(R.annotation_key || []).length ? `<div class="keybox">${R.annotation_key.map(k => `<div>${esc(k)}</div>`).join("")}</div>` : ""}
       ${R.headline !== undefined ? `<div class="rs"><h3>Headline</h3><div class="items"><div>${ta("h.0", R.headline || "", locked)}${locked ? "" : `<div class="under">${cbtn("h.0")}</div>`}${cmt("h.0")}</div></div></div>` : ""}
       <div class="rs"><h3>Summary</h3><div class="items">${(R.summary || []).map((b, i) => `<div class="item"><span class="dot">•</span><div>${ta(`s.${i}`, b, locked)}${under(`s.${i}`, (R.summary_notes || [])[i])}${locked ? "" : `<div class="under">${cbtn(`s.${i}`)}</div>`}${cmt(`s.${i}`)}</div></div>`).join("")}</div></div>
@@ -548,7 +570,7 @@ function renderPane(p) {
   $("#pane").innerHTML = `<article class="pane" aria-label="${esc(p.company)} pick">
     <div class="pane-head">
       <div><div class="co">${esc(p.company)}</div><div class="role">${safeUrl(p.job_url) ? `<a href="${esc(p.job_url)}" target="_blank" rel="noopener">${esc(p.role)}</a>` : esc(p.role)}</div></div>
-      <div><span class="pill p-${esc(s)}">${esc(PSTAT[s])}</span></div>
+      <div><span class="pill p-${esc(s)}">${esc(statusLabel(p))}</span></div>
       <div class="facts">${p.level ? `<span><b>${esc(p.level)}</b> level</span>` : ""}${p.grade ? `<span>Fit grade <b>${esc(p.grade)}</b></span>` : ""}${p.applicants ? `<span class="num">${esc(p.applicants)} applicants</span>` : ""}${p.location ? `<span>${esc(p.location)}</span>` : ""}${p.posted ? `<span>Posted ${esc(p.posted)}</span>` : ""}</div>
     </div>
     ${briefHTML(p)}
@@ -636,7 +658,7 @@ async function approve(p, btn) {
   try {
     await saveChains[p._id];
     await db.doc("suggestions/" + p._id).update({ resume_edit: clone(working(p)), ...commentBody(p), edited_at: new Date().toISOString(), status: "approved", decided_at: new Date().toISOString() });
-    await pingClaude(anchorP, `Approved: ship ${p.company || ""} (suggestions/${p._id}). Build the final PDF into its job folder and open the folder.`, "approved");
+    await pingClaude(anchorP, `Approved: ship ${p.company || ""} (suggestions/${p._id}). Build the final PDF from what's on the page, open its folder, and mark the job as submitted.`, "approved");
   } catch (e) { paneMsg = "Couldn't approve this pick. Reopen the page and try again."; renderPicks(true); }
 }
 
@@ -694,10 +716,10 @@ function renderApps() {
         <div>
           <div class="co">${esc(a.company)}</div>
           <div class="role">${safeUrl(a.job_url) ? `<a href="${esc(a.job_url)}" target="_blank" rel="noopener">${esc(a.role)}</a>` : esc(a.role)}</div>
-          <div class="meta">${a.grade ? `<span>Grade ${esc(a.grade)}</span>` : ""}${a.applicants ? `<span class="num">${esc(a.applicants)} applicants</span>` : ""}<span>${esc(WP_LABEL[a.workplace] || "Workplace not listed")}</span>${a.applied_on ? `<span>Applied <span class="num">${fmt(a.applied_on)}${ds !== null ? ` (${ds}d ago)` : ""}</span></span>` : ""}${a.next_follow_up && !CLOSED.has(a.stage) ? `<span>Follow up <span class="num">${fmt(a.next_follow_up)}</span></span>` : ""}<span>${origin(a) === "agent" ? "Agent pick" : "On my own"}</span></div>
+          <div class="meta">${a.grade ? `<span>Grade ${esc(a.grade)}</span>` : ""}${a.applicants ? `<span class="num">${esc(a.applicants)} applicants</span>` : ""}<span>${esc(WP_LABEL[a.workplace] || "Workplace not listed")}</span>${a.applied_on ? `<span>Submitted <span class="num">${fmt(a.applied_on)}${ds !== null ? ` (${ds}d ago)` : ""}</span></span>` : ""}${a.next_follow_up && !CLOSED.has(a.stage) ? `<span>Follow up <span class="num">${fmt(a.next_follow_up)}</span>${a.follow_up_note ? `: ${esc(a.follow_up_note)}` : ""}</span>` : ""}<span>${origin(a) === "agent" ? "Agent pick" : "On my own"}</span></div>
         </div>
         <div class="right"><span class="pill s-${esc(a.stage)}">${esc(LABEL[a.stage] || a.stage)}</span>
-          ${canWrite && a.stage === "ready" ? `<button type="button" class="btn tiny selfapp" data-id="${esc(a._id)}">I applied myself</button>` : ""}
+          ${canWrite && a.stage === "ready" ? `<button type="button" class="btn tiny selfapp" data-id="${esc(a._id)}">I submitted it</button>` : ""}
           ${canWrite ? `<select aria-label="Stage for ${esc(a.company)}" data-id="${esc(a._id)}" class="stage-sel">${STAGES.map(([k, l]) => `<option value="${k}"${k === a.stage ? " selected" : ""}>${l}</option>`).join("")}</select>` : ""}</div>
         ${a.last_update ? `<div class="latest"><span class="src">${esc((a.last_update.source || "").toUpperCase())} · ${esc(fmt(a.last_update.date))}</span>${esc(a.last_update.text)}</div>` : ""}
       </div>
@@ -713,11 +735,11 @@ function renderApps() {
 
 function render() { renderCounts(); renderScanline(); renderPicks(true); renderApps(); }
 
-/* "I applied myself": you applied outside the tracker. Moves the job to Applied (source: you) and takes the pick out of To review. */
+/* "I submitted it" / "I applied myself": moves the job to Submitted (source: you) and takes the pick out of To review. */
 async function markApplied(id, p) {
   if (!db) return;
   const a = st.apps.find(x => x._id === id);
-  const d = today(), entry = { date: d, source: "you", text: "Applied (you, outside the tracker)" };
+  const d = today(), entry = { date: d, source: "you", text: p && p.final_pdf_path ? "Submitted" : "Applied (you, outside the tracker)" };
   try {
     if (a) {
       await db.doc("applications/" + id).update({ stage: "applied", applied_on: a.applied_on || d, next_follow_up: a.next_follow_up || addDays(d, CONFIG.followUpDays), last_update: entry, updates: [...(a.updates || []), entry] });
@@ -729,7 +751,14 @@ async function markApplied(id, p) {
     }
     if (p && p.status !== "shipped") await db.doc("suggestions/" + id).update({ status: "shipped", shipped_via: "you", applied_self: true, shipped_at: new Date().toISOString(), decided_at: new Date().toISOString() });
     else if (p) await db.doc("suggestions/" + id).update({ applied_self: true });
-  } catch (e) { paneMsg = "Couldn't mark this as applied. Reopen the page and try again."; renderPicks(true); }
+  } catch (e) { paneMsg = "Couldn't mark this as submitted. Reopen the page and try again."; renderPicks(true); }
+}
+/* "Not submitted yet": exporting the PDF marked it submitted, but you haven't sent it. Back to Ready to apply. */
+async function markNotSubmitted(id) {
+  const a = st.apps.find(x => x._id === id); if (!db || !a) return;
+  const entry = { date: today(), source: "you", text: "Not submitted yet" };
+  try { await db.doc("applications/" + id).update({ stage: "ready", applied_on: null, next_follow_up: null, last_update: entry, updates: [...(a.updates || []), entry] }); }
+  catch (e) { paneMsg = "Couldn't change this. Reopen the page and try again."; renderPicks(true); }
 }
 document.addEventListener("click", e => {
   const b = e.target.closest && e.target.closest(".selfapp"); if (!b) return;
@@ -775,6 +804,7 @@ document.addEventListener("click", async e => {
   }
   if (act === "passed" || act === "review") { await setPick({ status: act }); return; }
   if (act === "selfapplied") { await markApplied(p._id, p); return; }
+  if (act === "notsubmitted") { await markNotSubmitted(p._id); return; }
   if (act === "reset") { edits[p._id] = clone(p.resume); dirty.add(p._id); queueSave(p); renderPicks(true); return; }
   if (act === "del" || act === "add") {
     const R = working(p), [, ji, i] = b.dataset.path.split("."), job = R.experience[+ji];
@@ -830,7 +860,7 @@ function ago(iso) {
 }
 const localDay = iso => { const d = new Date(iso); return isNaN(d) ? "" : `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`; };
 const gmailDate = d => `${d.getFullYear()}/${String(d.getMonth() + 1).padStart(2, "0")}/${String(d.getDate()).padStart(2, "0")}`;
-function addDays(iso, n) { const d = new Date(iso + "T12:00:00"); d.setDate(d.getDate() + n); return d.toISOString().slice(0, 10); }
+function addDays(iso, n) { const d = new Date(iso + "T12:00:00"); d.setDate(d.getDate() + n); return isoDay(d); }
 function slug(s) { return String(s || "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 60) || "job"; }
 
 async function inboxCheck(force) {
@@ -842,7 +872,7 @@ async function inboxCheck(force) {
     inbox.meta = meta;
     if (!force && meta.last_checked_at && Date.now() - new Date(meta.last_checked_at).getTime() < INBOX_EVERY_MS) { inbox.running = false; renderInbox(); return; }
     const mcp = await window.claude.use("mcp");
-    if (!mcp) { inbox.msg = LOCAL ? "Your agent checks your email: say “check my email”, or it runs on its schedule" : "Email check isn't available in this view"; return; }
+    if (!mcp) { inbox.msg = LOCAL ? `Your agent checks your email when you say “check my email”${settings.schedule ? ", and on its schedule" : ""}` : "Email isn't connected to this page. Ask Claude to “check my email”, or change stages by hand"; return; }
     const seen = { ...(meta.seen || {}) }; // copy: the stored doc can be read-only
     const since = meta.last_checked_at ? new Date(new Date(meta.last_checked_at).getTime() - 86400000) : new Date(Date.now() - 7 * 86400000);
     const companies = [...new Set(st.apps.filter(a => !CLOSED.has(a.stage)).map(a => String(a.company || "").replace(/\(.*?\)/g, "").trim().split(/\s+/)[0]).filter(Boolean))];
@@ -982,16 +1012,19 @@ render();
   const cw = user ? await user.can("data.write") : null;
   if (cw === false) canWrite = false;
   const timer = setTimeout(() => { if (!st.apps.length && !st.picks.length) $("#apps").innerHTML = `<div class="status">Still connecting to your tracker data…</div>`; }, 10000);
-  const fail = err => { clearTimeout(timer); $("#apps").innerHTML = LOCAL ? `<div class="status">Can't reach your tracker (${esc(err.code)}). In your job-search folder, run <code>python3 tracker/tracker.py serve</code>, then reload this page.</div>` : `<div class="status">Couldn't load the tracker (${esc(err.code)}). Reopen the page to try again.</div>`; };
+  const fail = err => { clearTimeout(timer); if (!picksLoaded) $("#queue").innerHTML = ""; $("#apps").innerHTML = LOCAL ? `<div class="status">Can't reach your tracker (${esc(err.code)}). In your job-search folder, run <code>python3 tracker/tracker.py serve</code>, then reload this page.</div>` : `<div class="status">Couldn't load the tracker (${esc(err.code)}). Reopen the page to try again.</div>`; };
+  try { const r = await db.doc("meta/settings").get(); settings = (r && r.exists !== false && r.data && r.data()) || {}; } catch (e) {}
   db.collection("applications").onSnapshot(snap => {
     if (!snap.metadata.fromCache) clearTimeout(timer);
     st.apps = snap.docs.map(d => ({ _id: d.id, ...d.data() }));
     const newest = st.apps.map(a => a.last_update?.date || "").sort().pop();
     if (newest) $("#asof").textContent = `Last change ${fmt(newest)} · kept current by your job agent`;
-    renderCounts(); renderApps();
+    renderCounts(); renderApps(); renderPicks();
     if (!inbox.ran) { inbox.ran = true; inboxCheck(false); }
   }, fail);
-  db.collection("suggestions").onSnapshot(snap => { st.picks = snap.docs.map(d => ({ _id: d.id, ...d.data() })); renderCounts(); renderPicks(); }, fail);
+  db.collection("suggestions").onSnapshot(snap => { picksLoaded = true; st.picks = snap.docs.map(d => ({ _id: d.id, ...d.data() })); renderCounts(); renderPicks(); }, fail);
   db.collection("scans").onSnapshot(snap => { st.scans = snap.docs.map(d => ({ _id: d.id, ...d.data() })); renderScanline(); }, fail);
 })();
 </script>
+</body>
+</html>

@@ -1,7 +1,7 @@
 {
   "name": "job-search",
-  "version": "0.1.0",
-  "description": "Skills for running a job search with a coding agent: build an experience bank, find new roles on company career pages, grade each post, tailor a one-page resume, review and approve in your own tracker, track applications from email, and practice with mock interviews.",
+  "version": "0.2.0",
+  "description": "Skills that guide an AI assistant through a whole job search: turn your resume and stories into an experience bank, scan for new jobs, grade each one and tailor a one-page resume, review and approve in your own tracker, track applications by email or by hand, and practice with mock interviews.",
   "author": {
     "name": "Justin S. Kim"
   },
@@ -12,7 +12,7 @@
   "interface": {
     "displayName": "Job Search Skills",
     "shortDescription": "Find roles, tailor resumes, track applications and practice interviews.",
-    "longDescription": "From an experience bank to the last interview: new roles from company career pages, a graded one-page resume for each pick, a tracker you edit and approve in, stage updates from email, and mock interviews with a scorecard.",
+    "longDescription": "Six steps you can pick from: intake, scan, grade and tailor, review, track, and mock interview. Your resume and stories become an experience bank, and everything else is built from it.",
     "developerName": "Justin S. Kim",
     "category": "Productivity",
     "capabilities": [],

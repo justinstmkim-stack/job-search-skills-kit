@@ -1,6 +1,6 @@
 interface:
   display_name: "Mock Interview"
-  short_description: "Practice an interview: agreed questions, no feedback mid-way, then a scorecard with rewrites."
+  short_description: "Practice an interview, get a scorecard with rewrites, and feed new stories back into your bank."
   default_prompt: "Use $mock-interview to prep me for my next interview."
 policy:
   allow_implicit_invocation: true

@@ -1,12 +1,41 @@
 # Job Search Skills
 
-Skills that guide an AI coding agent (Claude Code, Codex, Cursor and others) through a job search: find new roles,
-read what each one really screens on, tailor a one-page resume from your real experience, review and approve it in
-your own tracker, keep applications current from your email, and practice interviews.
+Skills that guide an AI assistant through your whole job search. You talk through your work once. From there it finds
+jobs, grades how well each one fits you, drafts a one-page resume for it, keeps track of your applications and runs mock
+interviews. You review everything, and you do the applying.
 
 I built the first version for my own job search as a UX researcher. These skills are that setup rebuilt so anyone can use
-it, for any role, with my details taken out. Use all of them, or only the parts you want: each skill works on its own. The write-up of why
-and how is at [jusutaki.me/side-projects/job-search](https://jusutaki.me/side-projects/job-search/).
+it, for any role, with my details taken out. The write-up of why and how is at
+[jusutaki.me/side-projects/job-search](https://jusutaki.me/side-projects/job-search/).
+
+## How it works
+
+1. **Intake.** You share your resume and talk through your work. That becomes your experience bank, the only place your
+   resume lines come from.
+2. **Scan.** It searches the web for new jobs that match, when you ask or on a schedule.
+3. **Grade and tailor.** It grades how well each job fits you and drafts a one-page resume for it.
+4. **Review.** You check the grade, edit the resume and approve it. Approving builds the PDF and marks the job as
+   submitted. You send it in yourself.
+5. **Track.** You see every application's stage, kept current from your email or by hand.
+6. **Mock interview.** You practice with the job's post and your own stories. New things you say go back into your
+   experience bank.
+
+```mermaid
+flowchart LR
+  intake["1. Intake<br>your resume and stories"] --> bank[("Your<br>experience bank")]
+  bank --> scan
+  subgraph loop["Steps 2 to 6 repeat, side by side"]
+    scan["2. Scan"] --> grade["3. Grade and tailor"] --> review["4. Review"] --> track["5. Track"] --> mock["6. Mock interview"]
+  end
+  mock -- "new facts, better stories" --> bank
+```
+
+You do the intake once. After that it's a circle: steps 2 to 6 run side by side, so you can practice for one interview
+while the next scan looks for more jobs. Each round makes the next one better. A mock interview brings out a story you
+forgot to mention, it goes into your bank, and your next resume and your next interview can both use it.
+
+**Pick the parts you want.** Intake and the tailored resume are the core. Scanning, the schedule, grading, the tracker
+page, tracking and mock interviews are optional, and you can turn any of them on later.
 
 ## Why skills for a job search
 
@@ -24,117 +53,91 @@ These skills do the mechanical parts and leave every decision to you:
   anyone, and reads email read-only.
 - **It learns your taste.** Make the same edit twice and it becomes a rule, so you never say it a third time.
 
-**[job-search-start](skills/job-search-start/SKILL.md)** is the entry point. It sets up a job-search folder (or a
-made-up sample to try first) and routes you to the right skill. During setup it shows a "you are here" map of the
-steps ahead, with rough times, so you always know what's next:
+## Get started
 
-```
-Setup
-  ✓ 1. Folder                    your job-search folder
-  ✓ 2. Profile                   sample person: Alex Rivera (already filled in)
-  ▶ 3. Tracker (you are here)    generate the page where you review, edit and approve jobs and resumes   ~5 min
-  ○ 4. Find jobs                 choose your job sources, roles and places, then run a first search   ~10 min
-  ○ 5. First picks               grade the matches, tailor a resume, post it to the tracker   ~10 min
-  ○ 6. Review and ship           edit and approve in the tracker; the final PDF is built   ~5 min
-  ○ 7. Schedule                  run the search twice a day (optional)   ~5 min
-
-  Anytime
-    Email sync      sync to your inbox to automatically update each application's status from the emails you receive
-    Mock interview  practice for a specific job, with a scorecard
-```
-
-## Full kit or free chat: what you get
-
-The full kit needs a **coding agent**: an AI that works in a folder on your computer and runs the kit's small Python
-scripts. Claude Code is one (it needs a paid Claude plan or an API account); Codex, Cursor and Gemini CLI are others,
-each with its own plans. A **chat app** (free Claude, ChatGPT or Gemini in a browser) can't open your folder or run
-scripts, so it gets the thinking parts but not the automation.
-
-| | Coding agent (full kit) | Free chat app |
-|---|---|---|
-| **Experience bank** | Saved in your folder and read every time | Text you keep and paste in, or keep in a project |
-| **Find jobs** | Scans every company on your watchlist, searches the web, checks each link is still open and new, and remembers what you've seen | You find posts yourself and paste them in |
-| **Grade a job** | Yes | Yes, for a post you paste |
-| **Tailored resume** | Red note on every line, and a script fails any number, title or date that isn't in your bank | The text with notes; you check every number yourself |
-| **Final PDF** | One page, built and checked | You copy the text into your own document |
-| **Tracker** | A page to edit lines, approve and follow every application | None |
-| **Learns your edits** | Same edit twice becomes a rule, applied from then on | Only if you keep the rulebook and paste it in |
-| **Email updates** | Reads your inbox (read-only) and updates each application's stage | No |
-| **Runs on its own** | Twice a day, or any schedule | No |
-| **Mock interviews** | Yes | Yes, nearly the same |
-
-**In short:** a free chat app is enough to grade a job, tailor a resume as text and practice interviews. Finding
-jobs, the truth check, the PDF, the tracker and anything automatic need a coding agent. On a free plan, expect to hit
-usage limits sooner: the skill's instructions and your bank fill much of each conversation.
-
-To use a skill in a chat app, give it the skill's `SKILL.md` (for example
-[grade-job](skills/grade-job/SKILL.md), [tailor-resume](skills/tailor-resume/SKILL.md) or
-[mock-interview](skills/mock-interview/SKILL.md)) and your experience bank, then paste the job post.
-
-## Installation
-
-Claude Code, as a plugin:
+**In an app that works on your computer** (Claude Code, Codex and others like them). In Claude Code, add it as a plugin:
 
 ```
 /plugin marketplace add justinstmkim-stack/job-search-kit
 /plugin install job-search@job-search-kit
 ```
 
-Any agent, with [npx skills](https://github.com/vercel-labs/skills):
+In any other agent app, use [npx skills](https://github.com/vercel-labs/skills), or copy the folders in `skills/` into
+your app's skills folder:
 
 ```bash
 npx skills add https://github.com/justinstmkim-stack/job-search-kit
 ```
 
-Install one skill only:
+Then say **"Set up my job search."**
+
+**In a chat** (Claude, ChatGPT, Gemini, free or paid). Download [chat-mode.md](skills/job-search-start/chat-mode.md),
+start a new chat, attach it with your resume, and say **"start"**. That one file is the whole kit.
+
+**What happens first:**
+
+1. It shows you the six steps and tells you what works differently in the app you're using, if anything.
+2. You pick the parts you want.
+3. You choose a made-up person to try it with (about 20 minutes), or yourself (30 to 60 minutes of talking).
+4. Then the intake starts. In an agent app, a map shows where you are:
+
+```
+Your setup
+  ✓ 1. Intake                 your resume and stories, turned into your experience bank   30–60 min
+  ▶ 2. Scan (you are here)    choose where to look, which roles and places, then run a first search   ~10 min
+  ○ 3. Grade and tailor       see how each job fits, then get a one-page resume for it   ~10 min
+  ○ 4. Review                 generate the page where you review, edit and approve jobs and resumes   ~5 min
+  ○ Schedule                  the scan runs by itself, at the times you choose   ~5 min
+
+Anytime
+    5. Track                  sync to your inbox to update each application's status from the emails you receive
+    6. Mock interview         practice for a specific job, with a scorecard
+```
+
+**You'll need**, for an agent app: Python 3.9 or newer (nothing else to install), and something that makes PDFs (Pages
+or Word on a Mac, Word on Windows, or LibreOffice anywhere). An email connector and a web search tool are optional. A
+chat needs nothing.
+
+## Which AI to use
+
+All six steps work in a chat and in an agent app. The difference is how much happens by itself.
+
+| | Agent app<br>Claude Code, Codex | Chat<br>Claude, ChatGPT, Gemini |
+|---|---|---|
+| **1. Intake** | Saved in a folder on your computer | Saved in one notes file you attach next time |
+| **2. Scan** | Reads company career pages and searches the web, when you ask **or on a schedule** | Searches the web when you ask, or paste a post |
+| **3. Grade and tailor** | Same grade and resume. A script checks every number against your bank | Same grade and resume. Check the numbers yourself |
+| **4. Review** | **A tracker page** where you edit, comment and approve | In the chat: ask for changes, or share your own PDF |
+| **5. Track** | On the page, from your email or by hand | A table in your notes file. Tell it what's new |
+| **6. Mock interview** | Yes | Yes |
+
+Setup checks which one you're in, tells you what's different, and asks if that's OK before it starts. Prices, free
+plans, settings worth turning on and which model to pick for each step:
+**[docs/choosing-an-ai.md](docs/choosing-an-ai.md)**.
+
+## The skills
+
+You never have to call these by name. Say what you want ("find new jobs", "mock interview for Acme") and the right one
+starts. Each also works on its own.
+
+| Step | Skill | What it does | Do you need it? |
+|---|---|---|---|
+| Start | [job-search-start](skills/job-search-start/SKILL.md) | Shows how it works, asks which parts you want, sets up your folder | Yes |
+| 1. Intake | [build-experience-bank](skills/build-experience-bank/SKILL.md) | Interviews you and turns your resume and stories into the facts every resume line comes from | Yes |
+| 2. Scan | [find-jobs](skills/find-jobs/SKILL.md) | Finds new postings on company career pages and the web, and on LinkedIn if you turn it on | Optional |
+| 3. Grade and tailor | [grade-job](skills/grade-job/SKILL.md) | Reads the post, grades the fit, and lists what they screen on next to your evidence | Yes. Tailoring is built on it, but you can turn the grade off |
+| 3. Grade and tailor | [tailor-resume](skills/tailor-resume/SKILL.md) | Writes a one-page resume from your bank, with a red note on every line saying what it answers | Yes |
+| 4. Review | [build-tracker](skills/build-tracker/SKILL.md) | Makes the page where you read grades, edit resumes, approve and follow applications | Optional |
+| 4. Review | [review-and-ship](skills/review-and-ship/SKILL.md) | Builds the final PDF from what you approved, marks the job as submitted, and learns from your edits | Yes |
+| 5. Track | [track-applications](skills/track-applications/SKILL.md) | Keeps each application's stage current, from what you say or from your email (read-only) | Optional |
+| 6. Mock interview | [mock-interview](skills/mock-interview/SKILL.md) | Asks four questions, then gives a scorecard and rewrites in your words. Adds what it learns to your bank | Optional |
+| Steps 2 to 5 | [run-job-search](skills/run-job-search/SKILL.md) | Does a whole round in one go, now or on a schedule | Optional |
+
+To install one skill only:
 
 ```bash
 npx skills add https://github.com/justinstmkim-stack/job-search-kit --skill mock-interview
 ```
-
-Check for updates:
-
-```bash
-npx skills check
-npx skills update
-```
-
-Or copy the folders in `skills/` into your agent's skills folder.
-
-**You'll need** Python 3.9 or newer (nothing else to install). To make PDFs: Pages or Word on a Mac, Word on Windows,
-or LibreOffice anywhere. Optional: an email connector for your agent (for email tracking) and a web search tool
-(for finding new companies).
-
-Then tell your agent: **"Set up my job search."**
-
-## Available skills
-
-| Skill | What it does |
-|-------|-------------|
-| [job-search-start](skills/job-search-start/SKILL.md) | Entry point. Sets up your job-search folder (or the sample) and routes to the right skill |
-| [build-experience-bank](skills/build-experience-bank/SKILL.md) | Intake interview that turns your resume and stories into the facts every resume line comes from |
-| [find-jobs](skills/find-jobs/SKILL.md) | New postings from company career pages, a web search for new companies, and LinkedIn if you opt in |
-| [grade-job](skills/grade-job/SKILL.md) | Pass/fail gates, a rough grade for sorting, a plain job summary, and what they screen on next to your evidence |
-| [tailor-resume](skills/tailor-resume/SKILL.md) | A one-page resume for one job, built only from your bank, with a graded red note on every line, then checked |
-| [build-tracker](skills/build-tracker/SKILL.md) | Your own tracker page to review picks, edit lines, approve, and follow every application |
-| [review-and-ship](skills/review-and-ship/SKILL.md) | Acts on what you did in the tracker: final PDF from your edits, comments applied, edits learned |
-| [track-applications](skills/track-applications/SKILL.md) | Keeps stages current from your email (read-only): confirmations, recruiter replies, interviews, rejections |
-| [mock-interview](skills/mock-interview/SKILL.md) | Agreed questions, four asked with no feedback in between, then a scorecard with rewrites in your words |
-| [run-job-search](skills/run-job-search/SKILL.md) | The whole loop now or on a schedule (twice a day works well) |
-
-## How it fits together
-
-```mermaid
-flowchart LR
-  bank[build-experience-bank] --> grade[grade-job]
-  find[find-jobs] --> grade --> tailor[tailor-resume] --> tracker[(your tracker)]
-  tracker -- approve, edit, comment --> ship[review-and-ship] --> you([you apply])
-  email[track-applications] --> tracker
-  tracker --> mock[mock-interview]
-```
-
-run-job-search puts these in order: tracker decisions first, then find, grade, tailor, post to the tracker, check
-email, and a short report.
 
 ## Where jobs can be sourced from 
 
@@ -151,28 +154,29 @@ Details: [find-jobs/sources.md](skills/find-jobs/sources.md).
 
 ## Your tracker
 
-[build-tracker](skills/build-tracker/SKILL.md) starts from one skeleton page in two flavors:
+Optional, and only in an agent app. [build-tracker](skills/build-tracker/SKILL.md) makes it one of two ways:
 
-- **A page on your own computer** (default, any agent): `python3 tracker/tracker.py serve` and open
-  `http://127.0.0.1:8765`. Data stays as files in your job-search folder.
-- **Your own Claude page**, if you use Claude's apps: a private page on claude.ai that also checks Gmail when you open
-  it, and tells your open Claude session the moment you click Approve.
+- **Your own Claude page,** if you use Claude's apps: a private page on claude.ai that opens on any device. It can check
+  Gmail when you open it, and it tells your open Claude session the moment you click Approve.
+- **A page on your own computer,** with any agent app: run `python3 tracker/tracker.py serve` and open
+  `http://127.0.0.1:8765`. Your data stays as files in your job-search folder.
 
-Either way you get the same page: picks with a job summary and the screened-on table, resume lines you click to
-edit or comment, Approve / Send for revision / Pass, and every application with its stage, follow-up date and
-history. It's a skeleton on purpose: ask your agent to change stages, columns or colors.
+Either way you get the same page: each job with a short summary, its grade and what it screens on; a resume you can click
+to edit or comment on; Approve, Send for revision and Pass; and every application with its stage, follow-up date and
+history. Approving builds the PDF from exactly what's on the page and marks the job as submitted. If you haven't sent it
+yet, one click puts it back. Ask your agent to change the stages, columns or colors.
 
 ## Tips
 
 - **Talk, don't type. It saves a lot of time.** Dictate your intake answers and mock interview answers (the microphone
-  in your agent's app, or your computer's dictation: Fn twice on a Mac, Windows+H on Windows). It's faster, and you'll
+  in your AI's app, or your computer's dictation: Fn twice on a Mac, Windows+H on Windows). It's faster, and you'll
   say far more out loud than you'd type. That detail is what makes resume lines and interview answers specific.
 - **Spend the time on the bank.** A resume can only be as specific as your experience bank. An hour of intake
   saves you from rewriting every resume by hand.
 - **Trust the table, not the grade.** The grade is a rough sort. What a job screens on next to your evidence is what
   tells you whether to apply.
-- **Try the sample first.** Say "set up my job search" and choose the sample: a made-up person, a full run, about 20
-  minutes. See [TESTING.md](TESTING.md).
+- **Try the sample first.** Say "set up my job search" and choose the made-up person: a full run, about 20 minutes. See
+  [TESTING.md](TESTING.md).
 
 ## Privacy and safety
 

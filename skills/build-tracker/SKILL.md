@@ -1,9 +1,9 @@
 ---
 name: build-tracker
 description: >
-  Use when someone wants a job application tracker: a page to review tailored resumes, edit lines, comment, approve
-  or pass, and follow every application from applied to offer. Sets one up from the kit's skeleton, as a page on
-  their own computer (any agent) or as their own Claude page, customizes it, and posts picks and updates to it.
+  Use when someone wants a job application tracker: a page to see each job's grade, edit the resume, comment, approve or
+  pass, and follow every application from submitted to offer. Sets one up from the kit's skeleton, as their own Claude
+  page or as a page on their own computer (any agent app), customizes it, and posts picks and updates to it.
 ---
 
 # Build the tracker
@@ -12,22 +12,28 @@ Work in the person's job-search folder (see job-search-start). The skeleton is i
 `index.html` (the page) and `tracker.py` (a small local server and command-line tool, standard library only). The
 data shape is in [data-format.md](data-format.md).
 
-**Setup map.** If `job-search.json` has `"setup"` with `"finished": false`, this is step 3 (Tracker) of the setup map: start by showing the map with this step marked ▶ and "(you are here)" (the map and how to draw it are in job-search-start; the step names are in `setup.steps`), and when it's done, add 3 to `done` and show the map again with the next step current.
+**Setup map.** While `job-search.json` has `"setup"` with `"finished": false`, this is **4. Review** on the map. Show the map
+when you start, with this step marked ▶ and "(you are here)"; job-search-start says how to draw it, and the step names
+are in `setup.steps`. The step is done once they've approved a resume and its PDF is built
+(review-and-ship).
 
 ## 1. Pick a kind
 
-Ask which they want, and recommend the first unless they live in Claude's apps:
+The page is optional. If they left it out (`parts.page` is false in `job-search.json`), don't offer it: picks are shown
+in the chat, they approve by saying so, and applications are kept in `applications.md` (data-format.md). If they ask for
+the page later, set `parts.page: true` and go on.
 
-| | Local page (default) | Claude page |
+Build it when there's a first pick to show, so it doesn't open empty. Recommend the **Claude page** if you're in one of
+Claude's apps and have its artifact tools, and the **local page** anywhere else. Say which one and why, and let them
+choose:
+
+| | Claude page | Local page |
 |---|---|---|
-| Works with | Any agent (Claude Code, Codex, Cursor…), any computer | Claude's apps, with artifact tools available |
-| Lives at | `http://127.0.0.1:8765` while `tracker.py serve` runs | Their own private page on claude.ai, any device |
-| Data | Files in `tracker/data/` | The page's database on claude.ai |
-| Approve tells the agent | A note the agent reads (`tracker.py inbox`), or the next scheduled run | A message to their open Claude session |
-| Email | The agent checks (track-applications) and the page shows the result | The page can also check Gmail itself when opened |
-
-A third option for minimalists: no page. Picks are listed in chat and applications are kept in `applications.md`, a
-Markdown table in the job-search folder. Tell them they lose click-to-edit and one-click approve.
+| Works with | Claude's apps, with artifact tools available | Any agent app, any computer |
+| Lives at | Their own private page on claude.ai, any device | `http://127.0.0.1:8765` while `tracker.py serve` runs |
+| Data | The page's database on claude.ai | Files in `tracker/data/` |
+| Approve tells the agent | A message to their open Claude session | A note the agent reads (`tracker.py inbox`), or the next scheduled run |
+| Email | The page can also check Gmail itself when opened | The agent checks (track-applications) and the page shows the result |
 
 ## 2a. Local page
 
@@ -44,6 +50,7 @@ Commands the other skills use (run from the job-search folder):
 python3 tracker/tracker.py card <job folder> --rank N         post a pick (keeps their edits and decisions)
 python3 tracker/tracker.py list suggestions --where status=approved
 python3 tracker/tracker.py get applications/<id>
+python3 tracker/tracker.py ship <id> --pdf <file.pdf>         the final PDF is built: mark the job submitted
 python3 tracker/tracker.py merge applications/<id> '{"stage": "screen"}'
 python3 tracker/tracker.py set scans/<stamp> <file.json>
 python3 tracker/tracker.py inbox --clear                      what the page asked for (Approve, Send for revision)
@@ -54,13 +61,17 @@ python3 tracker/tracker.py inbox --wait 900 --clear           wait up to 15 minu
 
 Needs Claude's artifact tools (publish, declare capabilities, and the database tools). If they aren't available,
 say so and offer the local page.
-1. Publish `assets/index.html` as a **new** artifact: title "Job Application Tracker", icon "briefcase".
+1. Copy `assets/index.html` into `<job-search>/tracker/`, then publish that copy as a **new** artifact: title "Job
+   Application Tracker", icon "briefcase". (Publishing tools usually refuse files outside the person's own folder, and
+   this skill's folder often is. It also leaves them a copy to customize.)
 2. Declare its capabilities, exactly:
    ```json
    {"db": {}, "comments": {}, "assets": {}, "sample": {}, "user": {},
     "mcp": {"servers": [{"server": "Gmail", "tools": ["search_threads", "get_thread"]}]}}
    ```
    If that's refused because Gmail isn't connected, declare it without `mcp`; email can be added later.
+   With Gmail declared, the page searches their inbox (read-only) each time they open it. Say so and ask first. If they
+   left tracking out, or want to update stages by hand, leave `mcp` out.
 3. In `job-search.json`: `"tracker": {"mode": "claude", "url": "<link>", "slug": "<slug>"}`.
 4. Ask them to open the link signed in to claude.ai and pin it.
 
@@ -83,13 +94,18 @@ const CONFIG = { title: "Job Application Tracker", picks: true, followUpDays: 7 
 ## 4. Post to it (other skills call this)
 
 - **A pick**, twice: when grade-job grades it S to B (the card shows their base resume so they can start editing),
-  and again when tailor-resume's resume passes its check (the red-line resume replaces it). Local, `tracker.py card <job folder> --rank N`;
-  Claude page, as in 2b. Rank = the order to review (best grade first, then fewest applicants, then newest).
+  and again when tailor-resume's resume passes its check (the red-line resume replaces it). Local,
+  `tracker.py card <job folder> --rank N`; Claude page, as in 2b. Rank = the order to review (best grade first, then
+  fewest applicants, then newest).
 - **A run** (run-job-search): `scans/<stamp>` with the counts and near misses.
-- **An application**: create or merge `applications/<id>` (fields in data-format.md).
+- **An exported PDF** (review-and-ship): the pick becomes `shipped` and its application **Submitted**.
+- **An application** they made on their own: create or merge `applications/<id>` (fields in data-format.md).
+- **The schedule** (run-job-search): `meta/settings` with `{"schedule": "8:30 AM and 2:30 PM"}` once scans run on their
+  own, and `""` when they stop. The page only mentions scan times when this is set.
 
 ## 5. Show them around
 
 Open it and walk through one pick: the job summary, the table of what they screen on with their evidence, the rough
 grade (a sort, not a measurement), clicking a resume line to edit it, comments, then Approve, Send for revision, or
-Pass. Then the applications list: stages, follow-up dates, and the "I applied" button.
+Pass. Say what Approve does: you build the PDF from exactly what's on the page and mark the job as submitted, and
+**Not submitted yet** undoes that if they haven't sent it. Then the applications list: stages and follow-up dates.

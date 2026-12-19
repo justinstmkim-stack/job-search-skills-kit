@@ -9,23 +9,29 @@ description: >
 
 # Run the job search
 
-Work in the person's job-search folder (see job-search-start). This skill only puts the other skills in order; skip
-any step whose skill isn't installed or isn't set up, and say which in the report.
+Work in the person's job-search folder (see job-search-start). This skill only puts the other skills in order. Skip a
+step whose part they turned off (`parts` in `job-search.json`), without mentioning it. Skip one whose skill isn't
+installed or isn't set up, and say which in the report.
 
 A run is often unattended: **don't ask questions mid-run.** Anything that needs the person goes in the report.
 
-**Setup map.** If `job-search.json` has `"setup"` with `"finished": false`, this is step 7 (Schedule) of the setup map: start by showing the map with this step marked ▶ and "(you are here)" (the map and how to draw it are in job-search-start; the step names are in `setup.steps`), and when it's done, add 8 to `done` and show the map again with the next step current. Not during an unattended run.
+**Setup map.** While `job-search.json` has `"setup"` with `"finished": false`, this is **Schedule** on the map. Show the map
+when you start, with this step marked ▶ and "(you are here)"; job-search-start says how to draw it, and the step names
+are in `setup.steps`. When the schedule is set up, add `"Schedule"` to `setup.done` and show the map again. Leave
+the map out of unattended runs.
 
 ## A run, step by step
 
 0. **Guard** (scheduled runs): `python3 <this skill's folder>/scripts/run_guard.py <job-search folder>`. `SKIP` → say
    so in one line and stop. `RUN` → go on.
-1. **Tracker decisions first** (review-and-ship): ship approved picks, revise commented ones, record passes.
-2. **Find** (find-jobs): `scan`, then the web search and `verify --run <stamp>` if `web_search` is on. `PARTIAL`
+1. **Their decisions first** (review-and-ship): build the PDF for approved picks and mark them submitted, revise
+   commented ones, record passes.
+2. **Scan** (find-jobs): `scan`, then the web search and `verify --run <stamp>` if `web_search` is on. `PARTIAL`
    (LinkedIn slowed down) → carry on with what it found. "Another scan is running" → skip to step 6.
 3. **Grade** (grade-job) every candidate, newest first: gates, rough grade, `brief.json` for the ones that pass. Write
-   `decisions.json` (pick = S, A or B; skip = everything else) and run `find_jobs.py record <stamp>`. Post each pick
-   to the tracker right away (grade-job step 6): it shows with the base resume until it's tailored.
+   `decisions.json` (pick = S, A or B; skip = everything else; `shown` for a Workday link you only listed) and run
+   `find_jobs.py record <stamp>`. Post each pick to the tracker right away (grade-job step 6): it shows with the base
+   resume until it's tailored. With grading off, every candidate is a pick, newest first.
 4. **Tailor** (tailor-resume) each pick in order (best grade, then fewest applicants if known, then newest), up to
    `limits.max_tailor_per_run`. Post each one that passes its check to the tracker (build-tracker); it replaces the
    base resume. Picks past the cap stay in the tracker with the base resume; say so.
@@ -34,16 +40,20 @@ A run is often unattended: **don't ask questions mid-run.** Anything that needs 
 6. **Email** (track-applications), if an email tool is connected.
 7. **Report:**
    1. Picks and near misses in one table (grade, role and link, company, where, posted, applicants if known, one-line
-      why, main gap), then one line of counts: scanned, dropped as not real, skipped by gate.
+      why, main gap), then one line of counts: scanned, dropped as not real, skipped by gate. Under it, any Workday
+      links the site wouldn't show you, for them to open and judge.
    2. Where to review: the tracker link (`job-search.json`). "Read the summary and what they screen on, click a line
       to edit or comment, then Approve, Send for revision, or Pass."
-   3. What step 1 did (shipped with paths, revised, passed).
+   3. What step 1 did (submitted, with the PDF paths; revised; passed).
    4. Inbox changes and anything to act on (a reply owed, an interview coming up).
    5. If you have a push-notification tool and there are picks: "<K> new matches. Top: <role> at <company> (<grade>)."
 
 In unattended runs, don't open pages or folders, and don't run mock interviews.
 
 ## Put it on a schedule
+
+Optional. A schedule needs an app that can start work on its own on their computer (Claude Code, Codex and others). A
+chat can't do that: there, they ask for a scan when they want one.
 
 Twice a day works well (for example 8:30 AM and 2:30 PM), with `posted_within_days: 3` in `search.json` so a missed
 run is caught up by the next one. Offer times and ask. Choose by what they use; show what you'll set up and ask
@@ -62,7 +72,7 @@ missed run runs once when it next can.
 |---|---|
 | Claude Code | `claude -p "<prompt>"` |
 | Codex | `codex exec "<prompt>"` |
-| Cursor | `cursor-agent -p "<prompt>"` |
+| Another agent | its own command for running one prompt and exiting (check its help first) |
 
 | Computer | Scheduler |
 |---|---|
@@ -75,5 +85,11 @@ folder, use the network, search the web. Grant just those in the agent's own set
 Code, an allow list in the folder's `.claude/settings.json`, such as `"Bash(python3:*)"`, `"WebSearch"`, `"Read"`,
 `"Edit"`, `"Write"`). Don't turn permission checks off entirely.
 
-Then do one run by hand with the same command, so they see a report before trusting the schedule. To stop: delete
-the scheduled task, the LaunchAgent, the Windows task or the crontab line.
+Then do one run by hand with the same command, so they see a report before trusting the schedule.
+
+Once it's on, save the times in their own words: `parts.schedule: true` in `job-search.json`, and `meta/settings` in the
+tracker so the page can name them (local: `python3 tracker/tracker.py merge meta/settings '{"schedule": "8:30 AM and
+2:30 PM"}'`; Claude page: the same field). Change it when the times change.
+
+**To stop:** delete the scheduled task, the LaunchAgent, the Windows task or the crontab line, then set
+`parts.schedule: false` and `"schedule": ""`.

@@ -1,6 +1,6 @@
 interface:
   display_name: "Review and Ship"
-  short_description: "Act on tracker decisions: ship approved resumes as PDFs, apply comments, learn from edits."
+  short_description: "Turn approved resumes into PDFs, mark the jobs submitted, apply comments, learn from edits."
   default_prompt: "Use $review-and-ship to ship my approved resumes."
 policy:
   allow_implicit_invocation: true

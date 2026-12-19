@@ -14,7 +14,13 @@ folder next to this file. Run the script from the job-search folder by its full 
 `python3 <this skill's folder>/scripts/find_jobs.py <command>` (on Windows, `py` instead of `python3`). It needs
 Python 3.9+ and nothing else.
 
-**Setup map.** If `job-search.json` has `"setup"` with `"finished": false`, this is step 4 (Find jobs) of the setup map: start by showing the map with this step marked ▶ and "(you are here)" (the map and how to draw it are in job-search-start; the step names are in `setup.steps`), and when it's done, add 4 to `done` and show the map again with the next step current.
+**Setup map.** While `job-search.json` has `"setup"` with `"finished": false`, this is **2. Scan** on the map. Show the map
+when you start, with this step marked ▶ and "(you are here)"; job-search-start says how to draw it, and the step names
+are in `setup.steps`. When it's done, add `"2. Scan"` to `setup.done`, move `setup.current` to the next step,
+and show the map again.
+
+**They left scanning out** (`parts.scan` is false in `job-search.json`)? Don't search on your own. Check and save the
+links they send (`verify`, `post`), or take a pasted post straight to grade-job.
 
 ## Where jobs come from
 
@@ -79,7 +85,8 @@ find_jobs.py scan
 ```
 Checks every watchlist company (and LinkedIn if it's on). Prints counts and the path of the run folder,
 `search/runs/<stamp>/`, holding `candidates.json` and one `posts/<id>.md` per match. Already-seen postings, reposts,
-closed and stale jobs and other titles are dropped; the counts say how many and why. Use `--days 30` for a first look.
+closed and stale jobs and other titles are dropped; the counts say how many and why. A posting that doesn't say where
+the job is gets kept, marked "location not listed". Use `--days 30` for a first look.
 
 **Web search** (if `sources.web_search` is on): search for each main title on the applicant systems, newest first,
 for example:
@@ -95,8 +102,14 @@ find_jobs.py verify --file <links.txt> --run <stamp> --add-companies
 ```
 `--run <stamp>` adds the matches to the same run. Most search results are old or closed; the script checks each one
 and keeps only open, fresh, matching postings. "Couldn't check" means the site was busy or didn't answer: that is not
-"closed". Keep those links and try them again next run. `--add-companies` puts the company on the watchlist when a matching
-posting is found, so the next scan checks it directly.
+"closed". Keep those links and try them again next run. `--add-companies` puts the company behind each open posting on
+the watchlist, even when that posting was too old or in the wrong place, so the next scan reads its career page directly.
+
+**Workday links it couldn't check** are kept for the person to judge, listed under "Kept … Workday links" and in
+`candidates.json` as `unchecked`. Workday often refuses to show a job to a script, usually because it was taken down
+("probably closed"). Open each one with your own web tool if you have one: if the post is there, save it as a pasted
+post and grade it; if the page says it's gone, drop it. List the rest with their links and let them decide. A match is
+never dropped only because its address or post doesn't say where the job is.
 
 **A link the person sends** ("is this one still open?"): `find_jobs.py verify <url>`, or `post <url>` to just save it.
 
@@ -110,11 +123,14 @@ Grade each candidate (grade-job), then write `search/runs/<stamp>/decisions.json
 ```json
 [{"id": "gh-acme-123", "decision": "pick", "grade": "A"}, {"id": "lever-beta-9f2c", "decision": "skip", "grade": "D"}]
 ```
-and run `find_jobs.py record <stamp>`. Recorded postings never come back in a later scan.
+and run `find_jobs.py record <stamp>`. Recorded postings never come back in a later scan. For a Workday link you listed
+for them to open, record `"decision": "shown"`, so they see it once. If the site was only busy, leave it out, and the
+next run checks it again.
 
 ## 5. Report
 
 The counts (scanned, new, dropped and why), then the candidates, newest first: title, company, location, posted, link.
+Under them, the Workday links you couldn't check.
 If there are none, say what was checked and suggest one change (more companies, a wider date window, another title).
 
 ## Commands

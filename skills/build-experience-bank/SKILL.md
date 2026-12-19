@@ -9,11 +9,14 @@ description: >
 
 # Build the experience bank
 
-The bank is the only source of resume facts. A tailored resume can only be as specific as the bank, so this is where
-the time goes. Work in the person's job-search folder (it has `job-search.json`; see job-search-start). Setup can stop
+The bank is the only source of resume facts, and mock interviews draw on it too. A tailored resume can only be as
+specific as the bank, so this is where the time goes. It's the one part of the kit nobody can skip. Work in the person's job-search folder (it has `job-search.json`; see job-search-start). Setup can stop
 and resume: check which `profile/` files already exist before redoing a part.
 
-**Setup map.** If `job-search.json` has `"setup"` with `"finished": false`, this is step 2 (Profile) of the setup map: start by showing the map with this step marked ▶ and "(you are here)" (the map and how to draw it are in job-search-start; the step names are in `setup.steps`), and when it's done, add 2 to `done` and show the map again with the next step current.
+**Setup map.** While `job-search.json` has `"setup"` with `"finished": false`, this is **1. Intake** on the map. Show the map
+when you start, with this step marked ▶ and "(you are here)"; job-search-start says how to draw it, and the step names
+are in `setup.steps`. When it's done, add `"1. Intake"` to `setup.done`, move `setup.current` to the next
+step, and show the map again.
 
 ## 1. Before the first question
 
@@ -58,5 +61,6 @@ edit in the tracker, an answer in a mock interview) are added the same way, only
 
 ## 5. When it's done
 
-Tell them every resume line will come only from the bank, that they can add to it any time, and offer the next step
-from job-search-start (usually build-tracker, then find-jobs).
+Tell them every resume line will come only from the bank, that it keeps growing (say "add to my bank: …" any time, and
+mock interviews add to it), and go on to the next step on the map: the scan, or a job link or post they already have if
+they left scanning out.

@@ -11,10 +11,19 @@ description: >
 Work in the person's job-search folder (see job-search-start) if there is one. Best with `profile/experience-bank.md`
 and `profile/interview-notes.md`; without them, ask for their resume and use only what it says.
 
+It runs on two things: the job's post and their experience bank. And it builds on itself. Each mock starts from what the
+last ones showed, and what they say goes back into the bank, so the next mock and the next resume have more to work with.
+
+**Setup map.** The mock interview is under "Anytime" on the setup map, not one of the setup steps. If setup isn't finished
+(`job-search.json` has `"setup"` with `"finished": false`), show the map when you're done here, so they see where they
+left off.
+
 ## Before: set it up
 
 1. **The job.** From the tracker's applications or the job they name. Read the job folder if there is one
    (`post.md`, `brief.json`, `notes.md`); otherwise ask for the post.
+   **Past mocks:** read `mock-scores.tsv` and `profile/interview-notes.md`. If there are any, say in one line what
+   you're carrying over ("Last time the habit to fix was long openings, so I'll watch for that").
 2. **The round.** Ask what the recruiter told them: the interviewer's name and title, which round (recruiter screen,
    hiring manager, panel, case, technical), the agenda, anything to prepare. Look up the company's recent news if you
    have a web search tool.
@@ -57,9 +66,13 @@ Overall: the total out of 100, the interviewer's verdict (strong yes / yes / lea
 they'd write in their notes, **the one habit to fix** before the real interview, and 3 questions to ask the
 interviewer.
 
-## Keep improving
+## Keep improving (every time)
 
-- Facts they said out loud that aren't in the bank: ask, then add them to `profile/experience-bank.md`.
+- **New facts → the bank.** List what they said that isn't in `profile/experience-bank.md` (a number, a result, a
+  project, their exact role), ask if each is right, and add the ones they confirm. Say what it unlocks: "Your resume
+  can use these from now on."
+- **Better stories → the interview notes.** Save answers that landed (4 or 5), a rewrite they liked and the habit to fix
+  in `profile/interview-notes.md`, dated, and replace what's out of date. The next mock reads it first.
 - Append the scores to `mock-scores.tsv` in the job-search folder (date, company, question, score) and offer to re-run
-  the lowest one.
+  the lowest one. From the second mock on, show the total next to the last one.
 - If the tracker has the application, add an `updates` entry: "Mock interview: <total>/100, fix: <habit>".

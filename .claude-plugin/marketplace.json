@@ -1,7 +1,7 @@
 {
   "name": "job-search-kit",
   "metadata": {
-    "description": "Skills for running a job search with a coding agent"
+    "description": "Skills that guide an AI assistant through a whole job search"
   },
   "owner": {
     "name": "Justin S. Kim"
@@ -10,7 +10,7 @@
     {
       "name": "job-search",
       "source": "./",
-      "description": "Skills for running a job search with a coding agent: build an experience bank, find new roles on company career pages, grade each post, tailor a one-page resume, review and approve in your own tracker, track applications from email, and practice with mock interviews."
+      "description": "Skills that guide an AI assistant through a whole job search: turn your resume and stories into an experience bank, scan for new jobs, grade each one and tailor a one-page resume, review and approve in your own tracker, track applications by email or by hand, and practice with mock interviews."
     }
   ]
 }

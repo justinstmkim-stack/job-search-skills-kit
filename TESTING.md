@@ -1,77 +1,93 @@
-# Try it with the made-up sample
+# Try it with a made-up person
 
-This runs the whole loop for Alex Rivera, a made-up senior UX researcher in Chicago. Nothing in the sample is real.
-About 20–30 minutes. Use a new, empty folder, for example `~/job-search-test`, and open your agent there.
+This runs the whole kit for Alex Rivera, a made-up senior UX researcher in Chicago. Nothing about Alex is real.
+About 20–30 minutes. Use a new, empty folder, for example `~/job-search-test`, and open your agent app there.
 
 ## 1. Set up (3 minutes)
 
-Say **"Set up my job search"** and choose the **sample**.
-- ✅ It checks Python and creates `job-search.json`, `.gitignore`, `profile/` (five sample files) and
+Say **"Set up my job search"**.
+- ✅ The first reply is short: the six steps as a numbered list, one line about the app you're in (and what's missing, if
+  anything), then two questions: which parts you want, and whether it's for a made-up person or for you. It asks nothing
+  about your work yet.
+
+Answer **"All of it, with the made-up person"**.
+- ✅ It creates `job-search.json` (your choices are under `parts`), `.gitignore`, `profile/` (five sample files) and
   `search/search.json` (UX research roles in Chicago and US remote, LinkedIn off).
-- ✅ Its first reply shows the setup map: seven steps with rough times, plus email sync and mock interviews under
-  "Anytime". After you pick the sample, steps 1 and 2 are ticked and Tracker reads "(you are here)". Each later step shows the map again.
+- ✅ It shows a map with Intake ticked and "2. Scan (you are here)". Each later step shows the map again.
 
-## 2. Tracker (2 minutes)
+**Try a "no" too:** in another empty folder, say you don't want the schedule or the tracker page.
+- ✅ Those parts read "off" on the map, and it doesn't bring them up again.
 
-Say **"Set up my tracker"** and choose the **local page**.
-- ✅ `tracker/` has `index.html` and `tracker.py`; the page opens at `http://127.0.0.1:8765` and says there's nothing
-  to review yet.
-- If you use Claude's apps, try the Claude page instead: you get a private claude.ai link.
+## 2. Scan (5 minutes)
 
-## 3. Find jobs (5 minutes)
-
-Say **"Build my watchlist from these companies: Stripe, Duolingo, Ramp, Kalshi, Figma, Chime, Coinbase"**, then
-**"Find jobs posted in the last 30 days"**.
+It asks where to look. Pick career pages and web search, then say **"Build my watchlist from these companies: Stripe,
+Duolingo, Ramp, Kalshi, Figma, Chime, Coinbase"** and **"Find jobs posted in the last 30 days"**.
 - ✅ `detect` reports each company's applicant system and a few sample titles; they're added to
   `search/companies.json`.
 - ✅ The scan prints how many postings it checked and why it dropped the rest (other titles, other locations, too
   old, already seen), then the matches. Real postings change daily, so you may get none.
 - ✅ If your agent can search the web, it also searches the applicant sites, checks each link, and reports how many
-  were closed. Most are; that's expected.
+  were closed. Most are; that's expected. Workday links it couldn't check are listed for you to open.
 
-No matches? Paste the sample post in step 4 instead.
+No matches? It offers the made-up post in `skills/grade-job/sample-job-post.md` instead.
 
-## 4. Grade and tailor (5 minutes)
+## 3. Grade and tailor (5 minutes)
 
-Say **"Grade this job and tailor my resume"** with a match from step 3, or paste the made-up
-`skills/grade-job/sample-job-post.md`.
+Say **"Grade this job and tailor my resume"** with a match from step 2, or with the made-up post.
 - ✅ A job folder in `jobs/` with `post.md` and `brief.json`: a plain summary, and a table of what the job screens on
-  next to Alex's evidence (strong, partial, gap). The grade comes with a note that it's a rough sort.
+  next to Alex's evidence (strong, partial, gap), 6 rows at most. The grade comes with a note that it's a rough sort.
 - ✅ A one-page `…_DRAFT.docx`, an `…_ANNOTATED.pdf` with a red note on every line, and `RESULT=PASS` from the check.
-- ✅ Right after grading, a pick (B or better) appears in the tracker with Alex's base resume, marked "Base resume", a red note on every line,
-  so you can edit lines before tailoring. The "what they screen on" table has 6 rows at most.
-- ✅ After tailoring, the red-line resume replaces it and keeps any edits you made (reload the page).
 
 **Check the checker:** change a number in the job's `resume.json` (for example 18% → 19%) and say "run the resume
 check". ✅ `FAIL: … the number 19 isn't in the experience bank`. Change it back.
 
-## 5. Review and ship (5 minutes)
+## 4. Review (5 minutes)
 
-In the tracker: click a resume line and change a word, leave a comment on another line, then click **Approve**.
-Back in the chat, say **"Ship approved"**.
+It offers to make your tracker page: a Claude page if you're in Claude's apps, or a page on your own computer.
+- ✅ The job is there with its summary, table, grade and resume. A job that isn't tailored yet shows Alex's base resume,
+  marked "Base resume", also with red notes.
+
+Click a resume line and change a word, leave a comment on another line, then click **Approve**. If your agent doesn't
+pick it up by itself, say **"Ship approved"** in the chat.
 - ✅ Your comment is applied, your edit is kept, and `Resume_AlexRivera.pdf` (one page, no company name in the file
-  name) is in the job folder. The job post opens in your browser. Nothing is submitted.
-- ✅ The pick shows as Shipped, and the job appears under Applications as Ready to apply.
-- ✅ Make the same kind of edit on a second pick: it's added to `profile/resume-rules.md` as a rule.
+  name) is in the job folder. The job post opens in your browser. Nothing is sent to the company.
+- ✅ The job reads **Submitted**, under Applications too, with a follow-up date in 7 days.
+- ✅ Click **Not submitted yet**: it goes back to Ready to apply. Click **I submitted it**: it's Submitted again.
+- ✅ Approve a job that still shows the base resume: the PDF is exactly what was on the page, word for word.
+- ✅ Make the same kind of edit on a second job: it's added to `profile/resume-rules.md` as a rule.
 
-## 6. Email (optional, 3 minutes)
+## 5. Track (3 minutes)
 
-Only if your agent has an email connector. Say **"Check my email for application updates"**.
+Say **"The company wants a call on Tuesday"** about the job you just approved.
+- ✅ It moves to Recruiter screen, with Tuesday as the follow-up date.
+
+With an email connector, say **"Check my email for application updates"**.
 - ✅ It only searches and reads. For the sample, expect "no changes" (Alex isn't real), plus a line on when it
   checked, which the tracker shows.
 
-## 7. Mock interview (5 minutes)
+## 6. Mock interview (5 minutes)
 
-Say **"Mock interview for the job I just shipped"**.
+Say **"Mock interview for the job I just submitted"**.
 - ✅ It suggests dictating, proposes likely questions and waits for your OK, asks four with no feedback in between,
   then gives a scorecard with cuts, rewrites using only Alex's facts, and one habit to fix.
+- ✅ Mention something that isn't in Alex's bank. It asks if it's right, then adds it to `profile/experience-bank.md`.
+- ✅ Run a second one: it starts by saying what it's carrying over from the first.
 
-## 8. Schedule (optional)
+## 7. Schedule (optional)
 
 Say **"Run my job search twice a day"**.
 - ✅ It shows exactly what it will add (a scheduled task in the Claude app, or your computer's scheduler with your
   agent's command line) and asks first. Then it does one run by hand and shows the report.
+- ✅ The tracker page now names the scan times. Before this, it never mentions any.
 - Remove it after testing: ask "stop the scheduled job search runs", or delete the task.
+
+## Try it in a chat
+
+In Claude, ChatGPT or Gemini, start a new chat, attach [chat-mode.md](skills/job-search-start/chat-mode.md) and a resume,
+and say **"start"**.
+- ✅ It shows the same six steps, says the three things that work differently in a chat, and asks if that's OK.
+- ✅ After the intake it gives you `job-search-notes.md`. Attach that file and `chat-mode.md` in a new chat: it picks up
+  where you left off.
 
 ## When you're done
 

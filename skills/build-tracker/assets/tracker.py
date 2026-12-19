@@ -10,6 +10,7 @@ Lives in <your job-search folder>/tracker/ next to index.html. Data is plain JSO
   python3 tracker/tracker.py merge applications/<id> '<json>'         change only the fields given
   python3 tracker/tracker.py delete applications/<id>
   python3 tracker/tracker.py card <job folder> [--rank N] [--print]   build a pick from a graded job folder
+  python3 tracker/tracker.py ship <id> --pdf <file.pdf>               the final PDF is built: mark the job submitted
   python3 tracker/tracker.py inbox [--clear] [--wait SECONDS]        what the page asked your agent to do
 
 Collections: suggestions (picks with a tailored resume), applications, scans, meta.
@@ -342,6 +343,45 @@ def cmd_card(a):
     print("OK suggestions/%s  %s · %s · grade %s" % (doc_id, doc.get("company"), doc.get("role"), doc.get("grade", "?")))
 
 
+# ------------------------------------------------------------------------------------------ ship
+
+FOLLOW_UP_DAYS = 7
+STAGES_BEFORE_SUBMITTED = (None, "", "ready")
+
+
+def cmd_ship(a):
+    """The final PDF is built: the pick is shipped and its application is marked submitted (stage "applied")."""
+    pdf = os.path.abspath(a.pdf)
+    if not os.path.isfile(pdf):
+        raise ValueError("no such file: %s (build the final PDF first)" % a.pdf)
+    doc_id = a.id.split("/", 1)[1] if a.id.startswith("suggestions/") else a.id
+    today = dt.date.today()
+    with LOCK:
+        pick = read_doc("suggestions/" + doc_id)
+        if pick is None:
+            raise KeyError("no such pick: suggestions/%s" % doc_id)
+        pick.update({"status": "shipped", "shipped_via": "agent", "shipped_at": now(), "final_pdf_path": pdf})
+        app = read_doc("applications/" + doc_id) or {}
+        for k in ("company", "role", "grade", "applicants", "job_url", "workplace", "source"):
+            if pick.get(k) and not app.get(k):
+                app[k] = pick[k]
+        app.setdefault("origin", "agent")
+        app["resume_file"] = pdf
+        submitted = app.get("stage") in STAGES_BEFORE_SUBMITTED
+        if submitted:
+            app["stage"] = "applied"
+            app["applied_on"] = today.isoformat()
+            app["next_follow_up"] = (today + dt.timedelta(days=FOLLOW_UP_DAYS)).isoformat()
+        entry = {"date": today.isoformat(), "source": "agent",
+                 "text": "PDF exported, marked as submitted" if submitted else "New PDF exported"}
+        app["updates"] = list(app.get("updates") or []) + [entry]
+        app["last_update"] = entry
+        write_doc("suggestions/" + doc_id, pick)
+        write_doc("applications/" + doc_id, app)
+    print("OK %s · %s  stage: %s  follow up: %s" % (app.get("company", "?"), app.get("role", "?"), app.get("stage"),
+                                                  app.get("next_follow_up") or "none"))
+
+
 # ------------------------------------------------------------------------------------------ CLI
 
 def parse_where(items):
@@ -377,6 +417,9 @@ def main():
     c.add_argument("folder")
     c.add_argument("--rank", type=int)
     c.add_argument("--print", action="store_true", help="print the entry instead of saving it (for a Claude page tracker)")
+    sh = sub.add_parser("ship")
+    sh.add_argument("id", help="the pick's id")
+    sh.add_argument("--pdf", required=True, help="the final PDF")
     i = sub.add_parser("inbox")
     i.add_argument("--clear", action="store_true", help="empty it after printing")
     i.add_argument("--wait", type=int, default=0, help="wait up to this many seconds for something new")
@@ -420,6 +463,8 @@ def main():
             return
         if a.cmd == "card":
             return cmd_card(a)
+        if a.cmd == "ship":
+            return cmd_ship(a)
         if a.cmd == "inbox":
             fp = os.path.join(DATA, "agent-inbox.jsonl")
             deadline = time.time() + max(0, a.wait)

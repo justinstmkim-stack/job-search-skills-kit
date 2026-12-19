@@ -1,6 +1,6 @@
 interface:
   display_name: "Job Search Start"
-  short_description: "Route a job-search request and set up the job-search folder."
+  short_description: "See how the kit works, pick the parts you want, and set up your job search."
   default_prompt: "Use $job-search-start to set up my job search."
 policy:
   allow_implicit_invocation: true

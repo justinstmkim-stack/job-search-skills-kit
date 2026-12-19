@@ -1,6 +1,6 @@
 interface:
   display_name: "Run Job Search"
-  short_description: "Run the whole loop now or on a schedule: find, grade, tailor, tracker, email."
+  short_description: "Run a whole round now or on a schedule: scan, grade, tailor, post for review, check email."
   default_prompt: "Use $run-job-search to run my job search."
 policy:
   allow_implicit_invocation: true

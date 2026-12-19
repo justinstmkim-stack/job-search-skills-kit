@@ -1,23 +1,31 @@
 ---
 name: review-and-ship
 description: >
-  Use when the person has reviewed picks in their tracker: "ship approved", "apply my tracker comments", a tracker
-  note like "Approved: ship <Company>" or "Revise <Company>", or at the start of every job-search run. Builds the final
-  one-page PDF from their edits, applies their comments, records passes, learns from their edits so the same note never
-  comes back, and opens the job post so they can apply.
+  Use when the person has reviewed a resume, in their tracker or in the chat: "ship approved", "approve it", "apply my
+  tracker comments", a tracker note like "Approved: ship <Company>" or "Revise <Company>", "I haven't sent that one
+  yet", or at the start of every job-search run. Builds the final PDF from exactly what they approved, marks the job as
+  submitted, applies their comments, records passes, learns from their edits so the same note never comes back, and
+  opens the job post so they can apply.
 ---
 
 # Review and ship
 
-Work in the person's job-search folder (see job-search-start). Needs a tracker (build-tracker) and tailor-resume's
-scripts. Read `job-search.json` for the tracker kind:
+Work in the person's job-search folder (see job-search-start). Needs tailor-resume's scripts. Read `job-search.json`
+for where they review (`tracker.mode`):
 - **local:** `python3 tracker/tracker.py …` (see build-tracker). Also read `tracker.py inbox --clear`: notes from the
   page ("Approved: ship …", "Revise …") are a nudge to look; always act on the entries' `status`, never on the note's
   wording alone.
 - **Claude page:** the artifact database tools with the slug. A tracker comment that reaches you ("Approved: ship
   <Company> (suggestions/<id>)") means do it now, then reply in that comment's thread with the result.
+- **none:** they review in the chat. Show the resume, take their edits as they say them (or their own pasted version),
+  and treat "approve" or "looks good, ship it" as Approve. The steps below are the same, with the job's `resume.json`
+  in place of the tracker entry and `applications.md` in place of `applications/<id>` (its columns are in
+  build-tracker's data-format.md).
 
-**Setup map.** If `job-search.json` has `"setup"` with `"finished": false`, this is step 6 (Review and ship) of the setup map: start by showing the map with this step marked ▶ and "(you are here)" (the map and how to draw it are in job-search-start; the step names are in `setup.steps`), and when it's done, add 6 to `done` and show the map again with the next step current.
+**Setup map.** While `job-search.json` has `"setup"` with `"finished": false`, this is **4. Review** on the map. Show the map
+when you start, with this step marked ▶ and "(you are here)"; job-search-start says how to draw it, and the step names
+are in `setup.steps`. When the first PDF is built, add `"4. Review"` to `setup.done`, move `setup.current` to
+the next step, and show the map again.
 
 ## 1. Find what to do
 
@@ -36,38 +44,50 @@ two lines a bullet, the rulebook), rebuild the DRAFT and ANNOTATED copies, and r
 that line and ask in `agent_reply`. Re-read the entry right before writing (an open page may have saved newer edits)
 and merge.
 
-## 3. Approved → ship
+## 3. Approved → PDF → submitted
 
-If the pick still shows the base resume (`resume_source: "base"`: approved before it was tailored), tailor it first
-(tailor-resume, starting from their `resume_edit`) so every line has a red note and passes the check, then ship.
-Their wording stays; tell them in `agent_reply` if a line had to change and why.
+Approving means "use exactly this". Build the PDF from the version they approved, even when it's still their base resume
+(`resume_source: "base"`). Don't tailor or reword anything here: that happens before they approve, or when a comment
+asks for it.
 
-1. **Their version.** Use `resume_edit` exactly (summary, bullets, skills). Apply any comments first (step 2); don't
-   ship if one can't be applied. Skills typed with commas become items joined with " · ". If they added a fact that
-   isn't in the bank, ask before shipping and add it once they confirm.
-2. **Build the final PDF.** Copy their wording into the job's `resume.json`. The final file never carries the
-   company's name (in its file name or PDF title), so recruiters see a plain resume. With tailor-resume's scripts:
+1. **Their version.** Use `resume_edit` exactly, or `resume` if they changed nothing (summary, bullets, skills). Apply
+   any comments first (step 2); don't ship if one can't be applied. Skills typed with commas become items joined with
+   " · ". If they added a fact that isn't in the bank, ask before shipping and add it once they confirm.
+2. **Build the final PDF.** Write that version into the job's `resume.json` (for a base resume, the whole approved
+   resume, header and education included). The final file never carries the company's name (in its file name or PDF
+   title), so recruiters see a plain resume. With tailor-resume's scripts:
    ```
    python3 scripts/build_resume.py <job>/resume.json "<job>/.export/Resume_<Name>.docx"
    python3 scripts/make_pdf.py "<job>/.export/Resume_<Name>.docx" "<job>/Resume_<Name>.pdf"
-   python3 scripts/check_resume.py <job> --pdf "<job>/Resume_<Name>.pdf"
+   python3 scripts/check_resume.py <job> --final --pdf "<job>/Resume_<Name>.pdf"
    ```
-   One page, and the check passes (their wording wins over style warnings; flag a FAIL their edit caused). If it
-   runs over a page, shorten their lowest-graded line **and tell them exactly what changed**. Never shrink fonts or
-   margins.
+   `--final` fails only on facts and the page count; the rest are warnings, because their wording wins. If it runs a
+   line or two over the page, shorten the lowest-graded line **and tell them exactly what changed**; never shrink fonts
+   or margins. If it runs further over (a base resume can), don't cut it yourself: set `status: "review"` and ask in
+   `agent_reply` whether to tailor it down to one page or which lines to drop. Two pages are fine if they say so.
 3. **Show it and open the job.** Give the file path; send the file if you have a send-file tool; open its folder if
    you can (macOS `open -R <pdf>`, Windows `explorer /select,<pdf>`, Linux `xdg-open <folder>`). Open the job post
    in their browser so they can apply (`apply_url` if there is one, else `job_url`). **Never click Apply, fill in
    forms, upload files or submit anything.** In unattended runs, skip opening things; the tracker shows the path.
-4. **Record.**
-   - The pick: `status: "shipped"`, `shipped_at`, `final_pdf_path` (keep `resume_edit` as is).
-   - Create or merge `applications/<id>`: stage `ready`, `origin: "agent"`, company, role, grade, applicants,
-     job_url, workplace, `resume_file`, and one update `{"date": "<today>", "source": "agent", "text": "Resume
-     ready"}`, appended to `updates` and also written as `last_update` (the same object, not a timestamp). Their
-     "I applied" click, or the email check, moves it to `applied`.
+4. **Mark it submitted.** Exporting the PDF is what marks a job as submitted.
+   - **Local page:** `python3 tracker/tracker.py ship <id> --pdf "<job>/Resume_<Name>.pdf"` does all of it.
+   - **Claude page:** write the same fields. The pick: `status: "shipped"`, `shipped_via: "agent"`, `shipped_at`,
+     `final_pdf_path` (keep `resume_edit` as is). `applications/<id>` (create or merge): stage `applied`, `applied_on`
+     today, `next_follow_up` in 7 days, `origin: "agent"`, company, role, grade, applicants, job_url, workplace,
+     `resume_file`, and one update `{"date": "<today>", "source": "agent", "text": "PDF exported, marked as
+     submitted"}`, appended to `updates` and also written as `last_update` (the same object, not a timestamp). If the
+     application is already at a later stage (a screen, an interview), leave its stage and dates alone.
+   - **No page:** add or update its row in `applications.md`: Submitted, today, follow up in 7 days.
    - `outcomes.tsv` in the job-search folder (create with the header
      `job_id	company	role	grade	shipped_on	resume_pdf	lead_lines	outcome	heard_on	notes`): one row, outcome
      `pending`, `lead_lines` = the first summary line's angle and each job's top bullet, as short labels.
+
+   Then say it plainly: "Your PDF is ready and <Company> is marked as submitted. Upload it on their page. If you decide
+   not to send it yet, click Not submitted yet, or tell me."
+
+**"I haven't sent it yet"** (or the Not submitted yet button, which does this itself): put the application back to
+stage `ready`, clear `applied_on` and `next_follow_up`, and add an update "Not submitted yet" (source `you`). When they
+do send it: stage `applied`, today's date, follow up in 7 days.
 
 ## 4. Passed
 
@@ -85,7 +105,7 @@ always cut, an order they always want, anything they say "again" about).
 
 ## 6. Report
 
-One line per job: "<Company>: shipped → <path>", "<Company>: revised (3 comments)", or "<Company>: passed", plus any
+One line per job: "<Company>: PDF ready, marked submitted → <path>", "<Company>: revised (3 comments)", or "<Company>: passed", plus any
 new rule learned.
 
 ## Watching for clicks (local page)
@@ -93,4 +113,4 @@ new rule learned.
 If the person is reviewing now and you can run a command in the background, run
 `python3 tracker/tracker.py inbox --wait 900 --clear`. When it returns with a note, act on it (steps 1–6), then start
 it again. Stop when they say they're done. If you can't wait in the background, they say "ship approved" when
-they're done, or the next scheduled run picks it up.
+they're done, or the next scheduled run picks it up (if they have a schedule).

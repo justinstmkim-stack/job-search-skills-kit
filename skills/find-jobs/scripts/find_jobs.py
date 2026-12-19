@@ -87,7 +87,7 @@ def http(url, body=None, tries=3, timeout=25, accept="application/json", headers
                 return r.status, r.read().decode("utf-8", "replace")
         except urllib.error.HTTPError as e:
             if e.code in (400, 401, 403, 404, 410):
-                return e.code, ""
+                return e.code, e.read().decode("utf-8", "replace")
             if attempt < tries - 1:
                 time.sleep(5 * (attempt + 1) * (3 if e.code == 429 else 1))
                 continue
@@ -141,11 +141,17 @@ def get_json(url, body=None, **kw):
 
 def detail_json(url, body=None):
     """For checking one posting: None when it's gone (404/410); raises Unavailable when the site didn't answer."""
-    code, d = get_json(url, body)
+    code, text = http(url, body)
     if code in (404, 410):
         return None
-    if code != 200 or d is None:
-        raise Unavailable("the site answered HTTP %d" % code if code else "the site didn't answer")
+    if code == 403 and '"S22"' in text:   # Workday's "permission denied", which it gives for jobs taken off the site
+        raise Unavailable("probably closed, Workday no longer shows it")
+    try:
+        d = json.loads(text) if code == 200 else None
+    except ValueError:
+        d = None
+    if d is None:
+        raise Unavailable({0: "the site didn't answer", 429: "the site was busy"}.get(code, "the site answered HTTP %d" % code))
     return d
 
 
@@ -304,8 +310,11 @@ class Filters:
         """Returns the matching location label, or ''."""
         if not self.locations:
             return "any"
-        loc = (p.get("location") or "").lower()
+        loc = (p.get("location") or "").lower().strip()
         remote = p.get("workplace") == "remote" or "remote" in loc
+        if not loc and not remote:
+            p["location_note"] = "location not listed, check the post"
+            return "Not listed"
         for L in self.locations:
             if L.get("remote"):
                 if not remote:
@@ -532,6 +541,18 @@ def workday_detail(c, p):
     return info.get("canApply", True) is not False
 
 
+def workday_from_address(c, native_id, note):
+    """A posting Workday wouldn't show us: what its address says, so the person can judge it."""
+    parts = [urllib.parse.unquote(x) for x in native_id.split("/")[2:]]
+    words = [re.sub(r"[\s-]+", " ", x).strip() for x in (parts[-1].split("_")[0], parts[0] if len(parts) == 2 else "")]
+    return {
+        "id": safe_id("workday", c["tenant"], native_id.rsplit("_", 1)[-1]), "source": "workday",
+        "company": c.get("company") or display_name(c["tenant"]), "title": words[0], "location": words[1],
+        "workplace": "remote" if re.search(r"\bremote\b", " ".join(words).lower()) else "",
+        "url": "https://%s/%s%s" % (c["host"], c["site"], native_id), "note": note,
+    }
+
+
 SYSTEMS = {
     "greenhouse": (greenhouse_list, greenhouse_detail),
     "lever": (lever_list, None),
@@ -549,7 +570,7 @@ LINK_PATTERNS = [
     ("ashby", re.compile(r"jobs\.ashbyhq\.com/([^/?#\s]+)/([0-9a-f-]{36})")),
     ("workable", re.compile(r"apply\.workable\.com/([A-Za-z0-9_-]+)/j/([A-Z0-9]+)")),
     ("smartrecruiters", re.compile(r"(?:jobs|careers)\.smartrecruiters\.com/([A-Za-z0-9_-]+)/(\d+)")),
-    ("workday", re.compile(r"([a-z0-9-]+)\.(wd\d+)\.myworkdayjobs\.com/(?:[a-z]{2}-[A-Z]{2}/)?([A-Za-z0-9_-]+)(/job/[^/?#\s]+/[^/?#\s]+)")),
+    ("workday", re.compile(r"([a-z0-9-]+)\.(wd\d+)\.myworkdayjobs\.com/(?:[a-z]{2}-[A-Z]{2}/)?([A-Za-z0-9_-]+)/(?:job|details)((?:/(?!apply(?:[/?#\s]|$))[^/?#\s]+){1,2})")),   # the place in the address is optional
     ("linkedin", re.compile(r"linkedin\.com/jobs/view/(?:[^/?#\s]*?-)?(\d{6,})|linkedin\.com/jobs/.*[?&]currentJobId=(\d{6,})")),
 ]
 
@@ -569,7 +590,7 @@ def parse_link(url):
             return system, {"ats": system, "slug": urllib.parse.unquote(g[0])}, g[1]
         if system == "workday":
             host = "%s.%s.myworkdayjobs.com" % (g[0], g[1])
-            return system, {"ats": system, "host": host, "tenant": g[0], "site": g[2]}, g[3]
+            return system, {"ats": system, "host": host, "tenant": g[0], "site": g[2]}, "/job" + g[3]
         if system == "linkedin":
             return system, {"ats": "linkedin"}, g[0] or g[1]
     return None
@@ -643,6 +664,7 @@ def post_markdown(p):
     add("URL", "url")
     add("Apply", "apply_url")
     add("Location", "location")
+    add("Location note", "location_note")
     add("Workplace", "workplace")
     if p.get("posted"):
         age = days_old(p["posted"])
@@ -658,7 +680,7 @@ def post_markdown(p):
     return "\n".join(lines)
 
 
-def write_run(run_dir, stamp, kept, stats, append=False):
+def write_run(run_dir, stamp, kept, stats, append=False, unchecked=()):
     path = os.path.join(run_dir, "candidates.json")
     existing = load_json(path, {}) if append else {}
     by_id = {c["id"]: c for c in existing.get("candidates", [])}
@@ -672,7 +694,11 @@ def write_run(run_dir, stamp, kept, stats, append=False):
     st = existing.get("stats", {}) if append else {}
     for k, v in stats.items():
         st[k] = st.get(k, 0) + v if isinstance(v, int) and not isinstance(v, bool) else v
-    save_json(path, {"run": stamp, "stats": st, "candidates": rows})
+    left = {u["id"]: u for u in list(existing.get("unchecked", [])) + list(unchecked) if u["id"] not in by_id}
+    out = {"run": stamp, "stats": st, "candidates": rows}
+    if left:
+        out["unchecked"] = list(left.values())   # Workday links the site wouldn't show us: for the person to judge
+    save_json(path, out)
     return path
 
 
@@ -868,8 +894,9 @@ def cmd_verify(args):
     watch = ws.watchlist()
     known = {(c.get("ats"), (c.get("slug") or c.get("tenant") or "").lower()) for c in watch}
     stats = {k: 0 for k in ("links", "not_a_job_link", "linkedin_off", "closed", "couldnt_check", "filtered_title", "filtered_location", "too_old", "already_seen",
-                            "same_role_seen_before", "multi_city_duplicates", "skipped_company", "kept")}
-    postings, new_companies, done = [], [], set()
+                            "same_role_seen_before", "multi_city_duplicates", "skipped_company", "kept", "kept_unchecked")}
+    postings, new_companies, done, unchecked = [], [], set(), []
+    seen_ids, _ = ws.seen()
     for u in urls:
         stats["links"] += 1
         parsed = parse_link(u)
@@ -886,6 +913,20 @@ def cmd_verify(args):
         try:
             p = fetch_one(system, c, nid)
         except Exception as e:  # Unavailable (busy or blocked), or LinkedIn's
+            if system == "workday":   # keep it if its address fits the search; the person decides
+                p = workday_from_address(c, nid, str(e))
+                if not flt.title_ok(p["title"]):
+                    stats["filtered_title"] += 1
+                elif not flt.location_ok(p):
+                    stats["filtered_location"] += 1
+                elif flt.skip_company(p["company"]):
+                    stats["skipped_company"] += 1
+                elif p["id"] in seen_ids and not args.all:
+                    stats["already_seen"] += 1
+                else:
+                    stats["kept_unchecked"] += 1
+                    unchecked.append(p)
+                continue
             stats["couldnt_check"] += 1
             print("couldn't check (%s): %s" % (e, u))
             continue
@@ -907,7 +948,7 @@ def cmd_verify(args):
         stamp = args.run
     else:
         stamp, run_dir = ws.new_run()
-    path = write_run(run_dir, stamp, kept, {"web_" + k: v for k, v in stats.items()}, append=bool(args.run))
+    path = write_run(run_dir, stamp, kept, {"web_" + k: v for k, v in stats.items()}, append=bool(args.run), unchecked=unchecked)
     if args.add_companies and new_companies:
         for c in new_companies:
             c["added"] = TODAY.isoformat()
@@ -918,6 +959,10 @@ def cmd_verify(args):
                                                         ", %d LinkedIn links skipped (LinkedIn is off)" % stats["linkedin_off"] if stats["linkedin_off"] else "",
                                                         ", %d couldn't be checked (the site was busy; try them again later)" % stats["couldnt_check"] if stats["couldnt_check"] else "", len(kept),
                                                         stats["filtered_title"], stats["filtered_location"], stats["too_old"], days, stats["already_seen"]))
+    if unchecked:
+        print("Kept %d Workday links the site wouldn't let us check. Open them and judge for yourself:" % len(unchecked))
+        for p in unchecked:
+            print("  %s · %s · %s  (%s)\n    %s" % (p["title"], p["company"], p["location"] or "location not listed", p["note"], p["url"]))
     if new_companies:
         print("%s %d new companies to the watchlist: %s" % ("Added" if args.add_companies else "Found", len(new_companies),
                                                         ", ".join(c.get("company") or c.get("slug") or c.get("tenant") for c in new_companies)))
@@ -1043,7 +1088,8 @@ def cmd_record(args):
     if dec is None:
         die("No decisions.json in that run. Write one decision per posting first (see the find-jobs skill).")
     seen_ids, _ = ws.seen()
-    cands = {c["id"]: c for c in (load_json(os.path.join(run_dir, "candidates.json"), {}) or {}).get("candidates", [])}
+    run = load_json(os.path.join(run_dir, "candidates.json"), {}) or {}
+    cands = {c["id"]: c for c in run.get("unchecked", []) + run.get("candidates", [])}
     new = not os.path.exists(ws.seen_path)
     n = 0
     with open(ws.seen_path, "a", encoding="utf-8") as f:

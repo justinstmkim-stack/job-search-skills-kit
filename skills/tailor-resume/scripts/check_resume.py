@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Check one tailored resume before it goes to the tracker, and again before it ships.
 
-Usage: python3 check_resume.py <job folder> [--pdf <file.pdf>]
+Usage: python3 check_resume.py <job folder> [--final] [--pdf <file.pdf>]
 Prints FAIL / WARN lines, then RESULT=PASS or RESULT=FAIL. Never post or ship a resume that fails.
 
 The job folder holds resume.json (and brief.json from grading). The profile is found in the folders above it
@@ -15,6 +15,9 @@ FAIL:
   - brief.json without a job summary or a "what they screen on" table
   - a phrase banned in resume-rules.md (any rule written as  Never use "phrase")
 WARN: a line over ~200 characters (may wrap to 3 lines), a Skills item with a comma in it, no brief.json yet.
+
+--final: the person approved this resume as it is (review-and-ship), so their wording wins. Only facts and the page
+count can fail it; red notes, the number of bullets, banned phrases and brief.json are warnings.
 """
 import json
 import os
@@ -25,6 +28,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from make_pdf import page_count  # noqa: E402
 
 problems = []
+final = False
 
 
 def fail(msg):
@@ -33,6 +37,11 @@ def fail(msg):
 
 def warn(msg):
     problems.append(("WARN", msg))
+
+
+def style(msg):
+    """A rule about how it's written: the person can overrule it by approving (--final)."""
+    (warn if final else fail)(msg)
 
 
 def read(path):
@@ -62,7 +71,11 @@ def numbers_in(text):
 
 
 def main():
+    global final
     args = sys.argv[1:]
+    if "--final" in args:
+        final = True
+        args.remove("--final")
     if any(a in ("-h", "--help") for a in args):
         print(__doc__)
         sys.exit(0)
@@ -114,7 +127,7 @@ def main():
                     fail("%s: %s changed from %r to %r" % (j.get("company"), field, b.get(field), j.get(field)))
         bullets, notes = j.get("bullets") or [], j.get("notes") or []
         if len(bullets) > 4:
-            fail("%s has %d bullets (4 at most)" % (j.get("company"), len(bullets)))
+            style("%s has %d bullets (4 at most)" % (j.get("company"), len(bullets)))
         for k, t in enumerate(bullets):
             lines.append(("%s bullet %d" % (j.get("company"), k + 1), t, nth(notes, k)))
     for i, s in enumerate(resume.get("skills") or []):
@@ -129,14 +142,14 @@ def main():
             if n not in known_numbers:
                 fail("%s: the number %s isn't in the experience bank: %s" % (where, n, text[:90]))
         if not note:
-            fail("%s: no red note (every line needs a grade and why)" % where)
+            style("%s: no red note (every line needs a grade and why)" % where)
         elif not re.match(r"^[SABCD]\b", note.strip()):
-            fail("%s: the red note doesn't start with a grade S/A/B/C/D: %s" % (where, note[:60]))
+            style("%s: the red note doesn't start with a grade S/A/B/C/D: %s" % (where, note[:60]))
         if not where.startswith("Skills") and len(text) > 200:
             warn("%s: %d characters, may wrap to 3 lines; check the preview" % (where, len(text)))
         for phrase in banned:
             if phrase.lower() in text.lower():
-                fail('%s: uses "%s" (banned in resume-rules.md)' % (where, phrase))
+                style('%s: uses "%s" (banned in resume-rules.md)' % (where, phrase))
 
     checks = [p for p in (".check.pdf", "check.pdf") if os.path.exists(os.path.join(folder, p))]
     finals = sorted(f for f in os.listdir(folder) if f.endswith(".pdf") and "ANNOTATED" not in f and "check" not in f)
@@ -152,9 +165,9 @@ def main():
     if os.path.exists(brief_path):
         brief = json.loads(read(brief_path))
         if not (brief.get("summary") or "").strip():
-            fail("brief.json: no summary (the short job summary the tracker shows)")
+            style("brief.json: no summary (the short job summary the tracker shows)")
         if not brief.get("screen"):
-            fail("brief.json: no screen table (what they screen on, your evidence, match)")
+            style("brief.json: no screen table (what they screen on, your evidence, match)")
     else:
         warn("No brief.json yet (grade the job before posting it to the tracker)")
 
