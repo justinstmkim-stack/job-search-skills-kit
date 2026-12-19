@@ -131,8 +131,6 @@ mean nothing, and the grade only decides the order. The table in step 5 is what 
 
 ## 6. Post picks to the tracker
 
-Say "your experience", never "evidence", in anything they read. `evidence` is only a field name in `brief.json`.
-
 If there's a tracker (`job-search.json` → `tracker.mode`), post each pick (S to B) right away, before any tailoring,
 so the person can read it and start editing: local, `python3 tracker/tracker.py card <job folder> --rank N`; Claude
 page, as in build-tracker 2b. With no tailored resume yet, the card carries their base resume
@@ -141,6 +139,8 @@ replaces it with the red-line version, starting from their edits. They can also 
 that exact resume becomes the PDF. Near misses (C, D) and skipped jobs aren't posted.
 
 ## 7. Tell the person
+
+Say "your experience", never "evidence", in anything they read. `evidence` is only a field name in `brief.json`.
 
 One job: the summary, the top of the screen table (strong matches and gaps), the grade with the "rough sort" caveat,
 whether it's in the tracker, and the next step (tailor-resume, or skip). Many jobs (from a run): a table sorted by grade,
