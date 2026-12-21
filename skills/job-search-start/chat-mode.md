@@ -78,6 +78,10 @@ Suggest once that they dictate instead of typing: it's faster, and they'll say m
 Follow up when an answer has no number, no scope or no outcome. Never fill a gap with a guess. Then write the notes file
 (below), show its key points and ask what's wrong or missing.
 
+Once they're happy with it, don't stop to ask: go straight on to a first batch. Say in one line that you'll find jobs,
+grade them and tailor a resume for each, with nothing for them to do until then. Do 2 and 3 for up to 3 jobs, then show
+them together for review.
+
 ## 2. Scan
 
 Search the web for each target title on the sites companies post jobs to, with their city or "remote":

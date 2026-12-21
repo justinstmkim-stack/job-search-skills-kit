@@ -15,10 +15,23 @@ installed or isn't set up, and say which in the report.
 
 A run is often unattended: **don't ask questions mid-run.** Anything that needs the person goes in the report.
 
-**Setup map.** While `job-search.json` has `"setup"` with `"finished": false`, this is **Schedule** on the map. Show the map
-when you start, with this step marked ▶ and "(you are here)"; job-search-start says how to draw it, and the step names
-are in `setup.steps`. When the schedule is set up, add `"Schedule"` to `setup.done` and show the map again. Leave
-the map out of unattended runs.
+**Setup map.** While `job-search.json` has `"setup"` with `"finished": false`, this skill does two steps on the map:
+**First batch** ("The first batch", below) and **Schedule** ("Put it on a schedule"). Show the map when each starts and
+when each is done; job-search-start says how to draw it. Leave the map out of unattended runs.
+
+## The first batch (setup)
+
+Right after the tracker page, without asking. This is what they see first, so it should just work:
+
+1. Say in one line: "Now I'll find jobs for you, grade them and tailor a resume for each pick. It takes about 15 minutes,
+   and there's nothing for you to do. I'll tell you when they're on your page."
+2. Write `batch: "running"` to `meta/settings` in the tracker, so the page says the first batch is on its way.
+3. Do the run below (steps 2 to 7), with `scan --days 30` for a first look. Ask nothing: in the first batch, the person is
+   watching but has no decisions to make. Between steps, one short line ("Checked 34 companies and found 6 new jobs.
+   Grading them now.").
+4. Set `batch` back to `""`. Add `"First batch"` to `setup.done` and set `setup.current` to `"Schedule"`.
+5. Go straight on to the schedule (below), then end the report with the link: "Your first batch is on your page. Read
+   each job, click a line to change it, then Approve or Pass." Set `setup.current` to `"4. Review"`.
 
 ## A run, step by step
 
@@ -56,8 +69,10 @@ Optional. A schedule needs an app that can start work on its own on their comput
 chat can't do that: there, they ask for a scan when they want one.
 
 Twice a day works well (for example 8:30 AM and 2:30 PM), with `posted_within_days: 3` in `search.json` so a missed
-run is caught up by the next one. Offer times and ask. Choose by what they use; show what you'll set up and ask
-before creating anything.
+run is caught up by the next one. If they chose times in setup (`schedule` in `job-search.json`), that's their yes: set it
+up with those times without asking again, then say exactly what you made and how to stop it. Otherwise offer times, show
+what you'll set up, and ask before creating anything. Skip it in a test run (`setup.profile` is `"sample"`) and mark
+Schedule as skipped.
 
 **The prompt every scheduled run uses** (with their folder's path):
 > In `<job-search folder>`, use the run-job-search skill for one scheduled run.
@@ -85,9 +100,10 @@ folder, use the network, search the web. Grant just those in the agent's own set
 Code, an allow list in the folder's `.claude/settings.json`, such as `"Bash(python3:*)"`, `"WebSearch"`, `"Read"`,
 `"Edit"`, `"Write"`). Don't turn permission checks off entirely.
 
-Then do one run by hand with the same command, so they see a report before trusting the schedule.
+Then do one run by hand with the same command, so they see a report before trusting the schedule (not needed right
+after the first batch).
 
-Once it's on, save the times in their own words: `parts.schedule: true` in `job-search.json`, and `meta/settings` in the
+Once it's on, add `"Schedule"` to `setup.done` if setup isn't finished, and save the times in their own words: `parts.schedule: true` in `job-search.json`, and `meta/settings` in the
 tracker so the page can name them (local: `python3 tracker/tracker.py merge meta/settings '{"schedule": "8:30 AM and
 2:30 PM"}'`; Claude page: the same field). Change it when the times change.
 

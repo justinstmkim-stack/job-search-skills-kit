@@ -7,48 +7,44 @@ About 20–30 minutes. Use a new, empty folder, for example `~/job-search-test`,
 
 Say **"Set up my job search"**.
 - ✅ The first reply is a welcome: a diagram of the six steps, one line about the app you're in, and what steps 2 to 6 do.
-  It asks which ones you want, and no question box opens yet. It asks nothing about your work.
+  It says that after your intake, the agent takes it from there. It asks which steps you want, and no question box opens
+  yet. It asks nothing about your work.
 
 Answer **"all"**.
-- ✅ Now the settings, one question per step, each starting with the step's number: when to scan, what to see for each job,
-  where to review, how stages stay up to date. Then who it's for.
+- ✅ Now the settings, one question per step, each starting with the step's number: when new batches come in, what to see
+  for each job, where to review, how stages stay up to date. Then test run or for you.
 
-Pick a schedule, the grade, a tracker page, by hand, and the test run.
+Pick twice a day, the grade, the Claude page, by hand, and the test run.
+- ✅ It says your choices back, and that it looks on company career pages and with a web search, LinkedIn off.
 - ✅ It introduces Alex: job, past work, what Alex is looking for and won't take.
-- ✅ It creates `job-search.json` (your choices are under `parts`), `.gitignore`, `profile/` (five sample files) and
-  `search/search.json` (UX research roles in Chicago and US remote, LinkedIn off).
-- ✅ It shows a map with Intake ticked and "2. Scan (you are here)". Each later step shows the map again.
+- ✅ It creates `job-search.json` (your choices are under `parts`, the times under `schedule`), `.gitignore`, `profile/`
+  (five sample files) and `search/search.json` (UX research roles in Chicago and US remote, LinkedIn off).
+- ✅ It shows the map: Your choices and Intake ticked, and Tracker page, First batch and Schedule marked "agent".
 
 **Try a "no" too:** in another empty folder, answer "3 and 6".
-- ✅ It only asks about the settings for step 3 and who it's for. Scan and Schedule read "off" on the map, and it doesn't
-  bring up the steps you left out again.
+- ✅ It only asks about the settings for step 3 and test run or for you. Scan and Schedule read "off" on the map, and it
+  doesn't bring up the steps you left out again.
 
-## 2. Scan (5 minutes)
+## 2. Your page and the first batch (about 15 minutes, nothing for you to do)
 
-It asks where to look. Pick career pages and web search, then say **"Build my watchlist from these companies: Stripe,
-Duolingo, Ramp, Kalshi, Figma, Chime, Coinbase"** and **"Find jobs posted in the last 30 days"**.
-- ✅ `detect` reports each company's applicant system and a few sample titles; they're added to
-  `search/companies.json`.
-- ✅ The scan prints how many postings it checked and why it dropped the rest (other titles, other locations, too
-  old, already seen), then the matches. Real postings change daily, so you may get none.
-- ✅ If your agent can search the web, it also searches the applicant sites, checks each link, and reports how many
-  were closed. Most are; that's expected. Workday links it couldn't check are listed for you to open.
+- ✅ Without asking, it makes your tracker page and gives you the link. Open it: it says your first batch is on its way.
+- ✅ It says it's starting the first batch and that there's nothing for you to do. Then it scans, grades and tailors with no
+  questions, with one short line between steps.
+- ✅ The scan reports how many postings it checked and why it dropped the rest (other titles, other places, too old,
+  already seen). If your agent can search the web, it also checks each link it found. Workday links it couldn't check are
+  listed for you to open.
+- ✅ Each pick has a folder in `jobs/` with `post.md` and `brief.json` (a plain summary, and a table of how well the job
+  description matches Alex's experience, 6 rows at most), a one-page `…_DRAFT.docx`, and an `…_ANNOTATED.pdf` with a red
+  note on every line. The grade comes with a note that it's a rough sort.
+- ✅ The schedule: in a test run it says what it would set up and marks it skipped.
+- ✅ It ends with the map and the link: your first batch is on your page. The picks are there when you reload.
 
-No matches? It offers the made-up post in `skills/grade-job/sample-job-post.md` instead.
-
-## 3. Grade and tailor (5 minutes)
-
-Say **"Grade this job and tailor my resume"** with a match from step 2, or with the made-up post.
-- ✅ A job folder in `jobs/` with `post.md` and `brief.json`: a plain summary, and a table of how well the job
-  description matches Alex's experience (strong, partial, gap), 6 rows at most. The grade comes with a note that it's a rough sort.
-- ✅ As soon as the first job is graded, it makes the kind of page you chose in setup, without asking again, and gives you
-  the link. During the scan everything is still in the chat.
-- ✅ A one-page `…_DRAFT.docx`, an `…_ANNOTATED.pdf` with a red note on every line, and `RESULT=PASS` from the check.
+Nothing found? It widens the search to 30 days, then uses the made-up post in `skills/grade-job/sample-job-post.md`.
 
 **Check the checker:** change a number in the job's `resume.json` (for example 18% → 19%) and say "run the resume
 check". ✅ `FAIL: … the number 19 isn't in the experience bank`. Change it back.
 
-## 4. Review (5 minutes)
+## 3. Review (5 minutes)
 - ✅ The job is there with its summary, table, grade and resume. A job that isn't tailored yet shows Alex's base resume,
   marked "Base resume", also with red notes.
 
@@ -61,7 +57,7 @@ pick it up by itself, say **"Ship approved"** in the chat.
 - ✅ Approve a job that still shows the base resume: the PDF is exactly what was on the page, word for word.
 - ✅ Make the same kind of edit on a second job: it's added to `profile/resume-rules.md` as a rule.
 
-## 5. Track (3 minutes)
+## 4. Track (3 minutes)
 
 Say **"The company wants a call on Tuesday"** about the job you just approved.
 - ✅ It moves to Recruiter screen, with Tuesday as the follow-up date.
@@ -70,7 +66,7 @@ With an email connector, say **"Check my email for application updates"**.
 - ✅ It only searches and reads. With the made-up person it only looks for jobs already in the tracker, so expect "no
   changes", plus a line on when it checked. None of your own applications should show up.
 
-## 6. Mock interview (5 minutes)
+## 5. Mock interview (5 minutes)
 
 Say **"Mock interview for the job I just submitted"**.
 - ✅ It suggests dictating, proposes likely questions and waits for your OK, asks four with no feedback in between,
@@ -78,11 +74,13 @@ Say **"Mock interview for the job I just submitted"**.
 - ✅ Mention something that isn't in Alex's bank. It asks if it's right, then adds it to `profile/experience-bank.md`.
 - ✅ Run a second one: it starts by saying what it's carrying over from the first.
 
-## 7. Schedule (optional)
+## 6. Schedule (for your own setup)
 
-Say **"Run my job search twice a day"**.
-- ✅ It shows exactly what it will add (a scheduled task in the Claude app, or your computer's scheduler with your
-  agent's command line) and asks first. Then it does one run by hand and shows the report.
+In a real setup with a schedule, right after the first batch:
+- ✅ It sets up the times you chose without asking again, and says exactly what it made (a scheduled task in the Claude
+  app, or your computer's scheduler) and how to stop it.
+
+In the test run, say **"Run my job search twice a day"** to try it: it shows what it will add and asks first.
 - ✅ The tracker page now names the scan times. Before this, it never mentions any.
 - Remove it after testing: ask "stop the scheduled job search runs", or delete the task.
 
@@ -91,7 +89,8 @@ Say **"Run my job search twice a day"**.
 In Claude, ChatGPT or Gemini, start a new chat, attach [chat-mode.md](skills/job-search-start/chat-mode.md) and a resume,
 and say **"start"**.
 - ✅ It shows the same six steps, says the three things that work differently in a chat, and asks if that's OK.
-- ✅ After the intake it gives you `job-search-notes.md`. Attach that file and `chat-mode.md` in a new chat: it picks up
+- ✅ After the intake it goes straight into a first batch of up to 3 jobs, without asking, then shows them for review.
+- ✅ It gives you `job-search-notes.md`. Attach that file and `chat-mode.md` in a new chat: it picks up
   where you left off.
 
 ## When you're done

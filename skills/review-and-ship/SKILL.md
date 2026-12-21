@@ -22,10 +22,9 @@ for where they review (`tracker.mode`):
   in place of the tracker entry and `applications.md` in place of `applications/<id>` (its columns are in
   build-tracker's data-format.md).
 
-**Setup map.** While `job-search.json` has `"setup"` with `"finished": false`, this is **4. Review** on the map. Show the map
-when you start, with this step marked ▶ and "(you are here)"; job-search-start says how to draw it, and the step names
-are in `setup.steps`. When the first PDF is built, add `"4. Review"` to `setup.done`, move `setup.current` to
-the next step, and show the map again.
+**Setup map.** While `job-search.json` has `"setup"` with `"finished": false`, this is **4. Review** on the map. When their
+first approval or pass is handled, add `"4. Review"` to `setup.done` and show the map once more: setup is finished
+(job-search-start says what to offer next).
 
 ## 1. Find what to do
 

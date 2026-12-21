@@ -14,9 +14,9 @@ specific as the bank, so this is where the time goes. It's the one part of the k
 and resume: check which `profile/` files already exist before redoing a part.
 
 **Setup map.** While `job-search.json` has `"setup"` with `"finished": false`, this is **1. Intake** on the map. Show the map
-when you start, with this step marked ▶ and "(you are here)"; job-search-start says how to draw it, and the step names
-are in `setup.steps`. When it's done, add `"1. Intake"` to `setup.done`, move `setup.current` to the next
-step, and show the map again.
+when you start, with this step marked ▶ and "(you are here)"; job-search-start says how to draw it. Say that this is the
+only step that needs them: after it, the agent does the rest. When it's done, add `"1. Intake"` to `setup.done`, set
+`setup.current` to `"Tracker page"`, and go straight on (job-search-start step 5). Don't ask whether to continue.
 
 ## 1. Before the first question
 
@@ -62,5 +62,6 @@ edit in the tracker, an answer in a mock interview) are added the same way, only
 ## 5. When it's done
 
 Tell them every resume line will come only from the bank, that it keeps growing (say "add to my bank: …" any time, and
-mock interviews add to it), and go on to the next step on the map: the scan, or a job link or post they already have if
-they left scanning out.
+mock interviews add to it). During setup, say that's all you need from them, and go straight on to the tracker page and the
+first batch (job-search-start step 5) without asking. Otherwise offer the next thing: a scan, or a job link or post they
+already have.

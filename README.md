@@ -35,6 +35,10 @@ You do the intake once. After that it's a circle: steps 2 to 6 run side by side,
 while the next scan looks for more jobs. Each round makes the next one better. A mock interview brings out a story you
 forgot to mention, it goes into your bank, and your next resume and your next interview can both use it.
 
+**What you do, and what the agent does.** You do the setup and the intake. From then on, the agent scans, grades and
+tailors on its own, on your schedule, and posts each batch to your tracker page. You review and approve, keep track of
+your applications, and practice for interviews.
+
 **Pick the parts you want.** Intake and the tailored resume are the core. Scanning, the schedule, grading, the tracker
 page, tracking and mock interviews are optional, and you can turn any of them on later.
 
@@ -119,23 +123,29 @@ npx skills add https://github.com/justinstmkim-stack/job-search-kit
 
 1. It welcomes you with a diagram of the six steps and what each one does, and tells you if anything works differently in
    the app you're using.
-2. You pick the steps you want, then go through the settings for those: a schedule or not, where to review, email or by
-   hand.
+2. You pick the steps you want, then go through the settings for those: when new jobs come in, where to review, email or
+   by hand.
 3. You choose a [test run](#try-it-before-you-put-your-own-information-in) as a made-up person (about 20 minutes), or
    setting it up for yourself (30 to 60 minutes of talking).
-4. Then the intake starts. In an agent app, a map shows where you are:
+4. You do the intake. **That's the only setup step that needs you.** After it, the agent makes your tracker page, finds
+   jobs, grades them, tailors a resume for each and posts them to your page, without stopping to ask. Then it turns on
+   your schedule, and you review the batch.
+
+In an agent app, a map shows where you are and who does each step:
 
 ```
 Your setup
-  ✓ 1. Intake                 your resume and stories, turned into your experience bank   30–60 min
-  ▶ 2. Scan (you are here)    choose where to look, which roles and places, then run a first search   ~10 min
-  ○ 3. Grade and tailor       see how each job fits, then get a one-page resume for it   ~10 min
-  ○ 4. Review                 review, edit and approve on your page (it opens after the first grade)   ~5 min
-  ○ Schedule                  the scan runs by itself, at the times you choose   ~5 min
+  ✓ Your choices               you     the steps you want, and when new jobs come in
+  ▶ 1. Intake (you are here)   you     your resume and stories become your experience bank   30–60 min
+  ○ Tracker page               agent   made as soon as your intake is done
+  ○ First batch                agent   2. Scan, 3. Grade and tailor: finds jobs, grades them, tailors a resume
+                                       for each pick and posts them to your page. Nothing for you to approve   ~15 min
+  ○ Schedule                   agent   a new batch at 8:30 AM and 2:30 PM, starting after the first one
+  ○ 4. Review                  you     approve or pass on each job on your page
 
 Anytime
-    5. Track                  sync to your inbox to update each application's status from the emails you receive
-    6. Mock interview         practice for a specific job, with a scorecard
+    5. Track                   you     every application's stage, kept current from your email
+    6. Mock interview          you     practice for a specific job, with a scorecard
 ```
 
 ## Which AI to use
@@ -147,7 +157,7 @@ All six steps work in a chat and in an agent app. The difference is how much hap
 | **1. Intake** | Saved in a folder on your computer | Saved in one notes file you attach next time |
 | **2. Scan** | Reads company career pages and searches the web, when you ask **or on a schedule** | Searches the web when you ask, or paste a post |
 | **3. Grade and tailor** | Same grade and resume. A script checks every number against your bank | Same grade and resume. Check the numbers yourself |
-| **4. Review** | **A tracker page**, opened after the first grade, where you edit, comment and approve | In the chat: ask for changes, or share your own PDF |
+| **4. Review** | **A tracker page**, made right after your intake, where you edit, comment and approve | In the chat: ask for changes, or share your own PDF |
 | **5. Track** | On the page, from your email or by hand | A table in your notes file. Tell it what's new |
 | **6. Mock interview** | Yes | Yes |
 

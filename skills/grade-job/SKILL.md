@@ -13,9 +13,8 @@ Work in the person's job-search folder (see job-search-start). Needs `profile/ab
 `profile/experience-bank.md`. Without them, grade against a pasted resume and say the grade is rougher; offer
 build-experience-bank.
 
-**Setup map.** While `job-search.json` has `"setup"` with `"finished": false`, this is **3. Grade and tailor** on the map. Show the map
-when you start, with this step marked ▶ and "(you are here)"; job-search-start says how to draw it, and the step names
-are in `setup.steps`. The step is done once tailor-resume has made the first resume.
+**Setup map.** During setup, this is part of the **First batch**, which run-job-search runs: don't show the map, don't ask anything,
+and go straight on to the next step. Anything you're unsure of goes in the run's report.
 
 **They left grading out** (`parts.grade` is false in `job-search.json`)? Do steps 1, 2 and 5 without the gates, score and
 grade (leave `gates`, `score`, `grade` and `score_parts` out of `brief.json`), and never show a grade. The summary, the
@@ -137,10 +136,10 @@ mean nothing, and the grade only decides the order. The table in step 5 is what 
 
 ## 6. Post picks to the tracker
 
-**They chose a page and it isn't built yet** (`parts.page` isn't false, `tracker.mode` is `"none"`)? Build it now with
-build-tracker, as soon as the first pick is graded and before tailoring it, then post the pick and give them the link. They
-shouldn't have to ask for it. A `job-search.json` with no `setup` means they only wanted a grade: offer the page instead of
-building it. No picks during setup? Use the closest near miss, if they agree, so they still see the page.
+**They chose a page and it isn't built yet** (`parts.page` isn't false, `tracker.mode` is `"none"`)? Setup normally builds
+it right after the intake. If it's missing, build it now with build-tracker, without asking, then post. A `job-search.json`
+with no `setup` means they only wanted a grade: offer the page instead of building it. No picks in the first batch? Post
+the closest near miss anyway, with its grade, so they see how the page works.
 
 If there's a tracker (`job-search.json` → `tracker.mode`), post each pick (S to B) right away, before any tailoring,
 so the person can read it and start editing: local, `python3 tracker/tracker.py card <job folder> --rank N`; Claude

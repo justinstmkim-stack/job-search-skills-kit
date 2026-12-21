@@ -33,7 +33,7 @@ parts, or start fresh in another folder. Never delete or empty their folder your
 ## First-time setup
 
 Keep this order: check the app, welcome them and show everything it can do, let them pick, go through the settings for
-what they picked, then start the intake. Ask nothing about their work before that. In the welcome: no file lists, no
+what they picked, then start the intake. After the intake, the agent does the rest of setup by itself (step 5). Ask nothing about their work before that. In the welcome: no file lists, no
 version numbers unless something is missing.
 
 ### 1. Check which app you're in (silently)
@@ -73,6 +73,10 @@ answer before they know what the parts are. As written (translate it if they wri
 > You do step 1 once. Steps 2 to 6 keep going side by side, and what you say in mock interviews goes back into your bank,
 > so each round gets better.
 >
+> **After your intake, I take it from there.** I make your tracker page, then find jobs, grade them and tailor a resume
+> for each, with nothing for you to approve along the way. You review the batch on your page, and new batches keep
+> coming on your schedule.
+>
 > **1. Intake** (always on). You share your resume and tell me about your work. Every resume line comes from that.
 >
 > **Which of these do you want?**
@@ -81,8 +85,8 @@ answer before they know what the parts are. As written (translate it if they wri
 >   need to meet every requirement to apply. Without it, you bring your own job links or descriptions.
 > - **3. Grade and tailor.** I grade how well the job description matches your experience and show you why, then draft a one-page resume for it.
 >   Without it, you still get the resume, just no grade.
-> - **4. Review.** A tracker page, opened once your first job is graded, where you see the grades, edit the resume and
->   approve it. Approving builds the PDF and
+> - **4. Review.** A tracker page, made right after your intake, where you see the grades, edit the resume and approve
+>   it. Approving builds the PDF and
 >   marks the job as submitted; you send it in yourself. Without it, we do this in the chat.
 > - **5. Track.** Every application's stage and follow-up date in one place, from your email or by hand.
 > - **6. Mock interview.** Practice for a real job, with a scorecard and your answers rewritten in your own words.
@@ -105,7 +109,7 @@ app can't do and say why in a few words. Skip anything they've already answered.
 
 | Step | Question | Choices |
 |---|---|---|
-| 2. Scan | "2. Scan: when should I look for new jobs?" | **On a schedule, and when you ask:** runs by itself, for example twice a day; you pick the times after the first run works · **Only when you ask** |
+| 2. Scan | "2. Scan: when should a new batch come in?" | **Twice a day, 8:30 AM and 2:30 PM:** each time, new jobs, graded and tailored, land on your page · **Once a day, 8:30 AM** · **Only when you ask** (they can type other times) |
 | 3. Grade and tailor | "3. Grade and tailor: what do you want to see for each job?" | **The grade, why, and the resume:** a grade from S to F, and how well the job description matches your experience, point by point. You don't need to match everything · **The match and the resume, no grade:** the same comparison, without a score |
 | 4. Review | "4. Review: where do you want to review and approve?" | **Your own Claude page:** private, on claude.ai, opens on any device · **A page on this computer:** your data stays in files here, and the page works while it's running · **In the chat:** no page, you approve by saying so |
 | 5. Track | "5. Track: how should stages stay up to date?" | **From your email, and by hand:** I read it, never send or change anything · **By hand:** you change the stage or tell me |
@@ -121,7 +125,9 @@ Then, last, as its own question:
 
 Suggest the test run if they're new to the kit.
 
-Say their choices back in one or two lines. Then go on.
+Say their choices back in one or two lines, and add: "I'll look on company career pages and with a web search. LinkedIn
+stays off unless you turn it on." Leave out a schedule choice this app can't run (a chat, or an app with no way to start
+work by itself). Then go on.
 
 ### 4. Create the folder
 
@@ -131,16 +137,18 @@ suggest using it as it is, with no second folder inside. Otherwise suggest `~/jo
 ```json
 {
   "name": "", "created": "<today>", "app": "Claude Code",
-  "parts": {"scan": true, "schedule": false, "grade": true, "page": true, "track": true, "email": false, "mock": true},
+  "parts": {"scan": true, "schedule": true, "grade": true, "page": true, "track": true, "email": false, "mock": true},
+  "schedule": "8:30 AM and 2:30 PM",
   "tracker": {"mode": "none", "wanted": "claude"},
   "setup": {
     "profile": "sample",
-    "steps": ["1. Intake", "2. Scan", "3. Grade and tailor", "4. Review", "Schedule"],
-    "done": [], "skipped": [], "current": "1. Intake", "finished": false
+    "steps": ["Your choices", "1. Intake", "Tracker page", "First batch", "Schedule", "4. Review"],
+    "done": ["Your choices"], "skipped": [], "current": "1. Intake", "finished": false
   }
 }
 ```
 
+`schedule` holds the times they chose, in their words (`""` and `parts.schedule: false` for "only when you ask").
 `tracker.wanted` is the page they chose, `claude` or `local`; leave it out if they review in the chat (`page: false`). A step
 they left out is `false`.
 
@@ -157,17 +165,30 @@ applications.md
 
 - **Made-up person** (`setup.profile: "sample"`): copy the five files in build-experience-bank's `sample-profile/`
   folder into `profile/`, set `"name": "Alex Rivera (sample)"`, and copy find-jobs' `search-template.json` to
-  `search/search.json` (UX research roles in Chicago and US remote; step 2 still asks where to look). Intake is
-  done. Then introduce Alex and follow "The test run" below.
+  `search/search.json` (UX research roles in Chicago and US remote). Intake is done. Then introduce Alex and follow "The test run" below.
 - **Themselves** (`"real"`): start the intake (build-experience-bank).
 
-### 5. Show the map, then go one step at a time
+### 5. Show the map, then carry on by yourself
 
-Show the map below, then do the current step with its skill. They can skip a step or stop anywhere, and pick it up
-later with "continue setup".
+Show the map, then do the intake. **The intake is the only step that needs them.** After it, don't stop to ask anything
+until the first batch is on their page; they already made their choices.
 
-If the first scan finds nothing, don't stall: for the sample, use grade-job's `sample-job-post.md`; for a real search,
-ask for a job link or post they've seen, or widen the dates.
+1. **1. Intake** (build-experience-bank). Already done in a test run.
+2. **Tracker page** (build-tracker): build the kind they chose right away and give them the link. It shows that the first
+   batch is on its way.
+3. **First batch** (run-job-search, "The first batch"): scan, grade and tailor, then post every pick to the page. Before
+   it starts, say in one line what you're about to do, that it takes about 15 minutes, and that there's nothing for them
+   to do. Between steps, one short line on progress. Anything you were unsure of goes in the report, not in a question.
+4. **Schedule** (run-job-search, "Put it on a schedule"): set it up with the times they chose, without asking again, and
+   say what you set up. Skip it in a test run, or if they chose "only when you ask".
+5. **4. Review**: give them the link and say what to do: read each job, click a line to edit it, then Approve or Pass.
+   review-and-ship takes it from there.
+
+With no tracker page (`parts.page` false), skip step 2 and show the first batch in the chat for review. With scanning off,
+skip the first batch: ask them for a job link or post, then grade and tailor it.
+
+If the first batch finds nothing, widen it to 30 days and look again. Still nothing: in a test run, use grade-job's
+`sample-job-post.md`; for a real search, say what was checked and ask for a job link or post they've seen.
 
 ## The test run
 
@@ -187,58 +208,60 @@ Alex, as written:
 > Alex's intake is already done: the resume, stories and preferences are filled in, the way yours would be after we talk.
 > The jobs we find are real postings, so please don't apply as Alex.
 
-(Leave out the last line if they left scanning out.) Then keep it moving:
+(Leave out the last line if they left scanning out.) Then go straight on, as in step 5, with no questions:
 
-- At each step, say in one line what they're about to see and what it would look like with their own information. Give them
-  the exact words to say next, and do one job only.
-- Suggest a choice whenever you ask something, so they can just say yes. Don't ask them to make up facts about Alex.
-- Don't turn on a schedule or connect email unless they ask. Say in one line what each would do, and mark Schedule as
-  skipped.
+- Make the page and run the first batch for Alex, keeping it small (up to 3 picks). In each progress line, say what it
+  would look like with their own information.
+- Don't connect email or set up the schedule. Say in one line what the schedule would do, and mark it skipped.
+- At Review, tell them what to try on the page: click a line and change a word, comment on another, then Approve one job
+  and Pass another. Then offer 5. Track and 6. Mock interview for the job they approved, if they picked them.
 
-**When the steps they picked are done, or they've seen enough,** end with this, and wait:
+**When they've tried what they picked, or they've seen enough,** end with this, and wait:
 
 > **That's the whole kit.** With your own information, the one big difference is the intake: 30 to 60 minutes talking about
 > your work, once. After that, it's what you just saw, with your experience and your jobs. **Want to set it up for you?**
 
 If yes, keep Alex's files apart from theirs: move `profile/`, `search/`, `jobs/`, `tracker/`, `applications.md`,
 `outcomes.tsv` and `mock-scores.tsv` (the ones that exist) into `test-run/`. In `job-search.json`, keep `parts`, clear
-`name`, set `tracker` back to `{"mode": "none", "wanted": …}`, `setup.profile` to `"real"`, and start `setup` again from
-"1. Intake". A Claude page made for Alex stays as it is; they get a new one of their own. Then start the intake. If no,
+`name`, set `tracker` back to `{"mode": "none", "wanted": …}`, `setup.profile` to `"real"`, and start `setup` again with
+`done: ["Your choices"]` and `current: "1. Intake"`. A Claude page made for Alex stays as it is; they get a new one of their own. Then start the intake. If no,
 leave it there: no follow-up questions.
 
 ## The setup map ("you are here")
 
 Show it when setup starts, each time a step finishes or is skipped, and when they come back before setup is finished.
 Draw it in a plain code block so it lines up in any app: ✓ done, ▶ current (with "(you are here)" after its name), ○ to
-come, – skipped or turned off. The numbers are the six steps they saw at the start:
+come, – skipped or turned off. The "you" and "agent" column says who does each step, so they can see that only the intake
+and the review are theirs:
 
 ```
 Your setup
-  ✓ 1. Intake                 sample person: Alex Rivera (already filled in)
-  ▶ 2. Scan (you are here)    choose where to look, which roles and places, then run a first search   ~10 min
-  ○ 3. Grade and tailor       see how each job fits, then get a one-page resume for it   ~10 min
-  ○ 4. Review                 review, edit and approve on your page (it opens after the first grade)   ~5 min
-  – Schedule                  off
+  ✓ Your choices               you     the steps you want, and when new jobs come in
+  ▶ 1. Intake (you are here)   you     your resume and stories become your experience bank   30–60 min
+  ○ Tracker page               agent   made as soon as your intake is done
+  ○ First batch                agent   2. Scan, 3. Grade and tailor: finds jobs, grades them, tailors a resume
+                                       for each pick and posts them to your page. Nothing for you to approve   ~15 min
+  ○ Schedule                   agent   a new batch at 8:30 AM and 2:30 PM, starting after the first one
+  ○ 4. Review                  you     approve or pass on each job on your page
 
 Anytime
-    5. Track                  sync to your inbox to update each application's status from the emails you receive
-    6. Mock interview         practice for a specific job, with a scorecard
+    5. Track                   you     every application's stage, kept current from your email
+    6. Mock interview          you     practice for a specific job, with a scorecard
 ```
 
-- For a real setup, step 1 reads "your resume and stories, turned into your experience bank   30–60 min".
-- Without the tracker page, step 4 reads "edit and approve each resume in this chat; the final PDF is built".
-- With a schedule, the last line reads "the scan runs by itself, at the times you choose   ~5 min". Set it up last, after
-  one run has worked.
+- In a test run, step 1 reads "Alex's resume and stories (already filled in)" and Schedule reads "skipped in a test run".
+- Use the times they chose in the Schedule line. With "only when you ask", it reads "– Schedule  off".
+- Without the tracker page, the tracker page line is "– off", and step 4 reads "approve or pass on each job in this chat".
 - If they chose to track by hand, step 5 reads "see every application's stage, and change it by hand".
-- Leave a part they turned off in the map as "–" with "off".
+- Leave a part they turned off in the map as "–" with "off". Keep the times as written; they're rough.
 
-Under the map, one line on what happens now and what you need from them. Keep the times as written; they're rough.
+Under the map, one line on what happens now and what you need from them ("Nothing: I'll tell you when it's on your page").
 
 Save progress in `setup` (`done` and `skipped` hold the step names as they are in `steps`) so any skill can redraw the
-map, even one installed on its own. When 1 to 4 and Schedule are all done, skipped or off, set `"finished": true`,
-show the map once more, and stop showing it. Then offer whatever they picked under "Anytime", and list what they can say
-from now on: "find new jobs", "ship approved", "check my email", "mock interview for <company>". If they say to stop
-showing the map, set `"finished": true`.
+map, even one installed on its own. When every step is done, skipped or off, set `"finished": true`, show the map once
+more, and stop showing it. Then offer whatever they picked under "Anytime", and list what they can say from now on: "find
+new jobs", "ship approved", "check my email", "mock interview for <company>". If they say to stop showing the map, set
+`"finished": true`.
 
 ## What each choice changes
 

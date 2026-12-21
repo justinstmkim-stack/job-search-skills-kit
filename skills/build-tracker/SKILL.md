@@ -12,10 +12,10 @@ Work in the person's job-search folder (see job-search-start). The skeleton is i
 `index.html` (the page) and `tracker.py` (a small local server and command-line tool, standard library only). The
 data shape is in [data-format.md](data-format.md).
 
-**Setup map.** While `job-search.json` has `"setup"` with `"finished": false`, this is **4. Review** on the map. Show the map
-when you start, with this step marked ▶ and "(you are here)"; job-search-start says how to draw it, and the step names
-are in `setup.steps`. The step is done once they've approved a resume and its PDF is built
-(review-and-ship).
+**Setup map.** While `job-search.json` has `"setup"` with `"finished": false`, this is **Tracker page** on the map. Build
+it right after the intake, without asking: they chose the kind in setup. Give them the link, and say the first batch is on
+its way. Then add `"Tracker page"` to `setup.done`, set `setup.current` to `"First batch"`, and go straight on with
+run-job-search's first batch.
 
 ## 1. Pick a kind
 
@@ -23,7 +23,8 @@ The page is optional. If they left it out (`parts.page` is false in `job-search.
 in the chat, they approve by saying so, and applications are kept in `applications.md` (data-format.md). If they ask for
 the page later, set `parts.page: true` and go on.
 
-Build it as soon as there's a first pick to show (grade-job asks for it), so it doesn't open empty. If they chose a kind in setup (`tracker.wanted` in
+During setup, build it right after the intake: until the first batch arrives, the page says it's on its way. Otherwise
+build it when there's a first pick to show, so it doesn't open empty. If they chose a kind in setup (`tracker.wanted` in
 `job-search.json`), build that one and don't ask again, unless it can't work here. Otherwise recommend the **Claude page** if you're in one of
 Claude's apps and have its artifact tools, and the **local page** anywhere else. Say which one and why, and let them
 choose:
@@ -73,7 +74,7 @@ say so and offer the local page.
    ```
    If that's refused because Gmail isn't connected, declare it without `mcp`; email can be added later.
    With Gmail declared, the page searches their inbox (read-only) each time they open it and adds applications it finds
-   there. Say so and ask first. Leave `mcp` out if they left tracking out or want to update stages by hand (`parts.email` is false), and always
+   there. Say so. If they chose email in setup (`parts.email` is true), that's their yes; otherwise ask first. Leave `mcp` out if they left tracking out or want to update stages by hand (`parts.email` is false), and always
    for the made-up person (`setup.profile` is `"sample"`): it would put the tester's own applications in Alex's tracker.
 3. In `job-search.json`: `"tracker": {"mode": "claude", "url": "<link>", "slug": "<slug>"}`.
 4. Ask them to open the link signed in to claude.ai and pin it.

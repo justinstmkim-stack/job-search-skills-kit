@@ -14,10 +14,8 @@ folder next to this file. Run the script from the job-search folder by its full 
 `python3 <this skill's folder>/scripts/find_jobs.py <command>` (on Windows, `py` instead of `python3`). It needs
 Python 3.9+ and nothing else.
 
-**Setup map.** While `job-search.json` has `"setup"` with `"finished": false`, this is **2. Scan** on the map. Show the map
-when you start, with this step marked ▶ and "(you are here)"; job-search-start says how to draw it, and the step names
-are in `setup.steps`. When it's done, add `"2. Scan"` to `setup.done`, move `setup.current` to the next step,
-and show the map again.
+**Setup map.** During setup, this is part of the **First batch**, which run-job-search runs: don't show the map, don't ask anything,
+and go straight on to the next step. Anything you're unsure of goes in the run's report.
 
 **They left scanning out** (`parts.scan` is false in `job-search.json`)? Don't search on your own. Check and save the
 links they send (`verify`, `post`), or take a pasted post straight to grade-job.
@@ -54,19 +52,13 @@ shows the gaps and they decide.
 | `skip_companies` | Job boards that relist other companies' jobs, and companies they'd never join |
 | `limits` | `max_new_per_run` (40), `max_tailor_per_run` (5), `seconds_between_requests` (1) |
 
-**Always ask where to look, the sample included,** as its own question with the choices spelled out. They can pick
-any mix:
-
-> Where should I look for jobs? Pick any:
-> 1. **Company career pages:** the companies on your watchlist, checked directly (recommended)
-> 2. **Web search:** finds companies you haven't heard of, then checks each posting is still open (recommended)
-> 3. **LinkedIn:** off unless you turn it on. Read the note in sources.md first: LinkedIn's terms don't allow
->    automated access, so it's your call and your risk.
-
-Save the answer in `sources`. They can change it anytime ("change my job sources").
+**Where to look.** Company career pages and the web search are on, LinkedIn is off. Don't ask before a scan: say it in
+one line of the report, and that they can change it ("change my job sources"). Turn LinkedIn on only when they ask for it,
+after they've read the note in sources.md: LinkedIn's terms don't allow automated access, so it's their call and their
+risk. Save their choice in `sources`.
 
 Show the search back in plain words ("Senior Product Designer roles in Austin within 50 miles or US remote, posted in
-the last 3 days, skipping manager and director") and confirm.
+the last 3 days, skipping manager and director"). In a run, it goes in the report; don't wait for an answer.
 
 ## 2. The watchlist
 
@@ -77,7 +69,7 @@ companies in their draw (`about-me.md`); 15–40 is a good start.
 find_jobs.py detect "Stripe" "Duolingo" "https://careers.example.com/jobs" --add
 ```
 - A name: tries each system and keeps the board with the most open jobs. Show the sample titles it prints and ask if
-  that's the right company: names collide ("Relativity" the software company vs. the rocket company).
+  that's the right company (in a run, keep the best guess and list doubtful ones in the report): names collide ("Relativity" the software company vs. the rocket company).
 - `NOT FOUND`: the company uses a system the script can't read (iCIMS, Taleo, its own site). Paste its careers page
   URL if they have it (`"Name=URL"`); otherwise web search and pasted links still cover it.
 - Remove a company by deleting its entry, or pause it with `"paused": true`.
@@ -135,9 +127,7 @@ next run checks it again.
 
 The counts (scanned, new, dropped and why), then the candidates, newest first: title, company, location, posted, link.
 Under them, the Workday links you couldn't check.
-If they chose a tracker page and it isn't built yet (`parts.page` isn't false, `tracker.mode` is `"none"`), end with: "Next I
-grade these. Your page opens as soon as the first one is graded, and that's where you'll review everything. Want me to
-grade them?"
+In a run (the first batch, or a scheduled one), don't stop after the report: go straight on to grading.
 If there are none, say what was checked and suggest one change (more companies, a wider date window, another title).
 
 ## Commands

@@ -54,6 +54,8 @@ page also writes it when it checks Gmail itself.
 
 `schedule`: when scans run by themselves, in plain words ("8:30 AM and 2:30 PM"), or `""`. run-job-search writes it.
 
+`batch`: `"running"` while the first batch is being made during setup, so the empty page says so; otherwise `""`.
+
 ## Without a page: `applications.md`
 
 One Markdown table in the job-search folder, newest first. Stages use the page's words: Ready to apply, Submitted,

@@ -341,7 +341,7 @@ function localBackend() {
 }
 const AGENT = LOCAL ? "your agent" : "Claude";
 let picksLoaded = false;
-let settings = {};   // meta/settings, written by your agent: { schedule: "8:30 AM and 2:30 PM" } once scans run on a schedule
+let settings = {};   // meta/settings, written by your agent: { schedule: "8:30 AM and 2:30 PM" } once scans run on a schedule; batch: "running" during the first batch
 const orNextRun = () => settings.schedule ? ", or wait for the next scheduled run" : "";
 
 const CLOSED = new Set(["rejected","no_response","withdrawn"]);
@@ -459,7 +459,7 @@ function renderPicks(force) {
   document.querySelectorAll("#pickTabs button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.p === st.pickFilter)));
   if (!picksLoaded) return;
   const list = visiblePicks();
-  if (!st.picks.length) { $("#queue").innerHTML = `<div class="empty">${settings.schedule ? `No picks yet. Your agent scans at ${esc(settings.schedule)}, and the best matches land here.` : "No picks yet. Ask your agent to “find jobs for me”, or send it a job link or post. The ones that fit land here."}</div>`; $("#pane").innerHTML = ""; $("#side").innerHTML = ""; paneKey = ""; return; }
+  if (!st.picks.length) { $("#queue").innerHTML = `<div class="empty">${settings.batch === "running" ? "Your first batch is on its way. Your agent is finding jobs, grading them and tailoring a resume for each. They land here, usually within 15 minutes." : settings.schedule ? `No picks yet. Your agent scans at ${esc(settings.schedule)}, and the best matches land here.` : "No picks yet. Ask your agent to “find jobs for me”, or send it a job link or post. The ones that fit land here."}</div>`; $("#pane").innerHTML = ""; $("#side").innerHTML = ""; paneKey = ""; return; }
   if (!list.length) { $("#queue").innerHTML = `<div class="empty">${st.pickFilter === "open" ? `Nothing waiting on you.${settings.schedule ? " New picks arrive after each scan." : ""}` : "Nothing here."}</div>`; $("#pane").innerHTML = ""; $("#side").innerHTML = ""; paneKey = ""; return; }
   if (!list.some(p => p._id === st.sel)) st.sel = list[0]._id;
   $("#queue").innerHTML = list.map(p => `<button type="button" class="qitem" data-id="${esc(p._id)}" aria-current="${p._id === st.sel}">

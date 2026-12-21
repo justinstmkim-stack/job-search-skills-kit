@@ -14,10 +14,8 @@ run the scripts by their full path from the job-search folder (`python3`, or `py
 Needs `profile/experience-bank.md` and `profile/base-resume.json` (build-experience-bank), and the job's folder with
 `post.md` and `brief.json` (grade-job). If the job hasn't been graded, do grade-job first.
 
-**Setup map.** While `job-search.json` has `"setup"` with `"finished": false`, this is **3. Grade and tailor** on the map. Show the map
-when you start, with this step marked ▶ and "(you are here)"; job-search-start says how to draw it, and the step names
-are in `setup.steps`. When the first resume is made, add `"3. Grade and tailor"` to `setup.done`, move
-`setup.current` to the next step, and show the map again.
+**Setup map.** During setup, this is part of the **First batch**, which run-job-search runs: don't show the map, don't ask anything,
+and go straight on to the next step. Anything you're unsure of goes in the run's report.
 
 ## 0. Load context, every time
 
