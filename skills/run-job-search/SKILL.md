@@ -30,8 +30,9 @@ Right after the tracker page, without asking. This is what they see first, so it
    watching but has no decisions to make. Between steps, one short line ("Checked 34 companies and found 6 new jobs.
    Grading them now.").
 4. Set `batch` back to `""`. Add `"First batch"` to `setup.done` and set `setup.current` to `"Schedule"`.
-5. Go straight on to the schedule (below), then end the report with the link: "Your first batch is on your page. Read
-   each job, click a line to change it, then Approve or Pass." Set `setup.current` to `"4. Review"`.
+5. Go straight on to the schedule (below). Set `setup.current` to `"4. Review"`. Then end the report with the page callout
+   (build-tracker, "Tell them the page is there") and "Read each job, click a line to change it, then Approve or Pass."
+   For their own Claude page, the last line is the offer to pin it.
 
 ## A run, step by step
 

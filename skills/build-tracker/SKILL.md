@@ -13,8 +13,8 @@ Work in the person's job-search folder (see job-search-start). The skeleton is i
 data shape is in [data-format.md](data-format.md).
 
 **Setup map.** While `job-search.json` has `"setup"` with `"finished": false`, this is **Tracker page** on the map. Build
-it right after the intake, without asking: they chose the kind in setup. Give them the link, and say the first batch is on
-its way. Then add `"Tracker page"` to `setup.done`, set `setup.current` to `"First batch"`, and go straight on with
+it right after the intake, without asking: they chose the kind in setup. Show the page callout (below), and say the first
+batch is on its way. Then add `"Tracker page"` to `setup.done`, set `setup.current` to `"First batch"`, and go straight on with
 run-job-search's first batch.
 
 ## 1. Pick a kind
@@ -41,8 +41,8 @@ choose:
 
 1. Copy `assets/index.html` and `assets/tracker.py` into `<job-search>/tracker/`.
 2. In `job-search.json`: `"tracker": {"mode": "local", "port": 8765}`.
-3. Start it: `python3 tracker/tracker.py serve --open` (Windows: `py`). It opens the page; ask them to bookmark it.
-   It only listens on this computer and refuses requests from other websites.
+3. Start it: `python3 tracker/tracker.py serve --open` (Windows: `py`). It opens the page.
+   Show the page callout (below). It only listens on this computer and refuses requests from other websites.
 4. It runs while that terminal is open. If you can run background commands, start it for them when it's needed
    (check `http://127.0.0.1:8765/api/ping` first). If they want it always on, offer to set it to start at login
    (macOS: a LaunchAgent; Windows: Task Scheduler; Linux: a systemd user service) and show what you'd add first.
@@ -77,11 +77,37 @@ say so and offer the local page.
    there. Say so. If they chose email in setup (`parts.email` is true), that's their yes; otherwise ask first. Leave `mcp` out if they left tracking out or want to update stages by hand (`parts.email` is false), and always
    for the made-up person (`setup.profile` is `"sample"`): it would put the tester's own applications in Alex's tracker.
 3. In `job-search.json`: `"tracker": {"mode": "claude", "url": "<link>", "slug": "<slug>"}`.
-4. Ask them to open the link signed in to claude.ai and pin it.
+4. Show the page callout (below). They open the link signed in to claude.ai.
 
 To write to it, use the artifact database tools with the slug: read an entry first, then merge-write only the fields
 you change. To post a pick, `python3 <this skill's folder>/assets/tracker.py card <job folder> --print` prints the
 entry; write its `data` to its `path`, keeping their fields (data-format.md) if the entry exists.
+
+## Tell them the page is there
+
+People miss a link inside a paragraph. Show this callout twice, on its own with nothing else in the paragraph: when the page
+is made, and again when the first batch is on it. Always the real link, never just "your page":
+
+> ## 📌 Your job search page is ready
+> **[Open Job Application Tracker](<link>)**
+>
+> Every job, grade and resume lands here, and it's where you approve them. It's your own private page: come back to it
+> anytime, on any device where you're signed in to claude.ai.
+
+The second time, the heading is "📌 Your first batch is on your page: <K> jobs to review". For a local page, the last sentence is
+"It's on this computer only, and opens while the tracker is running."
+
+**Then offer to keep it handy, once.** Only after the first batch, as the last thing in the message, so it never holds up
+the run:
+
+- **Claude page:** "Do you want me to pin this page for you, so it's easy to get back to next time?" Use the app's
+  multiple-choice tool if it has one: **Yes, pin it** · **No thanks**. On yes, pin it with the artifact pin tool
+  (`pin_artifact` with the slug) and say it's now in their claude.ai sidebar. If there's no pin tool or it fails, tell them
+  to open the page and pin it from there; never say it's pinned when it isn't.
+- **Local page:** no question. Suggest a bookmark in one line.
+- **Test run** (`setup.profile` is `"sample"`): show the callout, but don't offer to pin Alex's page. Offer it for their own.
+
+Save the answer as `tracker.pinned` (`true` or `false`) in `job-search.json`, and don't ask again once it's there.
 
 ## 3. Make it theirs
 

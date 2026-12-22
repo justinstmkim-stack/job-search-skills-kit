@@ -5,10 +5,12 @@ About 20–30 minutes. Use a new, empty folder, for example `~/job-search-test`,
 
 ## 1. Set up (3 minutes)
 
-Say **"Set up my job search"**.
+Say **"Start my job search"**.
 - ✅ The first reply is a welcome: a diagram of the six steps, one line about the app you're in, and what steps 2 to 6 do.
   It says that after your intake, the agent takes it from there. It asks which steps you want, and no question box opens
   yet. It asks nothing about your work.
+- ✅ In the Claude desktop app, the chat is named "My job search" (then "Job search test run" once you pick the test run),
+  not "Job search setup".
 
 Answer **"all"**.
 - ✅ Now the settings, one question per step, each starting with the step's number: when new batches come in, what to see
@@ -27,7 +29,7 @@ Pick twice a day, the grade, the Claude page, by hand, and the test run.
 
 ## 2. Your page and the first batch (about 15 minutes, nothing for you to do)
 
-- ✅ Without asking, it makes your tracker page and gives you the link. Open it: it says your first batch is on its way.
+- ✅ Without asking, it makes your tracker page and shows it in its own callout with the link, not buried in a paragraph. Open it: it says your first batch is on its way.
 - ✅ It says it's starting the first batch and that there's nothing for you to do. Then it scans, grades and tailors with no
   questions, with one short line between steps.
 - ✅ The scan reports how many postings it checked and why it dropped the rest (other titles, other places, too old,
@@ -37,7 +39,9 @@ Pick twice a day, the grade, the Claude page, by hand, and the test run.
   description matches Alex's experience, 6 rows at most), a one-page `…_DRAFT.docx`, and an `…_ANNOTATED.pdf` with a red
   note on every line. The grade comes with a note that it's a rough sort.
 - ✅ The schedule: in a test run it says what it would set up and marks it skipped.
-- ✅ It ends with the map and the link: your first batch is on your page. The picks are there when you reload.
+- ✅ It ends with the map and the callout again: your first batch is on your page. The picks are there when you reload.
+  In a test run it doesn't offer to pin the page. In a real setup with a Claude page, the last thing it asks is whether to pin
+  it for you; say yes, and it's in your claude.ai sidebar.
 
 Nothing found? It widens the search to 30 days, then uses the made-up post in `skills/grade-job/sample-job-post.md`.
 

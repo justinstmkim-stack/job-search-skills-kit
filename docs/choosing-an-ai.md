@@ -81,7 +81,7 @@ The README has the [steps, starting with the download](../README.md#get-started)
 | Codex, Antigravity, Grok Build | `npx skills add https://github.com/justinstmkim-stack/job-search-kit`, or copy the folders in `skills/` into `.agents/skills` in your job-search folder |
 | Any chat | Attach [chat-mode.md](../skills/job-search-start/chat-mode.md) and your resume, and say "start" |
 
-Then say "Set up my job search" in an agent app. Setup looks at what your app can do and tells you what's different
+Then say "Start my job search" in an agent app. Setup looks at what your app can do and tells you what's different
 before it asks you anything.
 
 ## True of every AI

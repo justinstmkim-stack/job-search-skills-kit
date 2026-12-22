@@ -2,7 +2,7 @@
 name: job-search-start
 description: >
   Use when someone wants help with a job search and it isn't clear which job-search skill fits, when they say
-  "set up my job search", "get started" or "what can this kit do?", when they want to turn a part on or off (scanning,
+  "start my job search", "set up my job search", "get started" or "what can this kit do?", when they want to turn a part on or off (scanning,
   a schedule, grading, the tracker page, tracking, mock interviews), or when another job-search skill needs a
   job-search folder that doesn't exist yet. Checks which app it's running in, shows how the kit works, lets them pick
   the parts they want, and sets up the folder every other skill works in.
@@ -35,6 +35,17 @@ parts, or start fresh in another folder. Never delete or empty their folder your
 Keep this order: check the app, welcome them and show everything it can do, let them pick, go through the settings for
 what they picked, then start the intake. After the intake, the agent does the rest of setup by itself (step 5). Ask nothing about their work before that. In the welcome: no file lists, no
 version numbers unless something is missing.
+
+### Name the chat (silently, before anything else)
+
+They'll keep coming back to this chat for new jobs, approvals and mock interviews, so its title shouldn't say "setup".
+Apps name a chat after its first message. If you have a tool that renames this chat (in the Claude desktop app,
+`set_session_title` with `session_id: "self"`), use it:
+
+- **"My job search"** for their own search. If they start with a test run, rename it to **"Job search test run"** once they
+  choose it, and back to **"My job search"** when they move on to their own.
+
+If they've already named the chat themselves, leave it. With no such tool, go on without mentioning it.
 
 ### 1. Check which app you're in (silently)
 
@@ -174,15 +185,15 @@ Show the map, then do the intake. **The intake is the only step that needs them.
 until the first batch is on their page; they already made their choices.
 
 1. **1. Intake** (build-experience-bank). Already done in a test run.
-2. **Tracker page** (build-tracker): build the kind they chose right away and give them the link. It shows that the first
-   batch is on its way.
+2. **Tracker page** (build-tracker): build the kind they chose right away and show the page callout (build-tracker, "Tell
+   them the page is there"). It shows that the first batch is on its way.
 3. **First batch** (run-job-search, "The first batch"): scan, grade and tailor, then post every pick to the page. Before
    it starts, say in one line what you're about to do, that it takes about 15 minutes, and that there's nothing for them
    to do. Between steps, one short line on progress. Anything you were unsure of goes in the report, not in a question.
 4. **Schedule** (run-job-search, "Put it on a schedule"): set it up with the times they chose, without asking again, and
    say what you set up. Skip it in a test run, or if they chose "only when you ask".
-5. **4. Review**: give them the link and say what to do: read each job, click a line to edit it, then Approve or Pass.
-   review-and-ship takes it from there.
+5. **4. Review**: show the page callout again, now with the batch on it, and say what to do: read each job, click a line to
+   edit it, then Approve or Pass. For a Claude page, end with the offer to pin it. review-and-ship takes it from there.
 
 With no tracker page (`parts.page` false), skip step 2 and show the first batch in the chat for review. With scanning off,
 skip the first batch: ask them for a job link or post, then grade and tailor it.
@@ -259,7 +270,8 @@ Under the map, one line on what happens now and what you need from them ("Nothin
 
 Save progress in `setup` (`done` and `skipped` hold the step names as they are in `steps`) so any skill can redraw the
 map, even one installed on its own. When every step is done, skipped or off, set `"finished": true`, show the map once
-more, and stop showing it. Then offer whatever they picked under "Anytime", and list what they can say from now on: "find
+more, and stop showing it. Say that setup is over but this chat isn't: "Keep using this chat for your job search. You don't
+need to start a new one." Then offer whatever they picked under "Anytime", and list what they can say from now on: "find
 new jobs", "ship approved", "check my email", "mock interview for <company>". If they say to stop showing the map, set
 `"finished": true`.
 

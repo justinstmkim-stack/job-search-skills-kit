@@ -88,7 +88,7 @@ Two ways in, depending on the AI you have. Not sure which? See [Which AI to use]
    > Copy every folder in `job-search-kit-main/skills` into this project's skills folder (`.claude/skills` for Claude
    > Code, `.agents/skills` for Codex and most others).
 
-5. **Start a new session** in the same folder, so it loads the skills, and say **"Set up my job search."**
+5. **Start a new session** in the same folder, so it loads the skills, and say **"Start my job search."**
 
 You'll need Python 3.9 or newer, and something that makes PDFs (Pages or Word on a Mac, Word on Windows, or LibreOffice
 anywhere). Setup checks for Python. An email connector and a web search tool are optional.
@@ -225,7 +225,7 @@ yet, one click puts it back. Ask your agent to change the stages, columns or col
   saves you from rewriting every resume by hand.
 - **Trust the table, not the grade.** The grade is a rough sort. How the job description matches your experience, point by point, is what
   tells you whether to apply.
-- **Do the test run first.** Say "set up my job search" and pick the test run: every step as a made-up person, about 20
+- **Do the test run first.** Say "start my job search" and pick the test run: every step as a made-up person, about 20
   minutes. See
   [TESTING.md](TESTING.md).
 
