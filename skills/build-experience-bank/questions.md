@@ -75,6 +75,8 @@ instead of guessing. The answers go into the bank.
 27. Font, and section order if they care.
 28. Lines that must appear on every version, word for word.
 29. Words or phrasings they dislike, or that recruiters in their field misread.
+30. **Headline.** Would they like one line under their name? Ask even if their resume has none, or already has one. It's
+    optional; it helps with a change of field, being open to relocating, or a company restructuring.
 
 ---
 

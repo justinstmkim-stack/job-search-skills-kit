@@ -84,6 +84,9 @@ Then ask, 3–5 questions per message, skipping what the resume already answers:
   what changed because of it, who used it. What might people assume that isn't true?
 - **Scope:** team size, people they mentored or hired, budgets, programs, the level of their partners.
 - **Resume preferences:** lines that must stay, words they dislike.
+- **Headline:** would they like one line under their name? Always ask, whether or not their resume has one. Say it's optional,
+  since many readers go straight to the experience section, and that it helps with a change of field, being open to
+  relocating, or a company restructuring. If yes, agree on the exact words. If no, leave it out of every resume.
 
 Follow up when an answer has no scope or no outcome. **If a result has no number, ask for one,** with examples of the shape:
 "reduced churn by 14%, cut onboarding time by 3 weeks, raised pipeline conversion by 22%". Help them work it out (before

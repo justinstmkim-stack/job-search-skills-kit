@@ -313,8 +313,8 @@ def build_card(folder, rank=None):
                                 bullets=j.get("bullets") or [], notes=j.get("notes") or []) for j in resume.get("experience") or []],
             "skills": resume.get("skills") or [], "skills_notes": resume.get("skills_notes") or [],
         }
-        if source == "tailored" or resume.get("headline"):
-            doc["resume"]["headline"] = resume.get("headline", "")
+        if resume.get("headline"):   # optional: no headline, no empty box on the page
+            doc["resume"]["headline"] = resume["headline"]
         drafts = glob.glob(os.path.join(folder, "Resume_*_DRAFT.docx"))
         if drafts:
             doc["draft_docx_path"] = drafts[0]

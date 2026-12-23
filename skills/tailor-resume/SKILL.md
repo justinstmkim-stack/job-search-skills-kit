@@ -91,10 +91,14 @@ know the title, level and fit.
 ("2 checkout prototypes", not "2 prototypes"); make the outcome concrete; keep credit honest; swap jargon a recruiter
 won't parse for plain words.
 
+**Headline: only if they asked for one** (`headline` in `base-resume.json`, or a rule in the rulebook). Otherwise leave it out,
+and don't suggest one per job. If they have one, keep what it explains (a change of field, open to relocating, a
+restructuring) and adjust only the wording around it for this job, using bank facts.
+
 ## 4. Write `resume.json` in the job folder
 
-Copy `profile/base-resume.json`, then change only `summary`, `headline` (optional, one line: target title · 2–3
-strengths), each job's `bullets`, and `skills`. Never touch company, title, dates, location or education. Add:
+Copy `profile/base-resume.json`, then change only `summary`, `headline` (one line, only if they
+want one), each job's `bullets`, and `skills`. Never touch company, title, dates, location or education. Add:
 
 - a red note per line, in this format:
   `"<GRADE> — JD: \"<the post's exact words>\" → <one plain sentence on how this line matches>"`

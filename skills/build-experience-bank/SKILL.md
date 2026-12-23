@@ -76,6 +76,19 @@ time by 3 weeks, raised pipeline conversion by 22%." Those are examples of the s
 - **There's no number:** save what changed instead (a launch, a decision, a process others still use) and move on. Ask
   once per project, don't press, and never suggest a figure for them to agree to.
 
+**Always ask about a headline,** whether or not their current resume has one. It's the one line under their name, and it's
+optional. In your own words:
+
+> Would you like a headline, the one line under your name? You don't need one: many readers go straight to your experience.
+> It helps when there's something your experience doesn't explain by itself, like a change of field, being open to
+> relocating, or a role that ended in a company restructuring.
+
+- **No** (suggest this when nothing needs explaining): leave `headline` out of `base-resume.json`, even if their current
+  resume has one, and write "No headline" in `profile/resume-rules.md`.
+- **Yes:** ask what it should say, draft one short line from what they told you, and get their OK on the exact words. Save it
+  as `headline` in `base-resume.json`, and the reason in `profile/resume-rules.md`.
+- Never bring up a layoff, a restructuring or a gap in a headline unless they chose to.
+
 ## 3. Write the profile
 
 Show each file's key points and ask "anything wrong or missing?" before moving on. Use the made-up examples in
@@ -85,7 +98,7 @@ Show each file's key points and ask "anything wrong or missing?" before moving o
 |---|---|---|
 | `profile/about-me.md` | Part 1 | Targets, level, years, where, work authorization, pay and contract, what they want next, draw, hard no's, positioning |
 | `profile/experience-bank.md` | Parts 2–3 | One section per job, one subsection per project: role, what happened, scale, outcome (exact numbers and where they come from), who saw it, tags, impact A/B/C. Then methods and tools, and a **Don't claim** list |
-| `profile/base-resume.json` | Resume + Part 5 | `header` (name, phone, email, location, portfolio, linkedin: only what they want on a resume), `summary`, `experience` [{company, dates, title, location, bullets}], `skills` [{label, items}], `education` {degree, rest}, `font` |
+| `profile/base-resume.json` | Resume + Part 5 | `header` (name, phone, email, location, portfolio, linkedin: only what they want on a resume), `summary`, `experience` [{company, dates, title, location, bullets}], `skills` [{label, items}], `education` {degree, rest}, `font`, and `headline` only if they want one |
 | `profile/resume-rules.md` | Part 5 | Start from the sample's rulebook, add their preferences. Banned phrases written as `- Never use "phrase" (why, date)` |
 | `profile/interview-notes.md` | Part 4, and any recording or practice round | How I talk (with short quotes), favorite stories, habits to work on, weak spots to prepare |
 

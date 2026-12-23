@@ -47,6 +47,7 @@ Nothing found? It widens the search to 30 days, then uses the made-up post in `s
 
 **In your own setup:** describe a project without a number.
 - ✅ It asks for one, with examples. Say you don't have one: it saves what changed and moves on.
+- ✅ It asks if you'd like a headline and says it's optional. Say no: none of your resumes has one.
 - ✅ A job whose top ask isn't in your bank still gets its resume, with a question on the page. Answer in the comment box
   and send it for revision: the answer goes in your bank and into the resume.
 

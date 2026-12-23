@@ -6,6 +6,9 @@ or comment twice. Rules here override the defaults in the tailor-resume skill.
 ## Summary
 - Line 1 says who you are: title, years, domains, the partner teams the post names.
 
+## Headline
+- No headline. (Say yes in the intake to have one, with the reason: a change of field, open to relocating, a restructuring.)
+
 ## Experience
 - Start bullets with the method or action, end with the outcome.
 - Two lines at most per bullet. Four bullets at most per job.
