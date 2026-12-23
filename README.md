@@ -10,7 +10,7 @@ it, for any role, with my details taken out. The write-up of why and how is at
 
 ## How it works
 
-1. **Intake.** You share your resume and talk through your work. That becomes your experience bank, the only place your
+1. **Intake.** You share your resume and talk through your work. That becomes your **experience bank**, the only place your
    resume lines come from.
 2. **Scan (optional).** It searches the web for new jobs that match, when you ask or on a schedule. Already have jobs in
    mind? Skip this and bring your own job links or descriptions.
@@ -21,15 +21,24 @@ it, for any role, with my details taken out. The write-up of why and how is at
 6. **Mock interview.** You practice with the job's post and your own stories. New things you say go back into your
    experience bank.
 
-```mermaid
-flowchart LR
-  intake["1. Intake<br>your resume and stories"] --> bank[("Your<br>experience bank")]
-  bank --> scan
-  subgraph loop["Steps 2 to 6 repeat, side by side"]
-    scan["2. Scan"] --> grade["3. Grade and tailor"] --> review["4. Review"] --> track["5. Track"] --> mock["6. Mock interview"]
-  end
-  mock -- "new facts, better stories" --> bank
 ```
+1. Intake (once): your resume and stories
+   │
+   ▼
+┌──────────────────────────────────────────────────────────────────────────┐
+│ YOUR EXPERIENCE BANK: every line on your resume comes from here          │
+└──────────────────────────────────────────────────────────────────────────┘
+             │ your best    ▲ your answers when a job        ▲ new stories
+             ▼ matches      │ wants something new            │ you tell
+2. Scan ─▶ 3. Grade and tailor ─▶ 4. Review ─▶ 5. Track ─▶ 6. Mock interview
+```
+
+**Your experience bank is the most important part.** It holds what you've done: projects, results and numbers. For each
+job, the agent looks in it for what the job description asks for, and builds your resume from the matches. It never makes
+anything up, so what isn't in your bank can't go on your resume. A thin bank means a generic resume.
+
+**Keep adding to it.** When a new job wants something your bank doesn't cover, the agent asks if you've done it, where, and
+what changed because of it. Your answer improves that resume and every later one that needs the same thing.
 
 You do the intake once. After that it's a circle: steps 2 to 6 run side by side, so you can practice for one interview
 while the next scan looks for more jobs. Each round makes the next one better. A mock interview brings out a story you

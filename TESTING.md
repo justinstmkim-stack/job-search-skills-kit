@@ -6,7 +6,7 @@ About 20–30 minutes. Use a new, empty folder, for example `~/job-search-test`,
 ## 1. Set up (3 minutes)
 
 Say **"Start my job search"**.
-- ✅ The first reply is a welcome: a diagram of the six steps, one line about the app you're in, and what steps 2 to 6 do.
+- ✅ The first reply is a welcome: a diagram of the six steps with your experience bank in the middle and why it matters, one line about the app you're in, and what steps 2 to 6 do.
   It says that after your intake, the agent takes it from there. It asks which steps you want, and no question box opens
   yet. It asks nothing about your work.
 - ✅ In the Claude desktop app, the chat is named "My job search" (then "Job search test run" once you pick the test run),
@@ -50,6 +50,7 @@ Nothing found? It widens the search to 30 days, then uses the made-up post in `s
 - ✅ It asks if you'd like a headline and says it's optional. Say no: none of your resumes has one.
 - ✅ A job whose top ask isn't in your bank still gets its resume, with a question on the page. Answer in the comment box
   and send it for revision: the answer goes in your bank and into the resume.
+- ✅ When several jobs in a batch want the same missing thing, it asks once and says how many jobs it would help.
 
 **Check the checker:** change a number in the job's `resume.json` (for example 18% → 19%) and say "run the resume
 check". ✅ `FAIL: … the number 19 isn't in the experience bank`. Change it back.

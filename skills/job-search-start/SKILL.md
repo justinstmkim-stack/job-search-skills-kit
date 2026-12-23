@@ -71,15 +71,21 @@ answer before they know what the parts are. As written (translate it if they wri
 > **Welcome to your job search kit.** It takes you from your resume to the interview, in six steps:
 >
 > ```
-> 1. Intake (once)
+> 1. Intake (once): your resume and stories
 >    │
 >    ▼
-> Your experience bank ◀──────────────────────────────┐
->    │                                                │
->    ▼                                                │
-> 2. Scan ─▶ 3. Grade  ─▶ 4. Review ─▶ 5. Track ─▶ 6. Mock
->               and tailor                            interview
+> ┌──────────────────────────────────────────────────────────────────────────┐
+> │ YOUR EXPERIENCE BANK: every line on your resume comes from here          │
+> └──────────────────────────────────────────────────────────────────────────┘
+>              │ your best    ▲ your answers when a job        ▲ new stories
+>              ▼ matches      │ wants something new            │ you tell
+> 2. Scan ─▶ 3. Grade and tailor ─▶ 4. Review ─▶ 5. Track ─▶ 6. Mock interview
 > ```
+>
+> **Your experience bank is the most important part.** It holds what you've done: projects, results and numbers. For each
+> job, I look in it for what the job description asks for and build your resume from the matches. I never make anything up,
+> so if something isn't in your bank, it can't go on your resume. The more you add, the better I can tailor. When a new
+> job wants something I haven't heard about, I'll ask you.
 >
 > You do step 1 once. Steps 2 to 6 keep going side by side, and what you say in mock interviews goes back into your bank,
 > so each round gets better.
@@ -88,7 +94,8 @@ answer before they know what the parts are. As written (translate it if they wri
 > for each, with nothing for you to approve along the way. You review the batch on your page, and new batches keep
 > coming on your schedule.
 >
-> **1. Intake** (always on). You share your resume and tell me about your work. Every resume line comes from that.
+> **1. Intake** (always on). You share your resume and tell me about your work. This fills your experience bank, so it's
+> worth taking your time.
 >
 > **Which of these would you like?**
 >

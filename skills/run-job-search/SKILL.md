@@ -60,6 +60,8 @@ Right after the tracker page, without asking. This is what they see first, so it
    2. Where to review: the tracker link (`job-search.json`). "Read the summary and how well it matches your experience, click a line
       to edit or comment, then Approve, Send for revision, or Pass."
    3. Questions about missing experience, if any: which jobs, and what each asks. The resumes are ready either way.
+      Group the same ask across jobs and lead with the one that helps most ("3 of today's 5 jobs want rapid research. Have
+      you done any? It would strengthen all three."), at most 3, and none already answered.
    4. What step 1 did (submitted, with the PDF paths; revised; passed).
    5. Inbox changes and anything to act on (a reply owed, an interview coming up).
    6. If you have a push-notification tool and there are picks: "<K> new matches. Top: <role> at <company> (<grade>)."

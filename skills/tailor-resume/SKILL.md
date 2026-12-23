@@ -152,6 +152,8 @@ changed because of it, with a number if you have one? I'll add it in."
 - **Where to ask:** with a tracker, put it in the card's `agent_reply`, and say they can answer in the comment box for the
   whole resume and send it for revision, or answer in the chat. Without one, ask in the chat. In a run, don't wait: carry
   on with the other jobs, and list the questions in the report.
+- **Say why it's worth answering,** in a few words: the resume can only use what's in the bank, and the answer helps every
+  later job that asks for the same thing.
 - **A yes:** add it to the bank with its project and result, then update this resume, and any other one still in review
   that wants the same thing. Keep their edits (review-and-ship step 2).
 - **A no:** add it to **Don't claim**. The resume stays as it is.

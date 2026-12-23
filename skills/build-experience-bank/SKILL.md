@@ -20,7 +20,10 @@ only step that needs them: after it, the agent does the rest. When it's done, ad
 
 ## 1. Before the first question
 
-Say this tip once, in one short paragraph, in your own words:
+First say why this part matters, in a sentence or two: every resume is built by matching their bank to the job description,
+so a project, result or number they leave out can't be used, and more detail here means a better-tailored resume later.
+
+Then say this tip once, in one short paragraph, in your own words:
 
 > Talk, don't type. Dictate your answers (the microphone button in your agent's app, or your computer's dictation: on
 > a Mac press Fn twice, on Windows press Windows+H). Ramble like you're telling a friend; I'll pull out the facts and ask
@@ -113,9 +116,17 @@ are never changed by any later skill, so get them right now. Keep their current 
 missing (role, scale, outcome). If it changes a "Don't claim" item, confirm first. Facts that come up elsewhere (an
 edit in the tracker, an answer in a mock interview) are added the same way, only after the person confirms them.
 
+**New roles come up.** The bank should grow with their search. When they want to apply for a kind of role the bank wasn't
+built for (a new title, field or level, or a job link they bring), tell them what those jobs ask for that the bank is thin
+on, and ask 2–3 questions about it: have they done it, where, and what changed, with a number if there is one? Encourage
+them, and say what it unlocks ("this would back up the top ask in 3 of your jobs"), but never press or suggest facts.
+Check what they've already answered and the **Don't claim** list first, so nothing is asked twice. Don't hold up a resume or
+a run for the answers.
+
 ## 5. When it's done
 
-Tell them every resume line will come only from the bank, that it keeps growing (say "add to my bank: …" any time, and
+Tell them every resume line will come only from the bank, that you'll ask about new things as jobs bring them up, and that
+it keeps growing (say "add to my bank: …" any time, and
 mock interviews add to it). During setup, say that's all you need from them, and go straight on to the tracker page and the
 first batch (job-search-start step 5) without asking. Otherwise offer the next thing: a scan, or a job link or post they
 already have.
