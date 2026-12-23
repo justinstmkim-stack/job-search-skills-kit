@@ -22,7 +22,8 @@ experience goes on that job's card (step 7).
 
 Read **`profile/resume-rules.md` first, in full**: it's the rulebook grown from the person's own edits, and it
 overrides anything below. Then `profile/experience-bank.md` (the only source of facts), `profile/about-me.md`,
-`profile/base-resume.json`, and the job's `brief.json`.
+`profile/base-resume.json`, and the job's `brief.json`. If `profile/interview-notes.md` has "How I talk", read it for word
+choice, so new lines sound like them. It's never a source of facts, and lines stay in resume style, not speech.
 
 **If the pick is already in the tracker** (grade-job posts picks with the base resume), read its entry first. When it
 has `resume_edit`, `line_comments` or `general_comment`, the person has started on the base resume: start from

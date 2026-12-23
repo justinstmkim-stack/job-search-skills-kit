@@ -29,6 +29,37 @@ Say this tip once, in one short paragraph, in your own words:
 
 Then ask for their current resume: a file (PDF, Word, Pages, text) or pasted text. Read it.
 
+**In the same message, suggest sharing a time they talked about their work.** It's optional, and it shows how they really
+sound. In your own words:
+
+> Do you have a mock interview, or a recording of an interview, where you talk about your projects? I'd love to use it.
+> How you say things matters as much as what you did: it helps your resume and practice answers sound like you, and it
+> saves you from telling me the same stories twice. A transcript works too. If you don't have one, we can do a short
+> practice round now: you talk me through one or two projects out loud.
+
+### When they share one
+
+- **Text is what you need.** If you can listen to audio, do. If you can't, say so kindly and ask for the transcript: many
+  recorders and meeting apps make one (Voice Memos, Zoom, Google Meet, Teams). If a transcription tool is already on their
+  computer, offer to use it. Never upload a recording to a website, or install anything, without asking first. Ask
+  for the raw transcript, not a cleaned-up one: the pauses, repeats and word choices are the point.
+- **Be honest about what you can hear.** A transcript shows their words, phrasing and structure, not their tone or pace.
+  Don't describe how their voice sounds unless you listened to it.
+- **Other people are in it too.** With a real interview, ask them to share it only if they were allowed to record it. Work
+  out which speaker is them (ask if it's unclear) and use only their words. Don't save the interviewer's name, their
+  words or anything confidential. Leave the recording where it is; don't copy it into the job-search folder.
+- **Facts go in the bank, once confirmed.** List the projects, numbers and roles they mentioned, and ask if each is
+  right: people round up and misspeak when they talk. Then skip the questions it already answered.
+- **Their voice goes in `profile/interview-notes.md`,** under "How I talk": words and phrases they really use, how they
+  open and build a story, sentence length, and 3–5 short quotes of them at their best. Under "Habits to work on": hedging,
+  long openings, "we" when they mean "I". Show it to them and ask, "does this sound like you?"
+
+### The short practice round
+
+If they have nothing to share and would like to try: ask them to dictate, then ask "Tell me about a project you're proud
+of", and one natural follow-up. No scores. Use the answers the same way as a recording. If they'd rather not, go
+straight on; never ask twice.
+
 ## 2. The interview
 
 Work through [questions.md](questions.md) part by part, **3–5 questions per message**, skipping what the resume
@@ -56,7 +87,7 @@ Show each file's key points and ask "anything wrong or missing?" before moving o
 | `profile/experience-bank.md` | Parts 2–3 | One section per job, one subsection per project: role, what happened, scale, outcome (exact numbers and where they come from), who saw it, tags, impact A/B/C. Then methods and tools, and a **Don't claim** list |
 | `profile/base-resume.json` | Resume + Part 5 | `header` (name, phone, email, location, portfolio, linkedin: only what they want on a resume), `summary`, `experience` [{company, dates, title, location, bullets}], `skills` [{label, items}], `education` {degree, rest}, `font` |
 | `profile/resume-rules.md` | Part 5 | Start from the sample's rulebook, add their preferences. Banned phrases written as `- Never use "phrase" (why, date)` |
-| `profile/interview-notes.md` | Part 4 | How they talk, favorite stories, weak spots to prepare |
+| `profile/interview-notes.md` | Part 4, and any recording or practice round | How I talk (with short quotes), favorite stories, habits to work on, weak spots to prepare |
 
 Set `"name"` in `job-search.json` to their name.
 

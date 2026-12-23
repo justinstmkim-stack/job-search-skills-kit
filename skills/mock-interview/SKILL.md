@@ -60,7 +60,7 @@ cross-team work · influence without authority · turning the idea into executio
 
 Then for each answer: the 2–4 most important **cuts** (quote them, with the reason: preamble, context, tangent,
 repeat, hedge, over-proof, trailing, "we" not "I", jargon), the **points that didn't land**, and **what it should
-have been**: a rewrite in their own words, within the target length, using only bank facts.
+have been**: a rewrite in their own words (match "How I talk" in the interview notes, if it's there), within the target length, using only bank facts.
 
 Overall: the total out of 100, the interviewer's verdict (strong yes / yes / lean no / no) with the one sentence
 they'd write in their notes, **the one habit to fix** before the real interview, and 3 questions to ask the

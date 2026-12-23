@@ -66,8 +66,8 @@ instead of guessing. The answers go into the bank.
 22. **A view they hold.** One opinion about their field they'd defend in an interview.
 23. **Gaps.** Things an interviewer might probe that they haven't done. How would they answer honestly?
 24. **Why them.** For a company they like: 2–3 overlaps between its current moment and problems they've solved.
-25. **Speaking.** Do they over-explain, hedge, or say "we" when they mean "I"? (Fine to leave blank; mock interviews
-    will show it.)
+25. **Speaking.** Do they over-explain, hedge, or say "we" when they mean "I"? (Skip it if they shared a recording or did
+    the practice round: take it from there. Fine to leave blank; mock interviews will show it.)
 
 ## Part 5. Resume preferences
 

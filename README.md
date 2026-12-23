@@ -72,7 +72,7 @@ resume, work stories and preferences are already filled in. Nothing about you is
 You see Alex get a real job graded, a resume tailored for it, and a practice interview. Then you decide if the kit is worth
 your time. If it is, you start your own intake, and Alex's files are kept apart from yours.
 
-Follow the steps below, and pick **Test run** when setup asks.
+Follow the steps below, and pick **Try a test run first** when setup asks.
 
 ## Get started
 
@@ -128,8 +128,8 @@ npx skills add https://github.com/justinstmkim-stack/job-search-kit
    the app you're using.
 2. You pick the steps you want, then go through the settings for those: when new jobs come in, where to review, email or
    by hand.
-3. You choose a [test run](#try-it-before-you-put-your-own-information-in) as a made-up person (about 20 minutes), or
-   setting it up for yourself (30 to 60 minutes of talking).
+3. You choose to start your own job search (recommended, 30 to 60 minutes of talking), or try a
+   [test run](#try-it-before-you-put-your-own-information-in) as a made-up person first (about 20 minutes).
 4. You do the intake. **That's the only setup step that needs you.** After it, the agent makes your tracker page, finds
    jobs, grades them, tailors a resume for each and posts them to your page, without stopping to ask. Then it turns on
    your schedule, and you review the batch.
@@ -224,11 +224,14 @@ yet, one click puts it back. Ask your agent to change the stages, columns or col
 - **Talk, don't type. It saves a lot of time.** Dictate your intake answers and mock interview answers (the microphone
   in your AI's app, or your computer's dictation: Fn twice on a Mac, Windows+H on Windows). It's faster, and you'll
   say far more out loud than you'd type. That detail is what makes resume lines and interview answers specific.
+- **Share how you talk.** If you have a mock interview, or an interview you were allowed to record, bring it (or its
+  transcript) to the intake. It helps your resume and practice answers sound like you. No recording? Do a short practice
+  round instead.
 - **Spend the time on the bank.** A resume can only be as specific as your experience bank. An hour of intake
   saves you from rewriting every resume by hand.
 - **Trust the table, not the grade.** The grade is a rough sort. How the job description matches your experience, point by point, is what
   tells you whether to apply.
-- **Do the test run first.** Say "start my job search" and pick the test run: every step as a made-up person, about 20
+- **Not sure yet? Try the test run.** Say "start my job search" and pick the test run: every step as a made-up person, about 20
   minutes. See
   [TESTING.md](TESTING.md).
 

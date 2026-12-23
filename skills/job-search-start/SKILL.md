@@ -90,7 +90,7 @@ answer before they know what the parts are. As written (translate it if they wri
 >
 > **1. Intake** (always on). You share your resume and tell me about your work. Every resume line comes from that.
 >
-> **Which of these do you want?**
+> **Which of these would you like?**
 >
 > - **2. Scan.** I search the web for new jobs that match you, when you ask or on a schedule. I keep it generous: you don't
 >   need to meet every requirement to apply. Without it, you bring your own job links or descriptions.
@@ -102,10 +102,10 @@ answer before they know what the parts are. As written (translate it if they wri
 > - **5. Track.** Every application's stage and follow-up date in one place, from your email or by hand.
 > - **6. Mock interview.** Practice for a real job, with a scorecard and your answers rewritten in your own words.
 >
-> Say **"all"**, or give me the numbers, like "2, 3 and 6". Next I'll go through the settings for the ones you pick. You can
+> You can say **"all"**, or just share the numbers, like "2, 3 and 6". Next I'll go through the settings for the ones you pick. You can
 > change any of this later.
 
-Put one line about this app, by name, just before "Which of these do you want?":
+Put one line about this app, by name, just before "Which of these would you like?":
 
 - **Nothing missing:** "You're in Claude Code, so all of this works here."
 - **Something missing:** say what, what it means for them, and ask. "You're in Codex. One thing to know: there's no
@@ -120,21 +120,22 @@ app can't do and say why in a few words. Skip anything they've already answered.
 
 | Step | Question | Choices |
 |---|---|---|
-| 2. Scan | "2. Scan: when should a new batch come in?" | **Twice a day, 8:30 AM and 2:30 PM:** each time, new jobs, graded and tailored, land on your page · **Once a day, 8:30 AM** · **Only when you ask** (they can type other times) |
-| 3. Grade and tailor | "3. Grade and tailor: what do you want to see for each job?" | **The grade, why, and the resume:** a grade from S to F, and how well the job description matches your experience, point by point. You don't need to match everything · **The match and the resume, no grade:** the same comparison, without a score |
-| 4. Review | "4. Review: where do you want to review and approve?" | **Your own Claude page:** private, on claude.ai, opens on any device · **A page on this computer:** your data stays in files here, and the page works while it's running · **In the chat:** no page, you approve by saying so |
-| 5. Track | "5. Track: how should stages stay up to date?" | **From your email, and by hand:** I read it, never send or change anything · **By hand:** you change the stage or tell me |
+| 2. Scan | "2. Scan: when would you like new batches to come in?" | **Twice a day, 8:30 AM and 2:30 PM:** each time, new jobs, graded and tailored, land on your page · **Once a day, 8:30 AM** · **Only when you ask** (they can type other times) |
+| 3. Grade and tailor | "3. Grade and tailor: what would you like to see for each job?" | **The grade, why, and the resume:** a grade from S to F, and how well the job description matches your experience, point by point. You don't need to match everything · **The match and the resume, no grade:** the same comparison, without a score |
+| 4. Review | "4. Review: where would you like to review and approve?" | **Your own Claude page:** private, on claude.ai, opens on any device · **A page on this computer:** your data stays in files here, and the page works while it's running · **In the chat:** no page, you approve by saying so |
+| 5. Track | "5. Track: how would you like to keep stages up to date?" | **From your email, and by hand:** I read it, never send or change anything · **By hand:** you change the stage or tell me |
 | 6. Mock interview | No setting. Say so in one line: "6. Mock interview is ready whenever you are. Say 'mock interview for Acme'." | |
 
 Then, last, as its own question:
 
-> **Test run first, or set it up for you?**
+> **Would you like to start your own job search, or try a test run first?**
 >
-> - **Test run** (about 20 minutes). Go through the steps you picked as Alex, a made-up UX researcher whose resume and
->   stories are already filled in. Nothing about you is needed. It's a quick way to see if this is worth your time.
-> - **Set it up for me** (30 to 60 minutes). We start with your resume and talk about your work.
+> - **Start my own job search** (30 to 60 minutes). We use your real resume and talk about your work, so the jobs and
+>   resumes are for you.
+> - **Try a test run first** (about 20 minutes). See how it works with Alex, a made-up UX researcher whose resume and
+>   stories are already filled in. Nothing about you is needed.
 
-Suggest the test run if they're new to the kit.
+Recommend starting their own job search: list it first and mark it as recommended, even if they're new to the kit.
 
 Say their choices back in one or two lines, and add: "I'll look on company career pages and with a web search. LinkedIn
 stays off unless you turn it on." Leave out a schedule choice this app can't run (a chat, or an app with no way to start
@@ -230,7 +231,7 @@ Alex, as written:
 **When they've tried what they picked, or they've seen enough,** end with this, and wait:
 
 > **That's the whole kit.** With your own information, the one big difference is the intake: 30 to 60 minutes talking about
-> your work, once. After that, it's what you just saw, with your experience and your jobs. **Want to set it up for you?**
+> your work, once. After that, it's what you just saw, with your experience and your jobs. **Would you like to start your own job search now?**
 
 If yes, keep Alex's files apart from theirs: move `profile/`, `search/`, `jobs/`, `tracker/`, `applications.md`,
 `outcomes.tsv` and `mock-scores.tsv` (the ones that exist) into `test-run/`. In `job-search.json`, keep `parts`, clear

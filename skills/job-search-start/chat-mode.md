@@ -40,7 +40,7 @@ ask what they'd like to do. Skip the rest of this section.
 >
 > **1. Intake** (always on). You share your resume and tell me about your work. Every resume line comes from that.
 >
-> **If that's OK, which of these do you want?**
+> **If that sounds OK, which of these would you like?**
 >
 > - **2. Scan.** I search the web for new jobs that match you, when you ask. I keep it generous: you don't need to meet every
 >   requirement to apply. Without it, you bring your own job links or descriptions.
@@ -51,22 +51,32 @@ ask what they'd like to do. Skip the rest of this section.
 > - **5. Track.** I keep a list of your applications, with follow-up dates. You tell me what's new.
 > - **6. Mock interview.** Practice for a real job, with a scorecard and your answers rewritten in your own words.
 >
-> Say **"all"**, or give me the numbers, like "2, 3 and 6". You can change this later.
+> You can say **"all"**, or just share the numbers, like "2, 3 and 6". You can change this later.
 
 Change a line if it isn't true here (for example, they connected their email to this chat, or they're in a project that
-keeps files). Wait for their answer. Then ask the one setting a chat has: "For the final resume, should I write a new one-page
-file, or list what to change in your own document so it keeps your design?" Save their choices in the notes file, leave out
+keeps files). Wait for their answer. Then ask the one setting a chat has: "For the final resume, would you like a new one-page
+file, or a list of what to change in your own document so it keeps your design?" Save their choices in the notes file, leave out
 parts they don't want. Last, ask:
 
-> **Test run first, or start with you?** In a test run (about 15 minutes) you go through the steps as Alex, a made-up UX
-> researcher, so you can see if this is worth your time before sharing anything about yourself.
+> **Would you like to start your own job search, or try a test run first?** I'd recommend starting your own: we use your
+> real resume and talk about your work. In a test run (about 15 minutes), you see how it works with Alex, a made-up UX
+> researcher, before sharing anything about yourself.
 
 If they want the test run, follow "Test run" at the end of this file. Otherwise start the intake.
 
 ## 1. Intake
 
-Suggest once that they dictate instead of typing: it's faster, and they'll say more. Read their resume first. Then ask,
-3–5 questions per message, skipping what the resume already answers:
+Suggest once that they dictate instead of typing: it's faster, and they'll say more. Read their resume first.
+
+With the resume, suggest once: "Do you have a mock interview, or a recording of an interview, where you talk about your
+projects? How you say things matters, and it helps your resume and practice answers sound like you. A transcript works too,
+or we can do a short practice round now." If you can't listen to audio here, ask for the raw transcript. With a real
+interview, ask them to share it only if they were allowed to record it, and use only their words. Ask them to confirm every
+fact before it goes in the bank. Save how they talk (phrases they use, how they tell a story, habits) in the notes file. A
+transcript shows words, not tone, so don't describe how they sound from one. For the practice round, ask about one project
+they're proud of and one follow-up, no scores. If they'd rather not, move on.
+
+Then ask, 3–5 questions per message, skipping what the resume already answers:
 
 - **Where they're headed:** target titles and level, levels they don't want, cities and commute, remote or not, work
   authorization, lowest pay, contract or not, what draws them, hard no's.
@@ -183,6 +193,7 @@ a project, if this app has them).
 ## Don't claim         things people might assume that aren't true
 ## Base resume         their current resume, as text
 ## Resume rules        edits they want every time, with the date
+## How I talk          phrases they really use, how they tell a story, habits to work on, short quotes
 ## Applications        | Company | Role | Grade | Stage | Submitted | Follow up | Last update | Link |
 ## Interview practice  | Date | Company | Score | Habit to fix |
 ```
