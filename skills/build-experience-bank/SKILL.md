@@ -32,8 +32,18 @@ Then ask for their current resume: a file (PDF, Word, Pages, text) or pasted tex
 ## 2. The interview
 
 Work through [questions.md](questions.md) part by part, **3–5 questions per message**, skipping what the resume
-already answers. Follow up when an answer has no number, no scope or no outcome. Never fill a gap with a guess: an
-unknown stays unknown.
+already answers. Follow up when an answer has no scope or no outcome. Never fill a gap with a guess: an unknown stays
+unknown.
+
+**Always ask for the number.** When a project or resume bullet has no measured result, ask for one before moving on, and
+show what you mean: "Did it change something you can put a number on? For example: reduced churn by 14%, cut onboarding
+time by 3 weeks, raised pipeline conversion by 22%." Those are examples of the shape, never numbers to use.
+- **They're not sure:** help them find it. What was it before and after? How much time, money, or how many people, tickets
+  or steps? Who would know, or which dashboard or deck had it?
+- **They have an estimate:** save it as they said it, marked as an estimate ("about 20%, their estimate"), and keep
+  "about" on the resume.
+- **There's no number:** save what changed instead (a launch, a decision, a process others still use) and move on. Ask
+  once per project, don't press, and never suggest a figure for them to agree to.
 
 ## 3. Write the profile
 

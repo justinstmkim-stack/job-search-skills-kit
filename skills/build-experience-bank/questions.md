@@ -32,7 +32,7 @@ For **each job**, the projects or stories they could talk about. For each one:
 | Role | Led, co-led, supported. Who else was involved? |
 | What happened | The problem, what they did, how |
 | Scale | Numbers they're sure of: people, accounts, budget, sites, duration, users affected |
-| Outcome | What changed because of it: a launch, a decision, a metric they can attribute, a process |
+| Outcome | What changed because of it, **with a number whenever there is one** ("reduced churn by 14%", "cut onboarding time by 3 weeks", "raised pipeline conversion by 22%"). No number given? Ask for it. Otherwise a launch, a decision, a process |
 | Who saw it | The most senior people who used the work |
 | Tags | Domain, methods, tools and skills it proves |
 | Impact | **A** company-level or shipped with a measured result · **B** clear team or product impact · **C** supporting or small |

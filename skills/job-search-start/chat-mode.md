@@ -75,7 +75,12 @@ Suggest once that they dictate instead of typing: it's faster, and they'll say m
 - **Scope:** team size, people they mentored or hired, budgets, programs, the level of their partners.
 - **Resume preferences:** lines that must stay, words they dislike.
 
-Follow up when an answer has no number, no scope or no outcome. Never fill a gap with a guess. Then write the notes file
+Follow up when an answer has no scope or no outcome. **If a result has no number, ask for one,** with examples of the shape:
+"reduced churn by 14%, cut onboarding time by 3 weeks, raised pipeline conversion by 22%". Help them work it out (before
+and after, time, money, people), mark an estimate as an estimate, and never suggest a figure. If there isn't one, save
+what changed and move on. Never fill a gap with a guess.
+
+Then write the notes file
 (below), show its key points and ask what's wrong or missing.
 
 Once they're happy with it, don't stop to ask: go straight on to a first batch. Say in one line that you'll find jobs,
@@ -117,7 +122,12 @@ If they turned grading off, leave out pass or fail, the score and the grade.
 
 - Summary: 2–3 lines. The first says who they are; the others prove the job's top two asks.
 - Each job: 4 bullets at most, biggest scope first, each ending in an outcome. Keep their wording where it works.
-- Skills: 2–4 lines, the post's terms first, only ones the bank supports.
+- Skills: 2–4 lines, the ones this job cares about first, only ones the bank supports.
+- **No keyword matching.** Take the few terms that matter most in the post, such as rapid research. If the bank shows they
+  did that work, use the term naturally in the line about it. If it shows something related, describe what they really did.
+- **A top ask isn't in the bank?** Make the resume without it and list it as a gap. After showing the resumes, ask about the
+  missing ones in one message: have they done it, where, and what changed, with a number if they have one? A yes goes in
+  the notes and the resume, a no under "don't claim". Ask about each thing once. In a test run, don't ask about Alex.
 - Never change a company, title, date or location. Never copy the post's sentences.
 - Under each line, a short note: a grade (S strong match to a top ask, down to D weak), the words in the post it
   answers, and why. List the asks nothing covers.

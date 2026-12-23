@@ -48,7 +48,8 @@ Right after the tracker page, without asking. This is what they see first, so it
    resume until it's tailored. With grading off, every candidate is a pick, newest first.
 4. **Tailor** (tailor-resume) each pick in order (best grade, then fewest applicants if known, then newest), up to
    `limits.max_tailor_per_run`. Post each one that passes its check to the tracker (build-tracker); it replaces the
-   base resume. Picks past the cap stay in the tracker with the base resume; say so.
+   base resume. Picks past the cap stay in the tracker with the base resume; say so. If a job's top ask isn't in the
+   bank, make the resume anyway and put the question on its card (tailor-resume step 7).
 5. **Log the run** in the tracker: `scans/<stamp>` with `run_at`, `label`, `scanned`, `new_real`, `picks`,
    `dropped_not_real`, and `near_misses` (C and D grades: grade, role, company, url, one-line note).
 6. **Email** (track-applications), if an email tool is connected and `parts.email` isn't false.
@@ -58,9 +59,10 @@ Right after the tracker page, without asking. This is what they see first, so it
       links the site wouldn't show you, for them to open and judge.
    2. Where to review: the tracker link (`job-search.json`). "Read the summary and how well it matches your experience, click a line
       to edit or comment, then Approve, Send for revision, or Pass."
-   3. What step 1 did (submitted, with the PDF paths; revised; passed).
-   4. Inbox changes and anything to act on (a reply owed, an interview coming up).
-   5. If you have a push-notification tool and there are picks: "<K> new matches. Top: <role> at <company> (<grade>)."
+   3. Questions about missing experience, if any: which jobs, and what each asks. The resumes are ready either way.
+   4. What step 1 did (submitted, with the PDF paths; revised; passed).
+   5. Inbox changes and anything to act on (a reply owed, an interview coming up).
+   6. If you have a push-notification tool and there are picks: "<K> new matches. Top: <role> at <company> (<grade>)."
 
 In unattended runs, don't open pages or folders, and don't run mock interviews.
 

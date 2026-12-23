@@ -15,7 +15,8 @@ Needs `profile/experience-bank.md` and `profile/base-resume.json` (build-experie
 `post.md` and `brief.json` (grade-job). If the job hasn't been graded, do grade-job first.
 
 **Setup map.** During setup, this is part of the **First batch**, which run-job-search runs: don't show the map, don't ask anything,
-and go straight on to the next step. Anything you're unsure of goes in the run's report.
+and go straight on to the next step. Anything you're unsure of goes in the run's report. A question about missing
+experience goes on that job's card (step 7).
 
 ## 0. Load context, every time
 
@@ -34,7 +35,9 @@ Rules that never bend:
   "Don't claim" item. Company context ("as sales grew to…") is never their result. A missing requirement is a gap,
   not a line.
 - **Never copy the post's sentences.** The post says *what* to show; the words come from the bank and their approved
-  lines. A key term from the post, once, where true, is fine.
+  lines.
+- **No keyword matching.** Don't sprinkle the post's terms over the resume or swap them in for the person's words. Use a
+  key term only where the bank shows they did that work, inside a line about what they did and what came of it (step 2).
 - **One page.** Cut the lowest-graded line. Never shrink fonts or margins.
 
 ## 1. Grade the bank for this job
@@ -45,18 +48,40 @@ Grade every bank item against `brief.json`:
 
 A project's topic only counts if the post asks for that domain; otherwise only its methods, scope and influence count.
 
-## 2. Choose and write the lines
+## 2. Check the post's key terms against the bank
+
+Take the few terms that matter most for this role: the ones in its center of gravity and must-haves, not every noun. For
+each one, look for the work in the bank, not just the word:
+
+| The bank | Do this |
+|---|---|
+| Shows the work, in the same or other words | Use the post's term, in a line about that project |
+| Shows something related, not the same | Describe what they really did, in its own words. Don't use the post's term |
+| Shows nothing, or only lists it as a tool | Leave it out of the resume, list it as a gap, and **ask about it after** (step 7) |
+| Lists it under **Don't claim** | Leave it out and list it as a gap. Don't ask again |
+
+**Never hold a resume back for a missing term.** Make it from what the bank has now, then ask.
+
+## 3. Choose and write the lines
 
 Pick by **relevance × impact** (relevance follows `brief.json`'s `parse` order; impact A/B/C from the bank). A shipped
 or company-level result beats a team-level or unshipped one. Within each job: biggest scope first, then what the
 target level expects, then relevance. **At most 4 bullets per job.** Every bullet ends in an outcome. Prefer their
-existing wording from `base-resume.json`; change only what the post needs.
+existing wording from `base-resume.json`; change only what the post needs. When the bank has a number for the result, use
+it.
+
+**Work key terms in naturally.** The term belongs in the sentence because it names what they did. Say the post stresses
+rapid research, and the bank has two-day usability rounds that fed weekly releases:
+- Bad: "Rapid research professional skilled in rapid research, usability testing and fast-paced environments."
+- Good: "Ran rapid research in two-day rounds, so the checkout team could fix issues before each weekly release."
+
+Once is usually enough. Read each line aloud: if the term could come out and nothing is lost, take it out.
 
 **Summary, 2–3 lines, built from the screen table:** line 1 says who they are (title, years, domains, the partner teams
 the post names). Lines 2–3 prove the post's top two screened asks where the fit is strong, one per line. Every line
 must map to one of the top 3 asks; rewrite any generic line.
 
-**Skills:** 2–4 lines of `label: items`, items separated by " · ", the post's terms first (only ones the bank supports).
+**Skills:** 2–4 lines of `label: items`, items separated by " · ", the ones this job cares about first, and only ones the bank supports.
 
 **The 7-second check:** from the name, the first summary line and each job's first bullet alone, a recruiter should
 know the title, level and fit.
@@ -65,7 +90,7 @@ know the title, level and fit.
 ("2 checkout prototypes", not "2 prototypes"); make the outcome concrete; keep credit honest; swap jargon a recruiter
 won't parse for plain words.
 
-## 3. Write `resume.json` in the job folder
+## 4. Write `resume.json` in the job folder
 
 Copy `profile/base-resume.json`, then change only `summary`, `headline` (optional, one line: target title · 2–3
 strengths), each job's `bullets`, and `skills`. Never touch company, title, dates, location or education. Add:
@@ -79,7 +104,7 @@ strengths), each job's `bullets`, and `skills`. Never touch company, title, date
 Optional: `font` (default Times New Roman), `font_size` (10–12, default 11), `spacing` (0–1, a little air when the page
 ends short).
 
-## 4. Build, export, check
+## 5. Build, export, check
 
 File names use the person's name with no spaces (`Resume_AlexRivera_…`):
 ```
@@ -102,7 +127,7 @@ python3 scripts/check_resume.py <job>
   summary or screen table, or a phrase the rulebook bans. Fix and rebuild until it passes. If a FAIL can't be fixed
   truthfully, don't hide it: say why.
 
-## 5. Hand it over
+## 6. Hand it over
 
 - **With a tracker** (build-tracker): post it there for review (build-tracker explains how); it replaces the base
   resume the card showed. The person edits, comments and approves there; review-and-ship builds the final PDF and marks
@@ -111,3 +136,20 @@ python3 scripts/check_resume.py <job>
   files. Ask for changes; when they approve, review-and-ship makes the final PDF and marks the job as submitted.
 
 Write `notes.md` in the job folder: grade, why, gaps, and 2–3 talking points for an interview.
+
+## 7. Then ask about what's missing
+
+Once the resume is made, look at the top asks it couldn't cover: the center of gravity and must-haves with nothing in the
+bank. Ask about up to 3 of them, in one short message, and say the resume is ready either way: "Your resume for Acme is
+ready. The job puts rapid research near the top, and I don't have any from you yet. Have you done it? Where, and what
+changed because of it, with a number if you have one? I'll add it in."
+
+- **Where to ask:** with a tracker, put it in the card's `agent_reply`, and say they can answer in the comment box for the
+  whole resume and send it for revision, or answer in the chat. Without one, ask in the chat. In a run, don't wait: carry
+  on with the other jobs, and list the questions in the report.
+- **A yes:** add it to the bank with its project and result, then update this resume, and any other one still in review
+  that wants the same thing. Keep their edits (review-and-ship step 2).
+- **A no:** add it to **Don't claim**. The resume stays as it is.
+- Ask about each thing once, even if several jobs want it. Lesser asks aren't worth a question: they stay listed as gaps.
+- **In a test run** (`setup.profile` is `"sample"`), don't ask about Alex. Say in one line what you'd ask with their own
+  information.

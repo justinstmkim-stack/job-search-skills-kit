@@ -55,6 +55,9 @@ These skills do the mechanical parts and leave every decision to you:
 - **You don't need to match everything.** The scan and the grade are generous on purpose, because you don't have to meet
   every requirement to apply. A missing tool or skill shows up as a gap, and you decide. Only real blockers rule a job out,
   such as a license you don't have or something on your own "no" list.
+- **No keyword stuffing.** A term from the job post goes in your resume only when your experience backs it up, in a line
+  about what you did. If a job's top ask is missing from your bank, it makes the resume without it, then asks
+  if you have something to add.
 - **You see why.** Each job gets a plain summary and a table of how well the job description matches your experience. Each
   resume line gets a red note saying which part of the post it answers and how strongly.
 - **You decide and you apply.** You edit, approve or pass in your tracker. The agent never applies, never contacts

@@ -124,6 +124,8 @@ mean nothing, and the grade only decides the order. The table in step 5 is what 
   3–10 word pointer to a bank fact, never a new claim. `fit`: `strong` (a fact proves it), `partial` (related, not the
   same), `gap` (missing; say so plainly).
 - `snapshot`, `success`, `methods`, `nice`, `watch`: short tags in the post's own terms.
+- `parse.keywords`: the few terms that matter most for this role, most important first, from the center of gravity and
+  must-haves. Not every term in the post.
 - `parse` drives the resume: relevance order is center of gravity > must-haves > deliverables > responsibilities >
   preferred.
 - `base_notes` (picks only): a red note for **every line of `profile/base-resume.json` as it is**, so the tracker can

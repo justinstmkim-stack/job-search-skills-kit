@@ -45,6 +45,11 @@ Pick twice a day, the grade, the Claude page, by hand, and the test run.
 
 Nothing found? It widens the search to 30 days, then uses the made-up post in `skills/grade-job/sample-job-post.md`.
 
+**In your own setup:** describe a project without a number.
+- ✅ It asks for one, with examples. Say you don't have one: it saves what changed and moves on.
+- ✅ A job whose top ask isn't in your bank still gets its resume, with a question on the page. Answer in the comment box
+  and send it for revision: the answer goes in your bank and into the resume.
+
 **Check the checker:** change a number in the job's `resume.json` (for example 18% → 19%) and say "run the resume
 check". ✅ `FAIL: … the number 19 isn't in the experience bank`. Change it back.
 
