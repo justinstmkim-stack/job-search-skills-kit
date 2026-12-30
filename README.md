@@ -53,8 +53,9 @@ page, tracking and mock interviews are optional, and you can turn any of them on
 Job searching is a full-time job in itself. It runs end to end: finding roles, tailoring a resume, applying, following
 up, and preparing for interviews. But for some reason, it's a segmented experience: each phase of the job search lives
 somewhere different, with no unified platform. For example, my resume sat in a Google Doc where I made my edits, notes
-about my work were scattered across Claude chats, and openings were on LinkedIn or HiringCafe. Nothing tied them
-together, so none of these platforms remembered the things I shared from one to the next.
+about my work were scattered across Claude chats, and openings were on LinkedIn, HiringCafe, or Google searches I ran
+for direct Greenhouse and Ashby links. Nothing tied them together, so none of these platforms remembered the things I
+shared from one to the next.
 
 And when you need to apply as soon as possible for the chance to actually be reviewed by a recruiter, that friction can
 compound into losing out on potential matches. When Enhancv, a resume builder, [interviewed 25
