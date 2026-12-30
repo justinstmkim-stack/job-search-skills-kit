@@ -25,12 +25,15 @@ it, for any role, with my details taken out. The write-up of why and how is at
 1. Intake (once): your resume and stories
    │
    ▼
-┌──────────────────────────────────────────────────────────────────────────┐
-│ YOUR EXPERIENCE BANK: every line on your resume comes from here          │
-└──────────────────────────────────────────────────────────────────────────┘
-             │ your best    ▲ your answers when a job        ▲ new stories
-             ▼ matches      │ wants something new            │ you tell
-2. Scan ─▶ 3. Grade and tailor ─▶ 4. Review ─▶ 5. Track ─▶ 6. Mock interview
+┌──────────────────────────────────────────────────────────────────────────────┐
+│ YOUR EXPERIENCE BANK: every line on your resume comes from here              │
+└──────────────────────────────────────────────────────────────────────────────┘
+                 │ your best   ▲ your answers when a job              ▲ new stories
+                 ▼ matches     │ wants something new                  │ you tell
+2. Scans   ─▶ 3. LLM grades   ─▶ 4. You review ─▶ 5. Track your  ─▶ 6. Mock
+   jobs          JD match and      the output,       applications      interview
+   online        tailors resume    approve,          (better if you
+                                   or edit           connect email)
 ```
 
 > **Tip: put in as much of your experience as you can!** Every resume is built by matching your experience bank to the job
@@ -47,11 +50,18 @@ page, tracking and mock interviews are optional, and you can turn any of them on
 
 ## Why I built this
 
-Job searching is a full-time job in itself. It runs end to end: finding roles, tailoring a resume, applying, following up,
-and preparing for interviews. But for some reason, each phase lives somewhere different, with no unified platform. My
-resume sat in a Google Doc where I made my edits, notes about my work were scattered across Claude chats, and openings were
-on LinkedIn or HiringCafe. Nothing tied them together, so none of these platforms remembered the things I shared from one
-to the next.
+Job searching is a full-time job in itself. It runs end to end: finding roles, tailoring a resume, applying, following
+up, and preparing for interviews. But for some reason, it's a segmented experience: each phase of the job search lives
+somewhere different, with no unified platform. For example, my resume sat in a Google Doc where I made my edits, notes
+about my work were scattered across Claude chats, and openings were on LinkedIn or HiringCafe. Nothing tied them
+together, so none of these platforms remembered the things I shared from one to the next.
+
+And when you need to apply as soon as possible for the chance to actually be reviewed by a recruiter, that friction can
+compound into losing out on potential matches. When Enhancv, a resume builder, [interviewed 25
+recruiters](https://enhancv.com/blog/does-ats-reject-resumes/), about half said applying early helps, because they review
+applications in the order they arrive. One Microsoft recruiter [told
+Huntr](https://huntr.co/blog/what-recruiters-actually-do-with-your-resume) that once five good candidates are
+interviewing, they stop looking.
 
 > **Quick thought on resumes:** the kit focuses on highlighting the impact of your work: the numbers, and what you really
 > drove. "Passing" the ATS (the software companies use to collect applications) isn't something it worries about, because
@@ -63,11 +73,13 @@ to the next.
 >
 > It also doesn't make things up. Every line is pulled from the experience bank you build together, and if it doesn't have
 > enough on something a job asks for, it asks you a follow-up.
+>
+> **Quick thought on interview prep:** it's arguably the most crucial part and the hardest to practice. It takes
+> repetition and honest feedback, and a second person to run mock interviews isn't always available. But I haven't found
+> a good interview prep platform that gets better through iteration.
 
-Interview prep is arguably the most crucial part and the hardest to practice. It takes repetition and honest feedback, and
-a second person to run mock interviews isn't always available. But I haven't found a good interview prep platform that gets
-better through iteration. So I built this kit to bring all the information together in one place, from the first job post to
-the last interview, with a mock interviewer that's ready whenever I am and remembers what I worked on last time.
+So I built this kit to bring all the information together in one place, from the first job post to the last interview,
+with a mock interviewer that's ready whenever I am and remembers what I worked on last time.
 
 These skills do the mechanical parts and leave every decision to you:
 

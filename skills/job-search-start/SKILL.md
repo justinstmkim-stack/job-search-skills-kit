@@ -74,12 +74,15 @@ answer before they know what the parts are. As written (translate it if they wri
 > 1. Intake (once): your resume and stories
 >    │
 >    ▼
-> ┌──────────────────────────────────────────────────────────────────────────┐
-> │ YOUR EXPERIENCE BANK: every line on your resume comes from here          │
-> └──────────────────────────────────────────────────────────────────────────┘
->              │ your best    ▲ your answers when a job        ▲ new stories
->              ▼ matches      │ wants something new            │ you tell
-> 2. Scan ─▶ 3. Grade and tailor ─▶ 4. Review ─▶ 5. Track ─▶ 6. Mock interview
+> ┌──────────────────────────────────────────────────────────────────────────────┐
+> │ YOUR EXPERIENCE BANK: every line on your resume comes from here              │
+> └──────────────────────────────────────────────────────────────────────────────┘
+>                  │ your best   ▲ your answers when a job              ▲ new stories
+>                  ▼ matches     │ wants something new                  │ you tell
+> 2. Scans   ─▶ 3. LLM grades   ─▶ 4. You review ─▶ 5. Track your  ─▶ 6. Mock
+>    jobs          JD match and      the output,       applications      interview
+>    online        tailors resume    approve,          (better if you
+>                                    or edit           connect email)
 > ```
 >
 > **Tip: put in as much of your experience as you can!** I build every resume by matching your experience bank to the job

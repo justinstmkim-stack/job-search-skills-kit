@@ -22,7 +22,8 @@ company.
 - **Questions on the application can reject someone automatically:** work authorization, location, a license, a degree.
   They answer those truthfully, and nothing on the resume changes them.
 - **Being one of hundreds is a bigger problem than the software.** Recruiters often stop reading once they have enough good
-  people, so apply in the first days if you can.
+  people, so apply in the first days if you can. In Enhancv's interviews, 52% said applying early helps because they review
+  in the order applications arrive, and 36% said it makes little difference.
 - **Some teams use a match score or a keyword search to decide who to read first,** and a low score can mean nobody opens
   the resume. So use the job's own words wherever they're true. It's what a person skims for too.
 - **Plain formatting helps everyone:** one column, standard headings, text that can be selected. This kit's resumes are
