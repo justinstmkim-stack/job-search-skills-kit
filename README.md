@@ -74,6 +74,9 @@ interviewing, they stop looking.
 > It also doesn't make things up. Every line is pulled from the experience bank you build together, and if it doesn't have
 > enough on something a job asks for, it asks you a follow-up.
 >
+> I also don't believe in automating resumes for auto-apply. The applicant still needs to be the judge of quality, and we
+> must stay in the loop. So the kit drafts, you edit and approve, and you're the one who applies.
+>
 > **Quick thought on interview prep:** it's arguably the most crucial part and the hardest to practice. It takes
 > repetition and honest feedback, and a second person to run mock interviews isn't always available. But I haven't found
 > a good interview prep platform that gets better through iteration.
