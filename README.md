@@ -22,14 +22,14 @@ it, for any role, with my details taken out. The write-up of why and how is at
    experience bank.
 
 ```
-1. Intake (once): your resume and stories
+1. Intake: you add your resume, experiences and stories, once
    │
    ▼
 ┌──────────────────────────────────────────────────────────────────────────────┐
-│ YOUR EXPERIENCE BANK: every line on your resume comes from here              │
+│                             YOUR EXPERIENCE BANK                             │
 └──────────────────────────────────────────────────────────────────────────────┘
-                 │ your best   ▲ your answers when a job              ▲ new stories
-                 ▼ matches     │ wants something new                  │ you tell
+                 │             ▲                                      ▲
+                 ▼             │                                      │
 2. Scans   ─▶ 3. LLM grades   ─▶ 4. You review ─▶ 5. Track your  ─▶ 6. Mock
    jobs          JD match and      the output,       applications      interview
    online        tailors resume    approve,          (better if you
