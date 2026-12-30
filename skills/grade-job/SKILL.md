@@ -129,7 +129,8 @@ mean nothing, and the grade only decides the order. The table in step 5 is what 
 - `parse` drives the resume: relevance order is center of gravity > must-haves > deliverables > responsibilities >
   preferred.
 - `base_notes` (picks only): a red note for **every line of `profile/base-resume.json` as it is**, so the tracker can
-  show the base resume marked up against this post before it's tailored. Same format and grades as tailor-resume:
+  show the base resume marked up against this post before it's tailored. Same format and grades as tailor-resume (without
+  `(from: …)`, since these are their own lines):
   `"<GRADE> — JD: \"<the post's exact words>\" → <one plain sentence on how this line matches>"`, in line order
   (`summary_notes`; `experience_notes`, one list per job, one note per bullet; `skills_notes`). A line that answers
   nothing in the post gets `"D — JD: none → <what it shows instead>"`, so weak lines stand out. `annotation_key`:

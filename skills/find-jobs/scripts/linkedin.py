@@ -15,7 +15,7 @@ import time
 import urllib.parse
 import urllib.request
 
-UA = "Mozilla/5.0 (compatible; job-search-kit/0.1; personal job search)"  # says what it is; no browser disguise
+UA = "Mozilla/5.0 (compatible; job-search-skills-kit/0.1; personal job search)"  # says what it is; no browser disguise
 DEFAULTS = {
     "radius_miles": 50, "max_pages_per_search": 4, "max_detail_fetches": 40, "seconds_between_requests": 5,
     "max_consecutive_429": 5, "max_total_429": 20, "max_search_minutes": 30, "repost_gap_days": 7,

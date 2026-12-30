@@ -31,6 +31,7 @@ For **each job**, the projects or stories they could talk about. For each one:
 | Name | A short label, e.g. "Checkout redesign", "Q3 warehouse rollout", "Patient intake audit" |
 | Role | Led, co-led, supported. Who else was involved? |
 | What happened | The problem, what they did, how |
+| Drove | What happened because of them: the problem they spotted, the call they pushed for, what they started, owned or turned around. Ask whenever they only say "we" |
 | Scale | Numbers they're sure of: people, accounts, budget, sites, duration, users affected |
 | Outcome | What changed because of it, **with a number whenever there is one** ("reduced churn by 14%", "cut onboarding time by 3 weeks", "raised pipeline conversion by 22%"). No number given? Ask for it. Otherwise a launch, a decision, a process |
 | Who saw it | The most senior people who used the work |

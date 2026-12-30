@@ -1,7 +1,7 @@
 {
-  "name": "job-search-kit",
+  "name": "job-search-skills-kit",
   "interface": {
-    "displayName": "Job Search Kit"
+    "displayName": "Job Search Skills Kit"
   },
   "plugins": [
     {

@@ -68,7 +68,7 @@ This is also their tour of the kit, so they see every option before they set any
 message and end your turn there. Don't open a multiple-choice question yet:** it would cover the diagram, and they can't
 answer before they know what the parts are. As written (translate it if they write in another language):
 
-> **Welcome to your job search kit.** It takes you from your resume to the interview, in six steps:
+> **Welcome to your Job Search Skills Kit.** It takes you from your resume to the interview, in six steps:
 >
 > ```
 > 1. Intake (once): your resume and stories
@@ -82,10 +82,10 @@ answer before they know what the parts are. As written (translate it if they wri
 > 2. Scan ─▶ 3. Grade and tailor ─▶ 4. Review ─▶ 5. Track ─▶ 6. Mock interview
 > ```
 >
-> **Your experience bank is the most important part.** It holds what you've done: projects, results and numbers. For each
-> job, I look in it for what the job description asks for and build your resume from the matches. I never make anything up,
-> so if something isn't in your bank, it can't go on your resume. The more you add, the better I can tailor. When a new
-> job wants something I haven't heard about, I'll ask you.
+> **Tip: put in as much of your experience as you can!** I build every resume by matching your experience bank to the job
+> description, so I can only use what's in there, and I never make anything up. Projects, results, numbers, things you
+> pushed for: it can be messy, and small projects count too. When a new job wants something I don't know enough about,
+> I'll ask you.
 >
 > You do step 1 once. Steps 2 to 6 keep going side by side, and what you say in mock interviews goes back into your bank,
 > so each round gets better.
@@ -101,8 +101,9 @@ answer before they know what the parts are. As written (translate it if they wri
 >
 > - **2. Scan.** I search the web for new jobs that match you, when you ask or on a schedule. I keep it generous: you don't
 >   need to meet every requirement to apply. Without it, you bring your own job links or descriptions.
-> - **3. Grade and tailor.** I grade how well the job description matches your experience and show you why, then draft a one-page resume for it.
->   Without it, you still get the resume, just no grade.
+> - **3. Grade and tailor.** I grade how well the job description matches your experience and show you why, then draft a
+>   one-page resume that leads with your impact: the numbers, and what you drove. Without it, you still get the resume,
+>   just no grade.
 > - **4. Review.** A tracker page, made right after your intake, where you see the grades, edit the resume and approve
 >   it. Approving builds the PDF and
 >   marks the job as submitted; you send it in yourself. Without it, we do this in the chat.

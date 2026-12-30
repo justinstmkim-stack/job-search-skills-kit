@@ -2,8 +2,9 @@
 name: tailor-resume
 description: >
   Use when someone wants a resume tailored to a specific job: "tailor my resume for this job", "make a resume for
-  <company>", or for each pick in a job-search run. Builds a one-page resume using only facts from their experience
-  bank, with a red note on every line saying which part of the post it answers and how strongly, then checks it.
+  <company>", or for each pick in a job-search run. Also when they ask "will this pass the ATS?". Builds a one-page
+  resume that leads with the impact of their work, using only facts from their experience bank, with a red note on every
+  line saying which part of the post it answers and how strongly, then checks it.
 ---
 
 # Tailor a resume (one job)
@@ -32,7 +33,8 @@ their comments as review-and-ship step 2 does. Posting the tailored card then re
 fields, because they're now inside the tailored resume.
 
 Rules that never bend:
-- **Truth.** Every claim traces to a bank fact. Never invent a number, tool, title, scope or outcome. Respect every
+- **Truth.** Every claim traces to a bank fact, and you can name the project it came from (step 4). If you can't, the line
+  comes out. Never invent a number, tool, title, scope or outcome, or fill a gap with what sounds likely. Respect every
   "Don't claim" item. Company context ("as sales grew to…") is never their result. A missing requirement is a gap,
   not a line.
 - **Never copy the post's sentences.** The post says *what* to show; the words come from the bank and their approved
@@ -57,22 +59,45 @@ each one, look for the work in the bank, not just the word:
 | The bank | Do this |
 |---|---|
 | Shows the work, in the same or other words | Use the post's term, in a line about that project |
+| Shows the work, but thinly: no result, no number, or not what they drove | Write the line from what's there, and **ask about it after** (step 7) |
 | Shows something related, not the same | Describe what they really did, in its own words. Don't use the post's term |
 | Shows nothing, or only lists it as a tool | Leave it out of the resume, list it as a gap, and **ask about it after** (step 7) |
 | Lists it under **Don't claim** | Leave it out and list it as a gap. Don't ask again |
 
-**Never hold a resume back for a missing term.** Make it from what the bank has now, then ask.
+**Never hold a resume back for a missing or thin one.** Make it from what the bank has now, then ask.
 
 ## 3. Choose and write the lines
 
 Pick by **relevance × impact** (relevance follows `brief.json`'s `parse` order; impact A/B/C from the bank). A shipped
 or company-level result beats a team-level or unshipped one. Within each job: biggest scope first, then what the
-target level expects, then relevance. **At most 4 bullets per job.** Every bullet ends in an outcome. Prefer their
-existing wording from `base-resume.json`; change only what the post needs. When the bank has a number for the result, use
-it.
+target level expects, then relevance. **At most 4 bullets per job.** Prefer their existing wording from
+`base-resume.json`; change only what the post needs.
 
-**Work key terms in naturally.** The term belongs in the sentence because it names what they did. Say the post stresses
-rapid research, and the bank has two-day usability rounds that fed weekly releases:
+**Lead with impact.** This is what the resume is for. Every bullet shows two things, both from the bank:
+- **What changed.** The number, when the bank has one: how much, how fast, before and after. Otherwise the launch, the
+  decision, or the process others still use.
+- **What they drove.** The part that happened because of them: the problem they spotted, the call they pushed for, what
+  they started, owned or turned around. It's the project's **Drove** line. Use words as strong as the facts and no
+  stronger: "led" only if they led.
+
+A shape that works: what they accomplished, the number that shows it, and how they did it. "Responsible for", "helped
+with" and "worked on" describe duties. Rewrite those lines from the bank.
+- Duty: "Responsible for research on the invoicing product."
+- Impact: "Pushed for automatic invoice reminders after interviews with 24 owners; overdue invoices fell 18% in the first
+  quarter."
+
+**Don't worry about "passing the ATS."** An applicant tracking system stores and sorts applications. A person usually
+makes the call, and most advice about beating the software is a myth ([what-recruiters-say.md](what-recruiters-say.md)
+has the sources, and what's still true). So write for the recruiter who reads it:
+- Never add a keyword list, hidden text, or a term only because the post has it. Never give an "ATS score".
+- The format is already safe for any system: one column, standard headings, real text.
+- What can screen someone out automatically is the application form: questions about work authorization, location, a
+  license or a degree. If the post requires one they don't have, say so.
+- They ask "will this pass the ATS?" Answer in two or three sentences, with a link or two from that file.
+
+**Work key terms in naturally.** Some recruiters search or sort by the words in their post, so use them where they're
+true. The term belongs in the sentence because it names what they did. Say the post stresses rapid research, and the bank
+has two-day usability rounds that fed weekly releases:
 - Bad: "Rapid research professional skilled in rapid research, usability testing and fast-paced environments."
 - Good: "Ran rapid research in two-day rounds, so the checkout team could fix issues before each weekly release."
 
@@ -101,8 +126,10 @@ Copy `profile/base-resume.json`, then change only `summary`, `headline` (one lin
 want one), each job's `bullets`, and `skills`. Never touch company, title, dates, location or education. Add:
 
 - a red note per line, in this format:
-  `"<GRADE> — JD: \"<the post's exact words>\" → <one plain sentence on how this line matches>"`
-  in `summary_notes`, each job's `notes`, and `skills_notes` (same order as the lines);
+  `"<GRADE> — JD: \"<the post's exact words>\" → <one plain sentence on how this line matches> (from: <bank project>)"`
+  in `summary_notes`, each job's `notes`, and `skills_notes` (same order as the lines). `(from: …)` goes on every
+  bullet: the heading in `experience-bank.md` of the project the line comes from, under that same job. More than one?
+  Separate them with a semicolon. It's how the person, and the checker, can see that nothing is made up;
 - `annotation_key`: two lines, "Grades: S hits their top ask · A strong · B solid · C partial · D weak." and "Not
   covered anywhere: …" quoting the requirements they don't meet (or "none").
 
@@ -127,10 +154,12 @@ python3 scripts/check_resume.py <job>
   can open the DRAFT .docx in any word processor or Google Docs, save it as PDF to the path it printed, and you run
   `make_pdf.py --check <pdf>`.
 - The first time on a Mac, macOS asks to let the terminal or agent control Pages or Word: tell them to click OK.
-- `check_resume.py` must print `RESULT=PASS`. It fails on a number not in the bank, a changed company, title, date or
-  location, more than 4 bullets for a job, a line without a graded red note, a page count other than 1, a missing job
-  summary or screen table, or a phrase the rulebook bans. Fix and rebuild until it passes. If a FAIL can't be fixed
-  truthfully, don't hide it: say why.
+- `check_resume.py` must print `RESULT=PASS`. It fails on a number not in the bank, a bullet that names a project the bank
+  doesn't have (or has under another job), a changed company, title, date or location, more than 4 bullets for a job, a
+  line without a graded red note, a page count other than 1, a missing job summary or screen table, or a phrase the
+  rulebook bans. Fix and rebuild until it passes. If a FAIL can't be fixed truthfully, don't hide it: say why.
+- Its warnings matter too: a bullet that doesn't name its project, one that opens like a duty, and a job with measured
+  results in the bank and none on the resume. Fix them, unless the line is already the honest version.
 
 ## 6. Hand it over
 
@@ -142,12 +171,17 @@ python3 scripts/check_resume.py <job>
 
 Write `notes.md` in the job folder: grade, why, gaps, and 2–3 talking points for an interview.
 
-## 7. Then ask about what's missing
+## 7. Then ask about what's missing or thin
 
-Once the resume is made, look at the top asks it couldn't cover: the center of gravity and must-haves with nothing in the
-bank. Ask about up to 3 of them, in one short message, and say the resume is ready either way: "Your resume for Acme is
-ready. The job puts rapid research near the top, and I don't have any from you yet. Have you done it? Where, and what
-changed because of it, with a number if you have one? I'll add it in."
+Once the resume is made, look at the job's top asks (the center of gravity and the must-haves) and find the ones you don't
+know enough about:
+- **Missing:** nothing in the bank.
+- **Thin:** the bank shows the work, but not what changed, no number, or not what they drove.
+
+Ask about up to 3 of them, in one short message, and say the resume is ready either way: "Your resume for Acme is ready.
+The job puts rapid research near the top, and I don't have any from you yet. Have you done it? Where, and what changed
+because of it, with a number if you have one? It also wants someone who has managed vendors. I have that you did, but not
+what came of it. What did you push for, and what was different afterward? I'll add it in."
 
 - **Where to ask:** with a tracker, put it in the card's `agent_reply`, and say they can answer in the comment box for the
   whole resume and send it for revision, or answer in the chat. Without one, ask in the chat. In a run, don't wait: carry
@@ -157,6 +191,8 @@ changed because of it, with a number if you have one? I'll add it in."
 - **A yes:** add it to the bank with its project and result, then update this resume, and any other one still in review
   that wants the same thing. Keep their edits (review-and-ship step 2).
 - **A no:** add it to **Don't claim**. The resume stays as it is.
+- **"There's no number" or "I don't remember":** note it on that project in the bank ("no number, asked <date>"), so nobody
+  asks again.
 - Ask about each thing once, even if several jobs want it. Lesser asks aren't worth a question: they stay listed as gaps.
 - **In a test run** (`setup.profile` is `"sample"`), don't ask about Alex. Say in one line what you'd ask with their own
   information.

@@ -49,7 +49,7 @@ Right after the tracker page, without asking. This is what they see first, so it
 4. **Tailor** (tailor-resume) each pick in order (best grade, then fewest applicants if known, then newest), up to
    `limits.max_tailor_per_run`. Post each one that passes its check to the tracker (build-tracker); it replaces the
    base resume. Picks past the cap stay in the tracker with the base resume; say so. If a job's top ask isn't in the
-   bank, make the resume anyway and put the question on its card (tailor-resume step 7).
+   bank, or the bank is thin on it, make the resume anyway and put the question on its card (tailor-resume step 7).
 5. **Log the run** in the tracker: `scans/<stamp>` with `run_at`, `label`, `scanned`, `new_real`, `picks`,
    `dropped_not_real`, and `near_misses` (C and D grades: grade, role, company, url, one-line note).
 6. **Email** (track-applications), if an email tool is connected and `parts.email` isn't false.
@@ -59,7 +59,7 @@ Right after the tracker page, without asking. This is what they see first, so it
       links the site wouldn't show you, for them to open and judge.
    2. Where to review: the tracker link (`job-search.json`). "Read the summary and how well it matches your experience, click a line
       to edit or comment, then Approve, Send for revision, or Pass."
-   3. Questions about missing experience, if any: which jobs, and what each asks. The resumes are ready either way.
+   3. Questions about experience the bank is missing or thin on, if any: which jobs, and what each asks. The resumes are ready either way.
       Group the same ask across jobs and lead with the one that helps most ("3 of today's 5 jobs want rapid research. Have
       you done any? It would strengthen all three."), at most 3, and none already answered.
    4. What step 1 did (submitted, with the PDF paths; revised; passed).

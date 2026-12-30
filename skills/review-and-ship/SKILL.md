@@ -35,7 +35,8 @@ with `line_comments` or `general_comment`. The page saves the person's working c
 
 **Their comment answers a question about their experience** (`agent_reply` asked it, tailor-resume step 7)? Add a yes to
 `profile/experience-bank.md` with its project and result, then work it into the resume as below. Add a no to **Don't
-claim** and leave the resume as it is. If a yes has no detail (where, what changed), ask for it in `agent_reply`.
+claim** and leave the resume as it is. More detail on a project they already had (a number, what changed, what they
+drove) goes on that project; so does "no number, asked <date>", so it isn't asked again. If a yes has no detail (where, what changed), ask for it in `agent_reply`.
 
 `line_comments` is `{path: text}` (`s.<i>` summary line, `b.<job>.<i>` bullet, `k.<i>` skills line; indexes into
 `resume_edit`, or `resume` if there's no edit). `general_comment` is about the whole resume.

@@ -30,7 +30,7 @@ import urllib.parse
 import urllib.request
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-UA = "Mozilla/5.0 (compatible; job-search-kit/0.1; personal job search)"
+UA = "Mozilla/5.0 (compatible; job-search-skills-kit/0.1; personal job search)"
 TODAY = dt.date.today()
 _last_request = [0.0]
 _pause = [1.0]

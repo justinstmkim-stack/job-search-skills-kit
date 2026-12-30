@@ -9,6 +9,8 @@ Small-business payments and invoicing. Team: 2 PMs, 4 designers, 1 data scientis
 ### Late-invoice diary study → reminders feature
 - Role: led it end to end (plan, recruit, run, synthesize, present).
 - What: 3-round diary study plus 24 interviews with small-business owners on how they chase late invoices.
+- Drove: heard early on that owners put off chasing because it felt awkward, and pushed for automatic reminders when the
+  plan was a better invoice template.
 - Outcome: shaped the automatic reminders feature; overdue invoices fell 18% in its first quarter (company dashboard).
 - Who saw it: VP of Product, payments PM and design leads.
 - Tags: discovery, diary study, interviews, fintech, small business, B2B, payments
@@ -17,6 +19,7 @@ Small-business payments and invoicing. Team: 2 PMs, 4 designers, 1 data scientis
 ### Payout trust survey
 - Role: designed and runs it every quarter.
 - What: 1,200-person survey on trust in payouts; set up the tracking product and support still use.
+- Drove: started it, because product and support were each quoting their own trust numbers.
 - Tags: survey, Qualtrics, trust, tracking, quantitative
 - Impact: B
 
@@ -35,6 +38,7 @@ Two-sided marketplace for handmade goods.
 
 ### Seller onboarding usability
 - Ran 40+ usability tests on seller onboarding; the redesign raised completed listings from new sellers by 11%.
+- Drove: chose to test only with first-time sellers, after noticing that most of them gave up at the photo step.
 - Tags: usability testing, onboarding, marketplace, sellers
 - Impact: A
 

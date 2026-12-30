@@ -9,12 +9,15 @@ The job folder holds resume.json (and brief.json from grading). The profile is f
 
 FAIL:
   - a number in the resume that isn't in the experience bank or base resume (truth)
+  - a bullet whose note names a project, "(from: <project>)", that isn't in the bank or is under another job (truth)
   - a job whose company or title isn't in base-resume.json, or whose dates or location changed
   - more than 4 bullets for one job; a line without a red note; a note that doesn't start with a grade S/A/B/C/D
   - the page count of the PDF isn't 1 (--pdf, else .check.pdf, else the final PDF in the folder)
   - brief.json without a job summary or a "what they screen on" table
   - a phrase banned in resume-rules.md (any rule written as  Never use "phrase")
-WARN: a line over ~200 characters (may wrap to 3 lines), a Skills item with a comma in it, no brief.json yet.
+WARN: a line over ~200 characters (may wrap to 3 lines), a Skills item with a comma in it, no brief.json yet, bullets that
+don't name their project, a bullet that opens like a duty ("Responsible for…"), and a job with measured results in the bank
+and none in its bullets.
 
 --final: the person approved this resume as it is (review-and-ship), so their wording wins. Only facts and the page
 count can fail it; red notes, the number of bullets, banned phrases and brief.json are warnings.
@@ -70,6 +73,68 @@ def numbers_in(text):
     return [m.group(0).replace(",", "") for m in re.finditer(r"\d[\d,]*(?:\.\d+)?", text)]
 
 
+def plain(text):
+    """Lowercase words only, so 'Payout survey (2024)' and 'payout survey 2024' are the same heading."""
+    return re.sub(r"[^a-z0-9]+", " ", text.lower()).strip()
+
+
+def same(a, b):
+    a, b = plain(a), plain(b)
+    return a == b or (min(len(a), len(b)) > 3 and (a in b or b in a))
+
+
+def bank_sections(bank):
+    """[(job heading, its text, [project headings under it])]: one per '## ' section of the experience bank."""
+    out = []
+    for part in re.split(r"(?m)^##[ \t]+", bank)[1:]:
+        head, _, body = part.partition("\n")
+        if not plain(head).startswith("don t claim"):
+            out.append((head.strip(), body, re.findall(r"(?m)^#{3,4}[ \t]+(.+?)[ \t]*$", body)))
+    return out
+
+
+def projects_named(note):
+    """The bank projects at the end of a red note: '… (from: Checkout redesign; Q3 survey)'."""
+    i = note.lower().rfind("(from:")
+    return [p.strip() for p in note[i + 6:].strip().rstrip(")").split(";") if p.strip()] if i >= 0 else []
+
+
+def results_in(text):
+    """Measured results in a bank section: every percentage, and the numbers on its Outcome lines (not years)."""
+    found = set(re.findall(r"\d[\d,]*(?:\.\d+)?(?=\s*%)", text))
+    for line in re.findall(r"(?im)^\s*[-*]\s+\**outcome\b.*$", text):
+        found |= {n for n in numbers_in(line) if not re.fullmatch(r"(?:19|20)\d\d", n)}
+    return {n.replace(",", "") for n in found}
+
+
+DUTY = re.compile(r"(responsible for|in charge of|tasked with|duties included|helped|assisted|worked on|participated in|"
+                  r"involved in)\b", re.I)
+
+
+def check_impact_and_source(job, sections):
+    """Every bullet names a bank project from its own job, and measured results in the bank get used."""
+    company, bullets, notes = job.get("company") or "", job.get("bullets") or [], job.get("notes") or []
+    mine = [x for x in sections if company and same(company, x[0])]
+    unnamed = 0
+    for k, text in enumerate(bullets):
+        where = "%s bullet %d" % (company, k + 1)
+        named = projects_named(notes[k]) if k < len(notes) and notes[k] else []
+        unnamed += not named
+        for name in named:
+            homes = [head for head, _, projects in sections if same(name, head) or any(same(name, p) for p in projects)]
+            if not homes:
+                style('%s: "%s" isn\'t a project in the experience bank' % (where, name))
+            elif mine and not any(head == x[0] for head in homes for x in mine):
+                style('%s: "%s" is under %s in the experience bank, not this job' % (where, name, homes[0]))
+        duty = DUTY.match(text.strip())
+        if duty and not final:
+            warn('%s: opens like a duty ("%s"); lead with what they drove or what changed' % (where, duty.group(0)))
+    results = set().union(*[results_in(x[1]) for x in mine]) if mine else set()
+    if results and bullets and not final and not any(n in results for t in bullets for n in numbers_in(t)):
+        warn("%s: the bank has measured results (%s) and no bullet uses one" % (company, ", ".join(sorted(results)[:4])))
+    return unnamed
+
+
 def main():
     global final
     args = sys.argv[1:]
@@ -113,6 +178,7 @@ def main():
         return lst[i] if lst and i < len(lst) else None
 
     lines = []  # (where, text, note)
+    sections, unnamed = bank_sections(bank), 0
     for i, s in enumerate(resume.get("summary") or []):
         lines.append(("Summary %d" % (i + 1), s, nth(resume.get("summary_notes"), i)))
     base_jobs = {(j.get("company"), j.get("title")): j for j in base.get("experience", [])}
@@ -130,6 +196,10 @@ def main():
             style("%s has %d bullets (4 at most)" % (j.get("company"), len(bullets)))
         for k, t in enumerate(bullets):
             lines.append(("%s bullet %d" % (j.get("company"), k + 1), t, nth(notes, k)))
+        unnamed += check_impact_and_source(j, sections)
+    if unnamed and not final:
+        warn("%d bullet%s say which bank project they came from: end each note with (from: <project>)"
+             % (unnamed, " doesn't" if unnamed == 1 else "s don't"))
     for i, s in enumerate(resume.get("skills") or []):
         text = "%s: %s" % (s.get("label"), " · ".join(s.get("items") or []))
         lines.append(("Skills %d" % (i + 1), text, nth(resume.get("skills_notes"), i)))

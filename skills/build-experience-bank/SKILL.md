@@ -20,10 +20,10 @@ only step that needs them: after it, the agent does the rest. When it's done, ad
 
 ## 1. Before the first question
 
-First say why this part matters, in a sentence or two: every resume is built by matching their bank to the job description,
-so a project, result or number they leave out can't be used, and more detail here means a better-tailored resume later.
+Say two tips first, once each, one short paragraph per tip, in your own words:
 
-Then say this tip once, in one short paragraph, in your own words:
+> Put in as much of your experience as you can. I build every resume by matching your bank to the job description, so a
+> project, result or number you leave out can't be used, even when a job asks for exactly that. Small projects count too.
 
 > Talk, don't type. Dictate your answers (the microphone button in your agent's app, or your computer's dictation: on
 > a Mac press Fn twice, on Windows press Windows+H). Ramble like you're telling a friend; I'll pull out the facts and ask
@@ -79,6 +79,11 @@ time by 3 weeks, raised pipeline conversion by 22%." Those are examples of the s
 - **There's no number:** save what changed instead (a launch, a decision, a process others still use) and move on. Ask
   once per project, don't press, and never suggest a figure for them to agree to.
 
+**Always ask what they drove.** It's half of a good resume line, and "we" hides it. For each project worth a line: "What
+part of this was yours? What did you spot, push for, start or decide? What would have gone differently without you?" Save
+it as **Drove** on the project, in words no stronger than theirs. If they supported someone else's work, save it as
+support: that's honest, and it still counts. Ask once per project.
+
 **Always ask about a headline,** whether or not their current resume has one. It's the one line under their name, and it's
 optional. In your own words:
 
@@ -100,7 +105,7 @@ Show each file's key points and ask "anything wrong or missing?" before moving o
 | File | From | What it holds |
 |---|---|---|
 | `profile/about-me.md` | Part 1 | Targets, level, years, where, work authorization, pay and contract, what they want next, draw, hard no's, positioning |
-| `profile/experience-bank.md` | Parts 2–3 | One section per job, one subsection per project: role, what happened, scale, outcome (exact numbers and where they come from), who saw it, tags, impact A/B/C. Then methods and tools, and a **Don't claim** list |
+| `profile/experience-bank.md` | Parts 2–3 | One section per job, one subsection per project: role, what happened, what they drove, scale, outcome (exact numbers and where they come from), who saw it, tags, impact A/B/C. Then methods and tools, and a **Don't claim** list |
 | `profile/base-resume.json` | Resume + Part 5 | `header` (name, phone, email, location, portfolio, linkedin: only what they want on a resume), `summary`, `experience` [{company, dates, title, location, bullets}], `skills` [{label, items}], `education` {degree, rest}, `font`, and `headline` only if they want one |
 | `profile/resume-rules.md` | Part 5 | Start from the sample's rulebook, add their preferences. Banned phrases written as `- Never use "phrase" (why, date)` |
 | `profile/interview-notes.md` | Part 4, and any recording or practice round | How I talk (with short quotes), favorite stories, habits to work on, weak spots to prepare |
@@ -117,11 +122,11 @@ missing (role, scale, outcome). If it changes a "Don't claim" item, confirm firs
 edit in the tracker, an answer in a mock interview) are added the same way, only after the person confirms them.
 
 **New roles come up.** The bank should grow with their search. When they want to apply for a kind of role the bank wasn't
-built for (a new title, field or level, or a job link they bring), tell them what those jobs ask for that the bank is thin
-on, and ask 2–3 questions about it: have they done it, where, and what changed, with a number if there is one? Encourage
-them, and say what it unlocks ("this would back up the top ask in 3 of your jobs"), but never press or suggest facts.
-Check what they've already answered and the **Don't claim** list first, so nothing is asked twice. Don't hold up a resume or
-a run for the answers.
+built for (a new title, field or level, or a job link they bring), tell them what those jobs ask for that the bank is
+missing or thin on, and ask 2–3 questions about it: have they done it, where, what did they drive, and what changed, with a
+number if there is one? Encourage them, and say what it unlocks ("this would back up the top ask in 3 of your jobs"), but
+never press or suggest facts. Check what they've already answered (a "no number, asked <date>" counts) and the **Don't
+claim** list first, so nothing is asked twice. Don't hold up a resume or a run for the answers.
 
 ## 5. When it's done
 

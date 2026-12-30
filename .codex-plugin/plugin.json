@@ -6,11 +6,11 @@
     "name": "Justin S. Kim"
   },
   "homepage": "https://jusutaki.me/side-projects/job-search/",
-  "repository": "https://github.com/justinstmkim-stack/job-search-kit",
+  "repository": "https://github.com/justinstmkim-stack/job-search-skills-kit",
   "keywords": ["job-search", "resume", "job-tracker", "mock-interview", "career"],
   "skills": "./skills/",
   "interface": {
-    "displayName": "Job Search Skills",
+    "displayName": "Job Search Skills Kit",
     "shortDescription": "Find roles, tailor resumes, track applications and practice interviews.",
     "longDescription": "Six steps you can pick from: intake, scan, grade and tailor, review, track, and mock interview. Your resume and stories become an experience bank, and everything else is built from it.",
     "developerName": "Justin S. Kim",

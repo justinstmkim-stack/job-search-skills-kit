@@ -1,4 +1,4 @@
-# Job Search Skills
+# Job Search Skills Kit
 
 Skills that guide an AI assistant through your whole job search. You talk through your work once. From there it finds
 jobs, grades how well each one fits you, drafts a one-page resume for it, keeps track of your applications and runs mock
@@ -14,7 +14,7 @@ it, for any role, with my details taken out. The write-up of why and how is at
    resume lines come from.
 2. **Scan (optional).** It searches the web for new jobs that match, when you ask or on a schedule. Already have jobs in
    mind? Skip this and bring your own job links or descriptions.
-3. **Grade and tailor.** It grades how well each job fits you and drafts a one-page resume for it.
+3. **Grade and tailor.** It grades how well each job fits you and drafts a one-page resume that leads with your impact.
 4. **Review.** You check the grade, edit the resume and approve it. Approving builds the PDF and marks the job as
    submitted. You send it in yourself.
 5. **Track.** You see every application's stage, kept current from your email or by hand.
@@ -33,40 +33,53 @@ it, for any role, with my details taken out. The write-up of why and how is at
 2. Scan ─▶ 3. Grade and tailor ─▶ 4. Review ─▶ 5. Track ─▶ 6. Mock interview
 ```
 
-**Your experience bank is the most important part.** It holds what you've done: projects, results and numbers. For each
-job, the agent looks in it for what the job description asks for, and builds your resume from the matches. It never makes
-anything up, so what isn't in your bank can't go on your resume. A thin bank means a generic resume.
-
-**Keep adding to it.** When a new job wants something your bank doesn't cover, the agent asks if you've done it, where, and
-what changed because of it. Your answer improves that resume and every later one that needs the same thing.
+> **Tip: put in as much of your experience as you can!** Every resume is built by matching your experience bank to the job
+> description, so the agent can only use what's in there. Projects, results, numbers, things you pushed for: it can be
+> messy, and small projects count too. When a new job wants something your bank doesn't say enough about, the agent asks
+> you, and your answer helps every later resume that needs the same thing.
 
 You do the intake once. After that it's a circle: steps 2 to 6 run side by side, so you can practice for one interview
 while the next scan looks for more jobs. Each round makes the next one better. A mock interview brings out a story you
 forgot to mention, it goes into your bank, and your next resume and your next interview can both use it.
 
-**What you do, and what the agent does.** You do the setup and the intake. From then on, the agent scans, grades and
-tailors on its own, on your schedule, and posts each batch to your tracker page. You review and approve, keep track of
-your applications, and practice for interviews.
-
 **Pick the parts you want.** Intake and the tailored resume are the core. Scanning, the schedule, grading, the tracker
 page, tracking and mock interviews are optional, and you can turn any of them on later.
 
-## Why skills for a job search
+## Why I built this
 
-Job searching is a full-time job in itself. It runs end to end: finding roles, tailoring a resume, applying, following up, and preparing for interviews. Each phase lives somewhere different. My resume sat in a Google Doc where I made my edits, notes about my work were scattered across Claude chats, and openings were on LinkedIn or HiringCafe. Nothing tied them together, so it was hard to keep track of where everything stood.
+Job searching is a full-time job in itself. It runs end to end: finding roles, tailoring a resume, applying, following up,
+and preparing for interviews. But for some reason, each phase lives somewhere different, with no unified platform. My
+resume sat in a Google Doc where I made my edits, notes about my work were scattered across Claude chats, and openings were
+on LinkedIn or HiringCafe. Nothing tied them together, so none of these platforms remembered the things I shared from one
+to the next.
 
-Interview prep is the most crucial part and the hardest to practice. It takes repetition and honest feedback, and a second person to run mock interviews isn’t always available. I built this kit to keep the whole search in one place, from the first job post to the last interview, with a mock interviewer that’s ready whenever I am.
+> **Quick thought on resumes:** the kit focuses on highlighting the impact of your work: the numbers, and what you really
+> drove. "Passing" the ATS (the software companies use to collect applications) isn't something it worries about, because
+> most of that is a myth. [Recruiters say a person makes the call](https://www.ere.net/articles/whos-rejecting), and the
+> claim that software rejects 75% of resumes [traces back to a company that sold resume
+> help](https://www.askamanager.org/2020/10/your-job-application-was-rejected-by-a-human-not-a-computer.html). What can rule
+> you out automatically are the questions on the application, like work authorization. [More on what recruiters
+> say](skills/tailor-resume/what-recruiters-say.md).
+>
+> It also doesn't make things up. Every line is pulled from the experience bank you build together, and if it doesn't have
+> enough on something a job asks for, it asks you a follow-up.
+
+Interview prep is arguably the most crucial part and the hardest to practice. It takes repetition and honest feedback, and
+a second person to run mock interviews isn't always available. But I haven't found a good interview prep platform that gets
+better through iteration. So I built this kit to bring all the information together in one place, from the first job post to
+the last interview, with a mock interviewer that's ready whenever I am and remembers what I worked on last time.
 
 These skills do the mechanical parts and leave every decision to you:
 
-- **Every resume line comes from your own facts.** An experience bank holds what you've actually done. A checker
-  fails any resume with a number that isn't in it, a changed title or date, or a second page.
+- **Every resume line comes from your own facts,** and says which project it came from. A checker fails any resume with a
+  number or a project that isn't in your experience bank, a changed title or date, or a second page.
 - **You don't need to match everything.** The scan and the grade are generous on purpose, because you don't have to meet
   every requirement to apply. A missing tool or skill shows up as a gap, and you decide. Only real blockers rule a job out,
   such as a license you don't have or something on your own "no" list.
-- **No keyword stuffing.** A term from the job post goes in your resume only when your experience backs it up, in a line
-  about what you did. If a job's top ask is missing from your bank, it makes the resume without it, then asks
-  if you have something to add.
+- **No keyword stuffing, and no "ATS score".** A term from the job post goes in your resume only when your experience backs
+  it up, in a line about what you did.
+- **You don't wait on questions.** When your bank is missing something a job wants, or only covers it a little, you get the
+  resume first. Then it asks if you have something to add.
 - **You see why.** Each job gets a plain summary and a table of how well the job description matches your experience. Each
   resume line gets a red note saying which part of the post it answers and how strongly.
 - **You decide and you apply.** You edit, approve or pass in your tracker. The agent never applies, never contacts
@@ -91,13 +104,13 @@ Two ways in, depending on the AI you have. Not sure which? See [Which AI to use]
 
 1. **Make a folder** for your job search, for example `job-search` in your Documents. Everything the kit makes is saved
    there.
-2. **Download the kit:** [get the ZIP](https://github.com/justinstmkim-stack/job-search-kit/archive/refs/heads/main.zip),
+2. **Download the kit:** [get the ZIP](https://github.com/justinstmkim-stack/job-search-skills-kit/archive/refs/heads/main.zip),
    or click the green **Code** button at the top of this page, then **Download ZIP**. Unzip it and move the
-   `job-search-kit-main` folder into your job search folder.
+   `job-search-skills-kit-main` folder into your job search folder.
 3. **Open your job search folder in your app.** In the Claude app: the Code tab, a new session, then pick the folder.
 4. **Add the skills.** Paste this into the chat:
 
-   > Copy every folder in `job-search-kit-main/skills` into this project's skills folder (`.claude/skills` for Claude
+   > Copy every folder in `job-search-skills-kit-main/skills` into this project's skills folder (`.claude/skills` for Claude
    > Code, `.agents/skills` for Codex and most others).
 
 5. **Start a new session** in the same folder, so it loads the skills, and say **"Start my job search."**
@@ -111,15 +124,15 @@ anywhere). Setup checks for Python. An email connector and a web search tool are
 These replace steps 2 and 4. In Claude Code in a terminal, add the kit as a plugin:
 
 ```
-/plugin marketplace add justinstmkim-stack/job-search-kit
-/plugin install job-search@job-search-kit
+/plugin marketplace add justinstmkim-stack/job-search-skills-kit
+/plugin install job-search@job-search-skills-kit
 ```
 
 In any other agent app, run [npx skills](https://github.com/vercel-labs/skills) from your job search folder (it needs
 Node.js):
 
 ```bash
-npx skills add https://github.com/justinstmkim-stack/job-search-kit
+npx skills add https://github.com/justinstmkim-stack/job-search-skills-kit
 ```
 
 </details>
@@ -188,7 +201,7 @@ starts. Each also works on its own.
 | 1. Intake | [build-experience-bank](skills/build-experience-bank/SKILL.md) | Interviews you and turns your resume and stories into the facts every resume line comes from | Yes |
 | 2. Scan | [find-jobs](skills/find-jobs/SKILL.md) | Finds new postings on company career pages and the web, and on LinkedIn if you turn it on | Optional. You can bring your own job links or descriptions |
 | 3. Grade and tailor | [grade-job](skills/grade-job/SKILL.md) | Reads the post, grades the fit, and shows how well the job description matches your experience | Yes. Tailoring is built on it, but you can turn the grade off |
-| 3. Grade and tailor | [tailor-resume](skills/tailor-resume/SKILL.md) | Writes a one-page resume from your bank, with a red note on every line saying what it answers | Yes |
+| 3. Grade and tailor | [tailor-resume](skills/tailor-resume/SKILL.md) | Writes a one-page resume from your bank that leads with your impact, with a red note on every line saying what it answers and which project it comes from | Yes |
 | 4. Review | [build-tracker](skills/build-tracker/SKILL.md) | Makes the page where you read grades, edit resumes, approve and follow applications | Optional |
 | 4. Review | [review-and-ship](skills/review-and-ship/SKILL.md) | Builds the final PDF from what you approved, marks the job as submitted, and learns from your edits | Yes |
 | 5. Track | [track-applications](skills/track-applications/SKILL.md) | Keeps each application's stage current, from what you say or from your email (read-only) | Optional |
@@ -198,7 +211,7 @@ starts. Each also works on its own.
 To install one skill only:
 
 ```bash
-npx skills add https://github.com/justinstmkim-stack/job-search-kit --skill mock-interview
+npx skills add https://github.com/justinstmkim-stack/job-search-skills-kit --skill mock-interview
 ```
 
 ## Where jobs can be sourced from 
@@ -236,8 +249,6 @@ yet, one click puts it back. Ask your agent to change the stages, columns or col
 - **Share how you talk.** If you have a mock interview, or an interview you were allowed to record, bring it (or its
   transcript) to the intake. It helps your resume and practice answers sound like you. No recording? Do a short practice
   round instead.
-- **Spend the time on the bank.** A resume can only be as specific as your experience bank. An hour of intake
-  saves you from rewriting every resume by hand.
 - **Trust the table, not the grade.** The grade is a rough sort. How the job description matches your experience, point by point, is what
   tells you whether to apply.
 - **Not sure yet? Try the test run.** Say "start my job search" and pick the test run: every step as a made-up person, about 20
